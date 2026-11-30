@@ -1,0 +1,153 @@
+"""편집 릴스 만들기 (2026-11-30, brand/channels.md '인스타 성장 점검').
+
+    python -X utf8 instagram/build_reel.py 28 <원본 영상 경로>
+
+본사 영상을 그대로 올리지 않고, 그 위에 우리 것을 얹는다.
+  1) 상단 띠: 독자 상황을 묻는 우리 질문(영상 내내) — 원본 제목 자리를 덮는다
+  2) 정보 판: 원본에 없던 정보(우리 카드뉴스·블로그 내용)를 뒤쪽 구간에 단계별로
+  3) 끝 화면: 저장 권유 → 상담 안내(소리는 서서히 줄임)
+영상·소리는 원본 구간을 끊지 않고 쓴다(말 중간을 자르지 않으려고). 글자만 있는 화면·무음은 만들지 않는다.
+
+산출: instagram/reels/rNN_<slug>.mp4 (1080×1920, H.264 30fps + AAC), 겹침 원본 HTML은 instagram/reels/src/.
+겹침 PNG는 Playwright로 투명 배경 렌더링(NODE_PATH에 playwright, PLAYWRIGHT_CHANNEL=chrome).
+"""
+import os, subprocess, sys
+from pathlib import Path
+
+HERE = Path(__file__).parent
+SRC = HERE / "reels" / "src"
+SRC.mkdir(parents=True, exist_ok=True)
+FONT = "../../../.claude/skills/aeo-blog/assets/fonts"
+LOGO = "../../assets/src/logo/SBS아카데미게임학원_White.png"
+NAVY, ORANGE, W70 = "#1E2A78", "#FF5A36", "rgba(255,255,255,.72)"
+
+CSS = f"""
+@font-face{{font-family:P;src:url({FONT}/Pretendard-Regular.otf);font-weight:400}}
+@font-face{{font-family:P;src:url({FONT}/Pretendard-SemiBold.otf);font-weight:600}}
+@font-face{{font-family:P;src:url({FONT}/Pretendard-Bold.otf);font-weight:700}}
+@font-face{{font-family:P;src:url({FONT}/Pretendard-ExtraBold.otf);font-weight:800}}
+*{{margin:0;padding:0;box-sizing:border-box}}
+html,body{{background:transparent}}
+.canvas{{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:P;word-break:keep-all;color:#fff}}
+.band{{position:absolute;left:0;right:0;top:0;height:590px;background:{NAVY};padding:232px 72px 0}}
+.band .who{{font-size:38px;font-weight:600;color:{W70};letter-spacing:-.6px}}
+.band h1{{margin-top:18px;font-size:104px;line-height:1.1;font-weight:800;letter-spacing:-4px}}
+.band .src{{position:absolute;left:72px;bottom:30px;font-size:27px;font-weight:500;color:{W70}}}
+.mark{{color:{ORANGE}}}
+.panel{{position:absolute;left:0;right:0;top:590px;height:470px;background:{NAVY};padding:44px 72px 0;border-top:6px solid {ORANGE}}}
+.panel .k{{font-size:36px;font-weight:600;color:{W70};letter-spacing:-.6px}}
+.panel h2{{margin-top:10px;font-size:66px;line-height:1.15;font-weight:800;letter-spacing:-2.4px}}
+.steps{{margin-top:30px;display:flex;align-items:center;gap:18px;font-size:50px;font-weight:800;letter-spacing:-1.5px}}
+.steps i{{font-style:normal;font-size:40px;font-weight:600;color:{W70}}}
+.steps b{{padding:10px 26px;border:3px solid #fff;border-radius:6px;font-weight:800}}
+.steps b.hot{{background:{ORANGE};border-color:{ORANGE}}}
+.panel .note{{margin-top:24px;font-size:44px;line-height:1.35;font-weight:700;letter-spacing:-1px}}
+.panel .tiny{{position:absolute;left:72px;bottom:20px;font-size:28px;font-weight:500;color:{W70}}}
+.end{{position:absolute;inset:0;background:{NAVY};padding:440px 84px 0}}
+.end h1{{font-size:112px;line-height:1.12;font-weight:800;letter-spacing:-4px}}
+.end p{{margin-top:44px;font-size:46px;line-height:1.45;font-weight:600;letter-spacing:-1px}}
+.end .go{{margin-top:70px;font-size:50px;font-weight:800;letter-spacing:-1.2px;padding-top:40px;border-top:3px solid rgba(255,255,255,.3)}}
+.end .nap{{margin-top:22px;font-size:36px;line-height:1.5;font-weight:500;color:{W70}}}
+.end img{{position:absolute;left:84px;bottom:420px;height:46px}}
+"""
+
+
+def html(body):
+    return f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="canvas">{body}</div></body></html>'
+
+
+def band(who, title, src):
+    return f'<div class="band"><p class="who">{who}</p><h1>{title}</h1><p class="src">{src}</p></div>'
+
+
+def panel(k, h2, steps="", note="", tiny=""):
+    s = f'<div class="steps">{steps}</div>' if steps else ""
+    n = f'<p class="note">{note}</p>' if note else ""
+    t = f'<p class="tiny">{tiny}</p>' if tiny else ""
+    return f'<div class="panel"><p class="k">{k}</p><h2>{h2}</h2>{s}{n}{t}</div>'
+
+
+def end(h1, p, go, nap):
+    return f'<div class="end"><h1>{h1}</h1><p>{p}</p><p class="go">{go}</p><p class="nap">{nap}</p><img src="{LOGO}" alt=""></div>'
+
+
+# ---------- r28 포트폴리오, 완성작만 넣었나요? (2026-11-30) ----------
+# 원본: 본사 유튜브 쇼츠 8H1k7ZZrnts 「100% 광탈하는 포트폴리오의 치명적 공통점」(2026년 6월 웹툰 세미나, 56.9초, 1280×2276).
+#   본사 인스타 릴스 탭(2026-11-30 비로그인으로 보이는 44편)에는 없는 영상.
+# 쓰는 구간: 0~47.6초(끊지 않음). 자막 요지 — 스튜디오에 포트폴리오를 내고 떨어지는 이유 1위는 비슷한 내용(작품 분석·시장 분석)만 채운 것,
+#   참여한 작품의 콘티·중간 단계·완성 원고를 한 페이지에 보여 주라는 이야기.
+# 더한 정보(원본에 없음): 그림 포트폴리오에서의 적용 — 러프·선화·채색을 단계마다 저장(카드 25 '과정 남기기', 작성자 조언임을 화면에 밝힘).
+R28_BAND = band("포트폴리오를 만들고 있다면", '완성작만<br>넣었나요<span class="mark">?</span>', "화면은 본사 2026년 6월 웹툰 세미나 · 웹툰 스튜디오 지원 포트폴리오 이야기")
+R28_TINY = "그림 쪽 적용은 세미나 내용이 아니라 저희가 권하는 방법이에요."
+R28_STEPS = '<b>러프</b><i>다음</i><b>선화</b><i>다음</i><b class="hot">채색</b>'
+R28 = dict(
+    slug="포트폴리오-완성작만",
+    t0=0.0, t1=47.6, end=2.6,
+    overlays=[  # (이름, 본문, 시작, 끝) — 시간은 잘라 낸 구간 기준(초)
+        ("band", R28_BAND, 0.0, 47.6),
+        ("p1", R28_BAND + panel("그림 포트폴리오라면", "과정도 같이 내요."), 33.0, 36.5),
+        ("p2", R28_BAND + panel("그림 포트폴리오라면", "과정도 같이 내요.", R28_STEPS), 36.5, 41.0),
+        ("p3", R28_BAND + panel("그림 포트폴리오라면", "과정도 같이 내요.", R28_STEPS, "단계마다 따로 저장해 두세요.", R28_TINY), 41.0, 47.6),
+        ("end", end("저장해 두고<br>포트폴리오<br>정리할 때<br>꺼내 보세요.", "그려 둔 그림, 그대로 가져오세요.<br>지금 어디쯤인지 같이 봐요.",
+                    "프로필 링크에서 상담 신청", "SBS아카데미게임학원 대전점<br>전화 042-716-7439 · 둔산동"), 47.6, 50.2),
+    ],
+)
+
+REELS = {"28": R28}
+
+RENDER_JS = r"""
+const { chromium } = require("playwright");
+const { pathToFileURL } = require("url");
+(async () => {
+  const b = await chromium.launch(process.env.PLAYWRIGHT_CHANNEL ? { channel: process.env.PLAYWRIGHT_CHANNEL } : {});
+  const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  for (const f of process.argv.slice(2)) {
+    await p.goto(pathToFileURL(f).href);
+    await p.evaluate(() => document.fonts.ready);
+    await (await p.$(".canvas")).screenshot({ path: f.replace(/\.html$/, ".png"), omitBackground: true });
+  }
+  await b.close();
+})();
+"""
+
+
+def ffmpeg():
+    import imageio_ffmpeg
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
+def main():
+    key, source = sys.argv[1], Path(sys.argv[2])
+    spec = REELS[key]
+    htmls = []
+    for name, body, _, _ in spec["overlays"]:
+        f = SRC / f"r{key}_{name}.html"
+        f.write_text(html(body), encoding="utf-8")
+        htmls.append(str(f))
+    js = SRC / "_render.cjs"
+    js.write_text(RENDER_JS, encoding="utf-8")
+    subprocess.run(["node", str(js)] + htmls, check=True)
+
+    t0, t1, tail = spec["t0"], spec["t1"], spec["end"]
+    total = t1 - t0 + tail
+    out = HERE / "reels" / f"r{key}_{spec['slug']}.mp4"
+    cmd = [ffmpeg(), "-hide_banner", "-loglevel", "error", "-y", "-ss", str(t0), "-t", str(total), "-i", str(source)]
+    for h in htmls:
+        cmd += ["-i", h.replace(".html", ".png")]
+    # 원본이 total보다 짧으면 마지막 화면을 늘린다(끝 화면이 덮으므로 보이지 않음)
+    chain = [f"[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,tpad=stop_mode=clone:stop_duration={tail}[v0]"]
+    last = "v0"
+    for i, (_, _, a, b) in enumerate(spec["overlays"], 1):
+        chain.append(f"[{last}][{i}:v]overlay=0:0:enable='between(t,{a},{b - 0.001})'[v{i}]")
+        last = f"v{i}"
+    fade = t1 - t0 - 0.4
+    chain.append(f"[0:a]apad=pad_dur={tail},afade=t=out:st={fade}:d={tail + 0.3}[a]")
+    cmd += ["-filter_complex", ";".join(chain), "-map", f"[{last}]", "-map", "[a]", "-t", str(total),
+            "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-r", "30",
+            "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-movflags", "+faststart", str(out)]
+    subprocess.run(cmd, check=True)
+    print("saved", out.relative_to(HERE.parent), f"{total:.1f}s")
+
+
+if __name__ == "__main__":
+    main()
