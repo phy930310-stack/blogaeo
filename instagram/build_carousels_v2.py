@@ -2078,6 +2078,87 @@ HB6 = f"""{DARK}
 </div>
 """
 
+# ---------- 30 3D 포트폴리오, 렌더 한 장만? (2026-12-01, posts/2026-12-01_게임-3D-모델러-포트폴리오) ----------
+# 근거: 위 글(게임잡 3D 모델러 공고 3건, 2026년 10~11월 등록, 2026-12-01 원문 열람 — 따옴표 안은 공고 문장의 일부를 그대로 옮김).
+# 렌더/포트폴리오 구분·혼자 만들 때 빠지는 세 가지·준비 네 단계는 작성자 조언이라 장마다 밝힌다.
+# 후킹 규칙(적용규칙.md '멈추게 하는 표지'): 표지는 답 대신 상황을 묻고(렌더 한 장만?), 장면 = 채워진 칸 하나와 빈 칸 셋. 마지막 장은 저장 → 상담.
+# 회사명·학원비·과정 상세 없음. 같은 날 릴스 r29의 정보 판과 같은 내용.
+MD_CHIP, MD_SERIES = "취업", "3D 포트폴리오, 렌더 한 장만?"
+
+
+def md_box(filled):
+    if filled:
+        return (f'<div style="width:176px;height:176px;background:#fff;display:flex;align-items:center;justify-content:center">'
+                f'<div style="width:104px;height:104px;border-radius:50%;background:{ORANGE}"></div></div>')
+    return (f'<div style="width:176px;height:176px;border:5px dashed {W70};display:flex;align-items:center;justify-content:center;'
+            f'font-size:84px;font-weight:800;color:{W70}">?</div>')
+
+
+# 1 표지 — 네이비 바탕, 상황을 묻는 큰 글자 + 한 장면(채워진 칸 하나, 빈 칸 셋)
+MD1 = f"""{DARK}
+<div style="margin-top:26px;font-size:42px;font-weight:600;color:{W70};letter-spacing:-.5px">3D 모델링을 혼자 익히고 있다면</div>
+<div style="margin-top:14px;font-size:206px;line-height:1.02;font-weight:800;letter-spacing:-9px;margin-left:-8px;white-space:nowrap">렌더<br>한 장만?</div>
+<div style="margin-top:44px;display:flex;align-items:center;gap:28px">
+{md_box(True)}{md_box(False)}{md_box(False)}{md_box(False)}
+</div>
+<h1 style="margin-top:48px;font-size:68px;letter-spacing:-2.5px">공고가 적어 둔 화면은<br>따로 있어요.</h1>
+<p class="lead" style="margin-top:20px;color:{W70}">빠뜨리기 쉬운 세 가지를 담았어요.</p>
+"""
+
+# 2 렌더 한 장과 포트폴리오 — 핵심 한 줄 오렌지 선
+MD2 = f"""
+<h1 style="margin-top:48px;font-size:88px">렌더 한 장과<br>포트폴리오는 달라요.</h1>
+<div style="margin-top:52px;padding-left:28px;border-left:14px solid {ORANGE}">
+<div style="font-size:60px;font-weight:800;letter-spacing:-2px;line-height:1.15">게임에 넣을 수 있는지<br>까지 보여 줘요.</div>
+</div>
+<p class="body" style="margin-top:48px">렌더 한 장은 조명과 각도를 골라 찍은<br>완성 화면이에요.</p>
+<p class="body" style="margin-top:36px">포트폴리오에는 격자선, 텍스처 맵,<br>엔진에 넣은 화면이 같이 들어가요.</p>
+<p class="small" style="margin-top:auto;padding-bottom:40px">공고에 적힌 구분은 아니에요. 공고 문장을 읽고 저희가 나눠 봤어요.</p>
+"""
+
+# 3 공고 문장 — 순서 아님
+MD3 = f"""
+<h1 style="margin-top:48px;font-size:88px">공고에는 이렇게<br>적혀 있어요.</h1>
+{submit("툴", "&quot;모델링 작업에 능숙하신 분 (MAX)&quot;<br>격자선이 보이는 화면으로 내요", True)}
+{submit("질감", "&quot;텍스쳐 작업에 능숙하신 분&quot;<br>펼친 UV와 텍스처 맵으로 내요")}
+{submit("엔진", "&quot;Unreal Engine 활용 능력&quot;<br>엔진에 넣어 찍은 화면으로 내요")}
+<p class="body" style="margin-top:48px">포트폴리오는 두 건이 필수라고 적었어요.<br>서류 뒤에 과제가 붙는 곳도 있어요.</p>
+<p class="small" style="margin-top:auto;padding-bottom:40px">게임잡 3D 모델러 공고 3건(2026년 10~11월 등록). 낼 것은 저희 해석이에요.</p>
+"""
+
+# 4 혼자 만들 때 빠지는 것 — 순서 아님
+MD4 = f"""
+<h1 style="margin-top:48px;font-size:88px">혼자 만들면<br>이게 빠져요.</h1>
+{submit("격자선", "렌더 이미지만 있어서<br>면을 어떻게 나눴는지 안 보여요", True)}
+{submit("게임용", "조각한 원본만 있고<br>면을 줄인 모델이 없어요")}
+{submit("엔진", "툴 안에서 찍은 화면뿐이라<br>게임 조명 아래 모습을 몰라요")}
+<p class="body" style="margin-top:48px">하나라도 내 얘기라면 작품 수를 늘리기 전에<br>하나를 엔진까지 넣어 보세요.</p>
+<p class="small" style="margin-top:auto;padding-bottom:40px">공고에 있는 말이 아니라 저희 의견이에요.</p>
+"""
+
+# 5 준비 순서 — 실제 순서이므로 번호
+MD5 = f"""
+<h1 style="margin-top:48px;font-size:88px">공고에서 거꾸로<br>잡은 네 단계.</h1>
+{step(1, "작품 하나 정하기", "캐릭터와 배경 중 한쪽, 원화 한 장을 정해요")}
+{step(2, "조각하고 면 줄이기", "지브러쉬로 조각하고 3ds Max에서 줄여요")}
+{step(3, "질감 입히기", "서브스턴스 페인터로 입히고 맵을 남겨요")}
+{step(4, "엔진에 넣고 묶기", "엔진에서 찍고 면 수를 적어요", True)}
+<p class="small" style="margin-top:auto;padding-bottom:40px">이 순서는 저희가 권하는 거예요. 공고엔 없어요.</p>
+"""
+
+# 6 저장 + 상담 — 네이비 바탕
+MD6 = f"""{DARK}
+<h1 style="margin-top:36px;font-size:104px;letter-spacing:-4px">저장해 두고<br>묶을 때<br>꺼내 보세요.</h1>
+<div style="margin-top:44px;width:260px;height:14px;background:{ORANGE}"></div>
+<p class="lead" style="margin-top:44px">만들던 모델을<br>그대로 가져오세요.</p>
+<p class="body" style="margin-top:24px;color:{W70}">격자선, 텍스처 맵, 엔진 화면 중<br>뭐가 비었는지 같이 봐요.</p>
+<div class="body" style="margin-top:36px;line-height:1.8">
+<p>프로필 링크에서 <b style="color:{ORANGE}">상담 신청</b> &nbsp;<span class="small">1~2분</span></p>
+<p>전화 042-716-7439 &nbsp;<span class="small">09:00~22:00</span></p>
+<p>대전광역시 서구 대덕대로 179, 5층<br><span class="small">둔산동, 엠제이굿모닝어학원빌딩 501호</span></p>
+</div>
+"""
+
 SETS = {
     "02": ("입시", "성적 0%, 포트폴리오 100%", [S1, S2, S3, S4, S5, S6]),
     "03": (K_CHIP, K_SERIES, [K1, K2, K3, K4, K5, K6, K7]),
@@ -2107,6 +2188,7 @@ SETS = {
     "27": (O_CHIP, O_SERIES, [O1, O2, O3, O4, O5, O6]),
     "28": (PL_CHIP, PL_SERIES, [PL1, PL2, PL3, PL4, PL5, PL6]),
     "29": (HB_CHIP, HB_SERIES, [HB1, HB2, HB3, HB4, HB5, HB6]),
+    "30": (MD_CHIP, MD_SERIES, [MD1, MD2, MD3, MD4, MD5, MD6]),
 }
 
 if __name__ == "__main__":

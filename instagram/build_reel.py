@@ -52,8 +52,8 @@ html,body{{background:transparent}}
 """
 
 
-def html(body):
-    return f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="canvas">{body}</div></body></html>'
+def html(body, extra=""):
+    return f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>{CSS}{extra}</style></head><body><div class="canvas">{body}</div></body></html>'
 
 
 def band(who, title, src):
@@ -93,7 +93,56 @@ R28 = dict(
     ],
 )
 
-REELS = {"28": R28}
+# ---------- r29 3D 포트폴리오, 렌더 한 장만 넣었나요? (2026-12-01) ----------
+# 원본: 본사 유튜브 쇼츠 NgKVF2R07CY 「게임 그래픽 포트폴리오, 다양하게 구성하는 방법이 궁금해?」(59.9초, 1080×1920, 말 자막 없음).
+#   화면: 원화(0~3초) → 3D 모델(4~9초) → 게임 로비·게임 안 화면(10초~). 본사 인스타 릴스 탭(2026-11-30에 본 44편)에는 없음.
+#   원본 제목 줄에 강사 이름이 있어 상단 띠로 덮는다(영상 속 인물 이름은 쓰지 않음). 본사 채널 영상임을 화면에 밝힌다.
+# 쓰는 구간: 0~30초. 더한 정보: ① 지금 화면이 어느 단계인지(원화·3D 모델·게임 화면) ② 포트폴리오에 같이 넣을 세 가지
+#   (격자선·텍스처 맵·엔진 화면 — posts/2026-12-01_게임-3D-모델러-포트폴리오, 같은 날 카드 30과 같은 내용, 작성자 권고임을 화면에 밝힘).
+R29_CSS = f"""
+.band{{height:500px;padding:188px 64px 0}}
+.band .who{{font-size:37px}}
+.band h1{{margin-top:12px;font-size:100px;line-height:1.08}}
+.panel{{top:1392px;height:336px;padding:26px 64px 0;border-top:6px solid {ORANGE}}}
+.panel .k{{font-size:34px}}
+.steps{{margin-top:16px;gap:14px;font-size:46px}}
+.steps b{{padding:8px 22px}}
+.steps i{{font-size:34px}}
+.steps b.dim{{border-color:rgba(255,255,255,.35);color:rgba(255,255,255,.45)}}
+.panel .tiny{{bottom:16px;left:64px;font-size:25px}}
+"""
+R29_BAND = '<div class="band"><p class="who">3D 모델링을 혼자 익히고 있다면</p><h1>렌더 한 장만<br>넣었나요<span class="mark">?</span></h1></div>'
+R29_SRC = "화면은 본사 채널의 게임 그래픽 포트폴리오 영상이에요."
+
+
+def r29_stage(hot):
+    names = ["원화", "3D 모델", "게임 화면"]
+    chips = "<i>다음</i>".join(f'<b class="{"hot" if i == hot else "dim"}">{n}</b>' for i, n in enumerate(names))
+    return R29_BAND + f'<div class="panel"><p class="k">지금 화면은</p><div class="steps">{chips}</div><p class="tiny">{R29_SRC}</p></div>'
+
+
+def r29_add(n):
+    names = ["격자선", "텍스처 맵", "엔진 화면"]
+    chips = "".join(f'<b class="{"hot" if i < n else "dim"}">{x}</b>' for i, x in enumerate(names))
+    return R29_BAND + f'<div class="panel"><p class="k">포트폴리오에는 이것도 같이 넣어요</p><div class="steps">{chips}</div><p class="tiny">공고 세 건을 읽고 저희가 권하는 구성이에요. {R29_SRC}</p></div>'
+
+
+R29 = dict(
+    slug="3D-포트폴리오-렌더만", css=R29_CSS,
+    t0=0.0, t1=30.0, end=2.6,
+    overlays=[
+        ("s1", r29_stage(0), 0.0, 4.0),
+        ("s2", r29_stage(1), 4.0, 10.0),
+        ("s3", r29_stage(2), 10.0, 16.0),
+        ("a1", r29_add(1), 16.0, 20.0),
+        ("a2", r29_add(2), 20.0, 24.0),
+        ("a3", r29_add(3), 24.0, 30.0),
+        ("end", end("저장해 두고<br>포트폴리오<br>묶을 때<br>꺼내 보세요.", "만들던 모델, 그대로 가져오세요.<br>뭐가 비었는지 같이 봐요.",
+                    "프로필 링크에서 상담 신청", "SBS아카데미게임학원 대전점<br>전화 042-716-7439 · 둔산동"), 30.0, 32.6),
+    ],
+)
+
+REELS = {"28": R28, "29": R29}
 
 RENDER_JS = r"""
 const { chromium } = require("playwright");
@@ -122,7 +171,7 @@ def main():
     htmls = []
     for name, body, _, _ in spec["overlays"]:
         f = SRC / f"r{key}_{name}.html"
-        f.write_text(html(body), encoding="utf-8")
+        f.write_text(html(body, spec.get("css", "")), encoding="utf-8")
         htmls.append(str(f))
     js = SRC / "_render.cjs"
     js.write_text(RENDER_JS, encoding="utf-8")
