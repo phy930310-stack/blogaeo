@@ -1,0 +1,181 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>네이버 붙여넣기 — 2026-12-01_게임-3D-모델러-포트폴리오</title>
+<style>
+body{margin:0;background:#EEF1F7;font-family:'Malgun Gothic',sans-serif}
+.panel{position:sticky;top:0;z-index:9;background:#1E2A78;color:#fff;padding:14px 20px;font-size:14px;line-height:1.7}
+.panel b{color:#FFB199} .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0}
+.panel button{background:#FF5A36;color:#fff;border:0;border-radius:6px;padding:8px 14px;font-weight:bold;cursor:pointer;font-size:14px}
+.panel button.sub{background:#fff;color:#1E2A78}
+.val{background:rgba(255,255,255,.12);padding:4px 8px;border-radius:4px}
+#ok{color:#9EF0B5;font-weight:bold}
+#post{max-width:700px;margin:24px auto;background:#fff;padding:40px 36px;font-family:'Nanum Gothic','Malgun Gothic',sans-serif}
+</style></head><body>
+<div class="panel">
+<div class="row"><button onclick="copyPost()">① 본문 복사</button><button class="sub" onclick="copyText('t')">제목 복사</button><button class="sub" onclick="copyText('g')">태그 복사</button><span id="ok"></span></div>
+<div class="row">제목: <span class="val" id="t">3D 모델링 포트폴리오, 렌더 한 장만 넣었나요? 공고가 적은 세 가지</span></div>
+<div class="row">태그: <span class="val" id="g">#3D모델러 #3D모델링 #3D포트폴리오 #3D캐릭터모델링 #캐릭터모델링 #3D배경모델러 #3D모델링취업 #3D모델링학원 #3D그래픽학원 #대전게임학원</span></div>
+<div>네이버 글쓰기 → 제목 칸에 제목 붙여넣기 → 본문 첫 줄 클릭 → <b>Ctrl+V</b> → 노란 줄 자리에 이미지 4장·지도 넣고 노란 줄 삭제 → (선택) 남색 굵은 줄은 '소제목', 💡 묶음은 '인용구' 서식 → 태그 입력 → 발행</div>
+</div>
+<div id="post">
+<p style="font-size:14px;line-height:1.6;background:#FFF3B0;color:#6B5500;margin:0;">🖼 [이미지 넣는 자리] 네이버_썸네일.png — 사진 설명: 3D 모델러 공고 세 건에 적힌 요건과 준비 순서를 같이 적었어요</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">"렌더 이미지는 꽤 모였는데 이걸로 지원해도 될까요?" 3D 모델링을 혼자 익히는 분들이 자주 묻는 말이에요.</p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">먼저 답하면 잘 나온 렌더 한 장으로는 모자라요. 게임에 넣을 수 있게 만들었다는 걸 보여 주는 화면이 같이 들어가요.</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">그래서 오늘은 채용 공고에 적힌 문장부터 볼게요. 그다음 혼자 만들 때 빠뜨리는 세 가지와 공고에서 거꾸로 잡은 준비 순서를 적었어요.</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">(2026년 12월 1일에 게임잡의 3D 모델러 공고 세 건을 직접 열어 보고 썼어요.)</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#333;margin:0;"><b>💡 먼저 결론</b></p>
+<p style="font-size:15px;line-height:1.8;color:#333;margin:0;">· 렌더 이미지만 모아서는 모자라요.</p>
+<p style="font-size:15px;line-height:1.8;color:#333;margin:0;">· 공고에는 모델링 툴, PBR 텍스처링, 엔진 활용이 나와요.</p>
+<p style="font-size:15px;line-height:1.8;color:#333;margin:0;">· 혼자 만들면 격자선, 게임용 모델, 엔진 화면을 빠뜨려요.</p>
+<p style="font-size:15px;line-height:1.8;color:#333;margin:0;">· 작품 하나를 조각, 면 줄이기, 질감, 엔진 순서로 끝내요.</p>
+<p style="margin:0;"><br></p>
+<p style="margin:0;"><br></p>
+<p style="font-size:19px;font-weight:bold;line-height:1.6;color:#1E2A78;margin:0;"><b>렌더 한 장이랑 포트폴리오, 뭐가 달라요?</b></p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">확인하려는 게 달라요. 렌더 한 장은 결과가 보기 좋은지를 보여 줘요. 포트폴리오는 그 모델을 게임에 넣을 수 있는지까지 보여 주고요.</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">· 렌더 한 장: 조명과 각도를 골라서 찍은 완성 화면이에요.</p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">· 포트폴리오: 격자선, 텍스처 맵, 엔진에 넣은 화면이 같이 들어가요.</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:14px;line-height:1.6;background:#FFF3B0;color:#6B5500;margin:0;">🖼 [이미지 넣는 자리] 공통_diff.png — 사진 설명: 렌더만 모은 것과 공고에 맞춘 묶음이 갈리는 세 군데예요</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">공고에 이런 구분이 적혀 있는 건 아니에요. 아래 공고 문장을 읽고 저희가 나눠 본 거예요.</p>
+<p style="margin:0;"><br></p>
+<p style="margin:0;"><br></p>
+<p style="font-size:19px;font-weight:bold;line-height:1.6;color:#1E2A78;margin:0;"><b>채용 공고에는 뭐라고 적혀 있어요?</b></p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">2026년 10월과 11월에 게임잡에 올라온 3D 모델러 공고 세 건을 읽었어요. 학력 칸은 세 건 다 '학력무관'이었어요. 경력 칸은 한 건이 '신입', 두 건이 '무관'이었고요.</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">· 11월 20일에 올라온 신입 캐릭터 모델러 공고는 "모델링 작업에 능숙하신 분 (MAX)"을 찾아요.</p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">· 11월 13일에 올라온 주니어 배경 모델러 공고에는 "PBR(Physically Based Rendering) 텍스처링 이해도"가 자격 요건으로 들어 있어요.</p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">· 10월 8일에 올라온 모바일 게임 캐릭터 모델러 공고는 우대 사항에 "유니티엔진에 대한 기초적인 이해와 활용이 가능하신 분"을 적었어요.</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:14px;line-height:1.6;background:#FFF3B0;color:#6B5500;margin:0;">🖼 [이미지 넣는 자리] 공통_gongo.png — 사진 설명: 공고 세 건에 적힌 말과 그 말에 맞춰 낼 것이에요</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">툴 이름은 세 건에 다 나와요. 3ds Max는 세 건 모두에 있었어요. 지브러쉬와 서브스턴스 페인터는 신입 캐릭터 모델러 공고와 주니어 배경 모델러 공고에 같이 적혀 있었고요.</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">캐릭터 쪽은 움직임까지 물어요. 모바일 게임 캐릭터 모델러 공고는 지원 자격에 "스키닝 가능하신분"을 넣었어요. 스키닝은 모델에 뼈대를 연결해서 움직이게 하는 작업이에요.</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">포트폴리오는 두 건이 필수라고 했어요. 주니어 배경 모델러 공고의 지원 서류는 "이력서(필수) / 포트폴리오(필수)"예요. 신입 캐릭터 모델러 공고의 제출서류 칸에도 "포트폴리오(필수)"라고 돼 있고요.</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">경력 칸이 '무관'이어도 익숙한 정도를 물어요. 모바일 게임 캐릭터 모델러 공고의 지원 자격에 "포토샵, 3D MAX 및 각종 그래픽 툴 숙련자"가 있어요.</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">서류 뒤에 과제가 붙기도 해요. 모바일 게임 캐릭터 모델러 공고는 전형 절차 안에 과제전형이 있어요. 주니어 배경 모델러 공고도 필요하면 과제 제출을 진행한다고 했어요.</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">고용 형태도 같이 읽어 보세요. 신입 지원을 받는 두 건은 계약직이었어요. 주니어 배경 모델러 공고는 계약 기간 1년에 "평가에 따른 정규직 전환 가능"이라고 덧붙였어요.</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">세 건은 예시예요. 회사와 프로젝트마다 달라고 하는 게 다르니 지원할 공고를 직접 읽어 보세요.</p>
+<p style="margin:0;"><br></p>
+<p style="margin:0;"><br></p>
+<p style="font-size:19px;font-weight:bold;line-height:1.6;color:#1E2A78;margin:0;"><b>혼자 만들면 뭐가 빠져요?</b></p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">여기부터는 공고에 적힌 말이 아니에요. 혼자 모델을 만들 때 자주 빠뜨리는 세 가지를 저희 의견으로 적었어요.</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">1. 격자선 화면이 없어요. 렌더 이미지만 있어서 면을 어떻게 나눴는지 안 보여요.</p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">2. 게임용 모델이 없어요. 조각한 원본만 있고 면을 줄인 모델과 면 수는 빠져 있어요.</p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">3. 엔진 화면이 없어요. 툴 안에서 찍은 화면뿐이라 게임 조명 아래 모습을 알 수 없어요.</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">하나라도 내 얘기라면 작품 수를 늘리기 전에 하나를 엔진까지 넣어 보세요.</p>
+<p style="margin:0;"><br></p>
+<p style="margin:0;"><br></p>
+<p style="font-size:19px;font-weight:bold;line-height:1.6;color:#1E2A78;margin:0;"><b>그럼 어떤 순서로 준비해요?</b></p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">공고가 적어 둔 것에서 거꾸로 잡으면 네 단계가 나와요. 이 순서도 저희가 권하는 거예요. 공고에는 없어요.</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">1. 작품 하나 정하기: 캐릭터와 배경 중 한쪽을 고르고 만들 원화 한 장을 정해요.</p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">2. 조각하고 면 줄이기: 지브러쉬로 조각한 다음 3ds Max에서 게임용으로 면을 줄여요. 격자선 화면도 저장해 둬요.</p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">3. 질감 입히기: 서브스턴스 페인터로 질감을 입혀요. 펼친 UV와 텍스처 맵도 화면으로 남기고요.</p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">4. 엔진에 넣고 묶기: 엔진에 넣어 찍고 면 수와 텍스처 크기를 적어요. 캐릭터라면 뼈대를 넣어 자세도 하나 잡아요.</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:14px;line-height:1.6;background:#FFF3B0;color:#6B5500;margin:0;">🖼 [이미지 넣는 자리] 공통_order.png — 사진 설명: 공고가 적어 둔 것에서 거꾸로 잡은 네 단계예요</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">처음이라면 캐릭터 전신 말고 무기나 소품 하나로 네 단계를 먼저 돌아 보세요. 거치는 단계가 같아서 끝까지 가 보기가 한결 쉬워요.</p>
+<p style="margin:0;"><br></p>
+<p style="margin:0;"><br></p>
+<p style="font-size:19px;font-weight:bold;line-height:1.6;color:#1E2A78;margin:0;"><b>낼 때는 어떤 형태로 내요?</b></p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">지원할 공고가 정해 둔 대로 내요. 이번에 읽은 세 건은 파일 형식을 따로 적지 않았어요. 지원은 세 건 다 회사 채용 홈페이지로 받았어요.</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">아래 셋은 저희 의견이에요.</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">· 작품마다 완성 화면, 격자선, 텍스처 맵, 엔진 화면을 한 묶음으로 넣어요.</p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">· 남이 그린 원화로 만들었다면 그린 사람과 출처를 적어요.</p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">· 팀으로 만든 건 내가 맡은 부분을 표시해요.</p>
+<p style="margin:0;"><br></p>
+<p style="margin:0;"><br></p>
+<p style="font-size:19px;font-weight:bold;line-height:1.6;color:#1E2A78;margin:0;"><b>입시에 내는 3D 작품도 똑같이 봐요?</b></p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">과정을 같이 본다는 점이 같아요. 청강문화산업대 게임콘텐츠스쿨 면접전형은 그래픽 분야에서 창작물 이미지와 제작 과정을 받아요(2027학년도 기준).</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">서류로 모집인원의 2배수를 먼저 뽑고 한 사람당 15분 이내로 면접을 봐요.</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">2028학년도 시행계획에 나온 숫자도 있어요. 이 학교 게임 전공은 면접전형으로 수시 1차에 88명, 수시 2차에 50명을 뽑아요. 평가는 면접이 전부고 학생부 성적은 안 들어가요.</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">모집요강 확정본은 2027년 5월이 지나야 나와요. 3D 작품을 어떤 형식으로 내는지는 그걸 보고 맞추세요.</p>
+<p style="margin:0;"><br></p>
+<p style="margin:0;"><br></p>
+<p style="font-size:19px;font-weight:bold;line-height:1.6;color:#1E2A78;margin:0;"><b>상담에는 뭘 가져가요?</b></p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">만들던 파일을 그대로 가져오세요. 다듬지 않아도 돼요. 아래 네 가지가 있으면 어디서 시작할지가 빨리 정해져요.</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">· 만들다 만 모델 파일이나 렌더 이미지</p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">· 격자선이나 UV 화면을 찍어 둔 것</p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">· 강의를 따라 만든 결과물</p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">· 만들고 싶은 캐릭터나 배경의 원화</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">없는 게 있으면 거기가 시작점이에요.</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">SBS아카데미게임학원 대전점에는 게임그래픽 과정이 있어요. 3D 수업은 3ds Max, 지브러쉬, 서브스턴스 페인터가 중심이에요. 비용은 과정 구성과 기간에 따라 달라서 상담에서 과정을 정한 뒤에 안내해 드려요.</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">국비로 배우고 싶다면 순서는 상담, 고용24에서 과정 확인, 카드 신청이에요. 고용24에 올라간 대전점 국비 과정은 게임그래픽, 웹툰, 게임프로그래밍(유니티) 셋이에요.</p>
+<p style="margin:0;"><br></p>
+<p style="margin:0;"><br></p>
+<p style="font-size:19px;font-weight:bold;line-height:1.6;color:#1E2A78;margin:0;"><b>따라 만든 칼만 다섯 자루인 고2 (가상 사례)</b></p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">아래는 상담에서 자주 나오는 고민을 재구성한 가상 사례예요.</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">고등학교 2학년이에요. 영상 강의를 따라 칼과 방패를 여러 개 만들어 왔어요.</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">고민은 이거였어요. "렌더는 그럴듯한데 이걸 입시에 낼 수 있어요?"</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">같이 열어 보니 전부 강의와 같은 모양이었어요. 직접 정한 디자인은 없었고 격자선 화면이나 엔진에 넣은 화면도 없었어요.</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">계획은 이렇게 잡았어요. 겨울방학 동안 직접 그린 소품 하나를 조각부터 엔진까지 끝내요. 진학은 포트폴리오와 면접으로 뽑는 전형을 목표로 하고 형식은 요강이 나오면 맞추기로 했어요.</p>
+<p style="margin:0;"><br></p>
+<p style="margin:0;"><br></p>
+<p style="font-size:19px;font-weight:bold;line-height:1.6;color:#1E2A78;margin:0;"><b>다음 글에서 이어서 알려드릴게요</b></p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">· 3D 모델링은 뭐부터 배워요? '게임 3D 모델링' 글에 툴 역할과 제작 순서를 적어 뒀어요.</p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">· 3ds Max는 어떻게 시작해요? '3ds Max 입문' 글로 이어져요.</p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">· 면접전형에는 뭘 내요? '청강대 게임과 포트폴리오' 글에서 다뤘어요.</p>
+<p style="margin:0;"><br></p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;font-size:13px;color:#888;"><b>참고 자료 (2026년 12월 1일 확인)</b></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;font-size:13px;color:#888;">· 게임잡 「[NC][단기계약직] [Project JSY] AAA콘솔 액션 RPG 프로젝트 캐릭터 모델러 모집」(NC, 2026년 11월 20일 등록) — 지원자격, 제출서류</p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;font-size:13px;color:#888;">· 게임잡 「[제우스] (계약직) 주니어 3D 배경 모델러」(에이버튼, 2026년 11월 13일 등록) — 고용 형태, 자격 요건, 우대 사항, 전형 과정 및 지원 서류</p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;font-size:13px;color:#888;">· 게임잡 「[마비노기 모바일] 3D 캐릭터 모델러 모집」(데브캣, 2026년 10월 8일 등록) — 지원 자격, 우대 사항, 전형 절차</p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;font-size:13px;color:#888;">· ZDNet Korea 2026년 9월 9일 기사 — 청강문화산업대 게임콘텐츠스쿨 2027학년도 면접전형 제출물과 면접 방식</p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;font-size:13px;color:#888;">· 청강문화산업대학교 「2028학년도 입학전형 시행계획」(2026년 4월) — 게임 전공 면접전형 모집인원과 반영 비율</p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;font-size:13px;color:#888;">공고는 마감되면 내려가고 요강은 해마다 바뀌어요. 지원하기 전에 원문을 다시 확인해 주세요.</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;color:#bbb;">─────────────</p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">SBS아카데미게임학원 대전점 입시&amp;취업상담팀</p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">📍 대전광역시 서구 대덕대로 179, 5층 (둔산동, 엠제이굿모닝어학원빌딩 501호)</p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">📞 042-716-7439</p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">🕘 운영시간 09:00~22:00</p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">만들던 모델을 가져오시면 지금 어디쯤인지 같이 보고 맞는 과정과 시작 순서를 정해 드려요.</p>
+<p style="margin:0;"><br></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">▶ 온라인 상담 신청(1~2분): <a href="https://docs.google.com/forms/d/e/1FAIpQLSf95pz1dP6hum4XX93TrrXMCAbCY4304xuq8iRFZPAvpzJEIw/viewform?usp=pp_url&amp;entry.607658700=%EB%84%A4%EC%9D%B4%EB%B2%84+%EB%B8%94%EB%A1%9C%EA%B7%B8">https://docs.google.com/forms/d/e/1FAIpQLSf95pz1dP6hum4XX93TrrXMCAbCY4304xuq8iRFZPAvpzJEIw/viewform?usp=pp_url&amp;entry.607658700=%EB%84%A4%EC%9D%B4%EB%B2%84+%EB%B8%94%EB%A1%9C%EA%B7%B8</a></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">▶ 게임학원 홈페이지: <a href="https://dj-001.sbsgameacademy.com/?utm_source=naver&amp;utm_medium=blog&amp;utm_campaign=2026-12-01_게임-3D-모델러-포트폴리오">https://dj-001.sbsgameacademy.com/?utm_source=naver&amp;utm_medium=blog&amp;utm_campaign=2026-12-01_게임-3D-모델러-포트폴리오</a></p>
+<p style="font-size:15px;line-height:1.8;color:#222;margin:0;">▶ 웹툰학원 홈페이지: <a href="https://dj-001.sbswebtoon.com/?utm_source=naver&amp;utm_medium=blog&amp;utm_campaign=2026-12-01_게임-3D-모델러-포트폴리오">https://dj-001.sbswebtoon.com/?utm_source=naver&amp;utm_medium=blog&amp;utm_campaign=2026-12-01_게임-3D-모델러-포트폴리오</a></p>
+<p style="margin:0;"><br></p>
+<p style="font-size:14px;line-height:1.6;background:#FFF3B0;color:#6B5500;margin:0;">📍 [지도 넣는 자리] 툴바 '장소' → "SBS아카데미게임학원 대전점" 검색 → 추가 → 이 줄 삭제</p>
+</div>
+<script>
+function flash(m){const o=document.getElementById('ok');o.textContent=m;setTimeout(()=>o.textContent='',2500)}
+function copyPost(){const r=document.createRange();r.selectNodeContents(document.getElementById('post'));const s=getSelection();s.removeAllRanges();s.addRange(r);const ok=document.execCommand('copy');s.removeAllRanges();flash(ok?'본문 복사됨 — 네이버 본문에 Ctrl+V':'복사 실패 — 본문을 드래그해 Ctrl+C')}
+function copyText(id){navigator.clipboard.writeText(document.getElementById(id).innerText).then(()=>flash('복사됨'),()=>{const r=document.createRange();r.selectNodeContents(document.getElementById(id));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();flash('복사됨')})}
+</script>
+</body></html>
