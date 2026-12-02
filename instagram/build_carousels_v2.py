@@ -2159,6 +2159,89 @@ MD6 = f"""{DARK}
 </div>
 """
 
+# ---------- 31 웹툰 작가, 1화는 끝냈나요? (2026-12-02, posts/2026-12-02_웹툰-작가-되는-법) ----------
+# 근거: 위 글(2026 고등학생 웹툰 공모전 요강의 접수서류 "최소 20컷"·2화 스토리라인, 2026년 5월 플랫폼 웹툰 모집 기사의 제출물,
+# 사람인 웹툰 제작사 공고 4건 2026년 11~12월 — 따옴표 안은 요강·공고 문장의 일부를 그대로 옮김. 2026-12-02 원문 열람).
+# 세 갈래 구분·혼자 할 때 막히는 세 군데·준비 네 단계는 작성자 정리·조언이라 장마다 밝힌다.
+# 후킹 규칙(적용규칙.md '멈추게 하는 표지'): 표지는 답 대신 상황을 묻고(1화는 끝냈나요?), 장면 = 스무 칸 중 세 칸만 채워진 원고. 마지막 장은 저장 → 상담.
+# 플랫폼·회사명·학원비·과정 상세 없음. 같은 날 릴스 r30의 정보 판과 같은 내용.
+WT_CHIP, WT_SERIES = "웹툰", "웹툰 작가, 1화는 끝냈나요?"
+
+
+def wt_cuts(done, total=20, per=10):
+    cells = []
+    for i in range(total):
+        if i < done:
+            cells.append('<div style="width:72px;height:72px;background:#fff"></div>')
+        else:
+            cells.append(f'<div style="width:72px;height:72px;border:4px dashed {W70}"></div>')
+    rows = "".join(f'<div style="display:flex;gap:14px">{"".join(cells[r:r + per])}</div>' for r in range(0, total, per))
+    return f'<div style="display:flex;flex-direction:column;gap:14px">{rows}</div>'
+
+
+# 1 표지 — 네이비 바탕, 상황을 묻는 큰 글자 + 한 장면(스무 칸 중 세 칸)
+WT1 = f"""{DARK}
+<div style="margin-top:26px;font-size:42px;font-weight:600;color:{W70};letter-spacing:-.5px">웹툰 작가가 되고 싶다면</div>
+<div style="margin-top:14px;font-size:206px;line-height:1.02;font-weight:800;letter-spacing:-9px;margin-left:-8px;white-space:nowrap">1화는<br>끝냈나요?</div>
+<div style="margin-top:44px">{wt_cuts(3)}</div>
+<p class="small" style="margin-top:14px">스무 칸 중 세 칸</p>
+<h1 style="margin-top:36px;font-size:68px;letter-spacing:-2.5px">공모전은 완성한<br>1화부터 받아요.</h1>
+<p class="lead" style="margin-top:20px;color:{W70}">세 갈래 길과 길마다 내는 것을 담았어요.</p>
+"""
+
+# 2 세 갈래 — 순서 아님
+WT2 = f"""
+<h1 style="margin-top:48px;font-size:88px">웹툰 작가가 되는<br>길은 세 갈래예요.</h1>
+{submit("올리기", "플랫폼 도전 코너에 연재하면서<br>독자 반응을 쌓아요", True)}
+{submit("공모·투고", "정해진 기간에<br>원고와 기획안을 내요")}
+{submit("제작사", "펜터치, 채색, 콘티 가운데<br>한 파트로 취업해요")}
+<p class="body" style="margin-top:48px">어느 길로 가도 그림 실력만 보지는 않아요.<br>끝낸 원고를 같이 내라고 해요.</p>
+<p class="small" style="margin-top:auto;padding-bottom:40px">세 갈래로 나눈 건 저희 정리예요. 한 길만 골라야 하는 것도 아니에요.</p>
+"""
+
+# 3 요강과 공고 문장 — 순서 아님
+WT3 = f"""
+<h1 style="margin-top:48px;font-size:88px">요강과 공고에는<br>이렇게 적혀 있어요.</h1>
+{submit("공모", "1화 완성 원고 &quot;최소 20컷&quot;<br>2화는 스토리라인으로 냈어요", True)}
+{submit("투고", "전체 시놉시스, 1화 완성 원고<br>2~3화 분량 그림 콘티")}
+{submit("제작사", "&quot;서류심사: 포트폴리오 100%&quot;<br>서류 뒤에 사전과제가 붙어요")}
+<p class="body" style="margin-top:48px">제작사 공고 네 건 중 세 건은<br>신입도 지원할 수 있다고 적었어요.</p>
+<p class="small" style="margin-top:auto;padding-bottom:40px">2026년 고등학생 웹툰 공모전 요강, 5월 플랫폼 모집 기사, 사람인 공고 4건(11~12월).</p>
+"""
+
+# 4 혼자 할 때 막히는 곳 — 순서 아님
+WT4 = f"""
+<h1 style="margin-top:48px;font-size:88px">혼자 하면<br>여기서 막혀요.</h1>
+{submit("1화", "캐릭터 그림은 많은데<br>끝까지 그린 한 화가 없어요", True)}
+{submit("콘티", "컷을 안 나누고 바로 그리다가<br>중간에 멈춰요")}
+{submit("시간", "한 화에 며칠 걸리는지<br>재 본 적이 없어요")}
+<p class="body" style="margin-top:48px">하나라도 내 얘기라면 새 캐릭터 말고<br>짧은 이야기 하나를 끝내 보세요.</p>
+<p class="small" style="margin-top:auto;padding-bottom:40px">요강이나 공고에 있는 말이 아니라 저희 의견이에요.</p>
+"""
+
+# 5 준비 순서 — 실제 순서이므로 번호
+WT5 = f"""
+<h1 style="margin-top:48px;font-size:88px">요강에서 거꾸로<br>잡은 네 단계.</h1>
+{step(1, "길 정하기", "내 이야기를 연재할지 한 파트로 취업할지 골라요")}
+{step(2, "콘티로 끝까지 가기", "짧은 이야기 하나를 컷으로 나눠요")}
+{step(3, "1화 완성하기", "20컷부터 채색까지 끝내고 걸린 시간을 적어요")}
+{step(4, "요강에 맞춰 묶기", "시놉시스와 다음 화 콘티를 붙여요", True)}
+<p class="small" style="margin-top:auto;padding-bottom:40px">이 순서는 저희가 권하는 거예요. 요강엔 없어요.</p>
+"""
+
+# 6 저장 + 상담 — 네이비 바탕
+WT6 = f"""{DARK}
+<h1 style="margin-top:36px;font-size:104px;letter-spacing:-4px">저장해 두고<br>원고 시작할 때<br>꺼내 보세요.</h1>
+<div style="margin-top:44px;width:260px;height:14px;background:{ORANGE}"></div>
+<p class="lead" style="margin-top:44px">그리던 원고를<br>그대로 가져오세요.</p>
+<p class="body" style="margin-top:24px;color:{W70}">1화, 콘티, 걸린 시간 중<br>어디가 비었는지 같이 봐요.</p>
+<div class="body" style="margin-top:36px;line-height:1.8">
+<p>프로필 링크에서 <b style="color:{ORANGE}">상담 신청</b> &nbsp;<span class="small">1~2분</span></p>
+<p>전화 042-716-7439 &nbsp;<span class="small">09:00~22:00</span></p>
+<p>대전광역시 서구 대덕대로 179, 5층<br><span class="small">둔산동, 엠제이굿모닝어학원빌딩 501호</span></p>
+</div>
+"""
+
 SETS = {
     "02": ("입시", "성적 0%, 포트폴리오 100%", [S1, S2, S3, S4, S5, S6]),
     "03": (K_CHIP, K_SERIES, [K1, K2, K3, K4, K5, K6, K7]),
@@ -2189,6 +2272,7 @@ SETS = {
     "28": (PL_CHIP, PL_SERIES, [PL1, PL2, PL3, PL4, PL5, PL6]),
     "29": (HB_CHIP, HB_SERIES, [HB1, HB2, HB3, HB4, HB5, HB6]),
     "30": (MD_CHIP, MD_SERIES, [MD1, MD2, MD3, MD4, MD5, MD6]),
+    "31": (WT_CHIP, WT_SERIES, [WT1, WT2, WT3, WT4, WT5, WT6]),
 }
 
 if __name__ == "__main__":

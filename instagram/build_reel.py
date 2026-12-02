@@ -142,7 +142,64 @@ R29 = dict(
     ],
 )
 
-REELS = {"28": R28, "29": R29}
+# ---------- r30 웹툰 작가, 끝까지 그려 봤나요? (2026-12-02) ----------
+# 원본: 본사 유튜브 쇼츠 vb9Vyjf4_ig 「웹툰 작가 되고 싶은 사람? 이거 꼭 보세요」(2024-12-09, 57.1초, 1080×1920) — 청강대 웹툰학과 합격생 인터뷰 미리보기.
+#   본사 인스타 대조(2026-12-02, 로그인한 크롬으로 릴스 탭 280편·2023-09까지): 2024-12~2025-06에는 본사 릴스가 한 편도 없어 겹치지 않음.
+#   먼저 고른 sTzdWwLf8B8(플랫폼 결)은 본사 인스타 2026-06-02 릴스와 같은 영상이라 버림.
+# 쓰는 구간: 15.35~52.3초(장면 전환 15.349·52.386 사이, 두 질문의 답을 끊지 않고 씀).
+#   자막 요지 — ① 포트폴리오 준비에서 힘들었던 점: 혼자 스토리를 짜고 연출하는 게 처음이라 어려웠고, 혼자서 끝까지 해낸 경험이 기억에 남는다
+#   ② 받은 도움: 어떤 장르를 해야 독자가 좋아할지 고민을 상담하듯 이야기했다.
+# 화면 배치: 원본 제목 띠(0~320px)는 우리 상단 띠로, 아래 '풀버전 보러가기' 띠(1600px~)는 빈 네이비로 덮는다(우리 계정에는 풀버전이 없음).
+#   정보 판은 얼굴과 말 자막 사이(1150~1486px). 인물 이름은 원본에도 없고 우리도 쓰지 않는다. 본사 채널 영상임을 화면과 캡션에 밝힌다.
+# 더한 정보(원본에 없음): ① 지금 말하는 대목이 어디인지(스토리·연출·끝까지) ② 웹툰 작가가 되는 세 갈래와 갈래마다 내는 것
+#   (posts/2026-12-02_웹툰-작가-되는-법, 같은 날 카드 31과 같은 내용, 저희가 정리한 것임을 화면에 밝힘).
+R30_CSS = f"""
+.band{{height:330px;padding:112px 64px 0}}
+.band .who{{font-size:36px}}
+.band h1{{margin-top:8px;font-size:98px;line-height:1.08;white-space:nowrap}}
+.panel{{top:1150px;height:336px;padding:26px 64px 0;border-top:6px solid {ORANGE}}}
+.panel .k{{font-size:34px}}
+.steps{{margin-top:16px;gap:14px;font-size:46px}}
+.steps b{{padding:8px 22px}}
+.steps b.dim{{border-color:rgba(255,255,255,.35);color:rgba(255,255,255,.45)}}
+.panel .note{{margin-top:14px;font-size:38px;line-height:1.3;font-weight:700}}
+.panel .tiny{{bottom:16px;left:64px;font-size:25px}}
+.foot{{position:absolute;left:0;right:0;top:1600px;height:320px;background:{NAVY}}}
+"""
+R30_BAND = '<div class="band"><p class="who">웹툰 작가가 되고 싶다면</p><h1>끝까지 그려 봤나요<span class="mark">?</span></h1></div><div class="foot"></div>'
+R30_SRC = "화면은 본사 채널의 청강대 웹툰학과 합격생 인터뷰예요."
+
+
+def r30_stuck(hot):
+    names = ["스토리", "연출", "끝까지 완성"]
+    chips = "".join(f'<b class="{"hot" if i == hot else "dim"}">{n}</b>' for i, n in enumerate(names))
+    return R30_BAND + f'<div class="panel"><p class="k">혼자 준비할 때 막히는 곳</p><div class="steps">{chips}</div><p class="tiny">{R30_SRC}</p></div>'
+
+
+def r30_route(n, note=""):
+    names = ['직접 올리기', '공모·투고', '제작사 취업']
+    chips = "".join(f'<b class="{"hot" if i < n else "dim"}">{x}</b>' for i, x in enumerate(names))
+    extra = f'<p class="note">{note}</p>' if note else ""
+    return R30_BAND + f'<div class="panel"><p class="k">웹툰 작가가 되는 길은 세 갈래예요</p><div class="steps">{chips}</div>{extra}<p class="tiny">세 갈래는 저희 정리예요. 화면은 본사 채널의 합격생 인터뷰예요.</p></div>'
+
+
+R30 = dict(
+    slug="웹툰-작가-끝까지", css=R30_CSS,
+    t0=15.35, t1=52.3, end=2.6,
+    overlays=[  # 시간은 잘라 낸 구간 기준(초)
+        ("s1", r30_stuck(0), 0.0, 2.0),
+        ("s2", r30_stuck(1), 2.0, 9.6),
+        ("s3", r30_stuck(2), 9.6, 13.5),
+        ("a1", r30_route(1), 13.5, 18.0),
+        ("a2", r30_route(2), 18.0, 22.5),
+        ("a3", r30_route(3), 22.5, 27.0),
+        ("a4", r30_route(3, "공모와 투고는 완성한 1화부터 받아요."), 27.0, 36.95),
+        ("end", end("저장해 두고<br>원고 시작할 때<br>꺼내 보세요.", "그리던 원고, 그대로 가져오세요.<br>어디서 막혔는지 같이 봐요.",
+                    "프로필 링크에서 상담 신청", "SBS아카데미게임학원 대전점<br>전화 042-716-7439 · 둔산동"), 36.95, 39.55),
+    ],
+)
+
+REELS = {"28": R28, "29": R29, "30": R30}
 
 RENDER_JS = r"""
 const { chromium } = require("playwright");
