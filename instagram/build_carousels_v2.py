@@ -2242,6 +2242,88 @@ WT6 = f"""{DARK}
 </div>
 """
 
+# ---------- 32 웹툰 PD, 그림 못 그려도 될까요? (2026-12-03, posts/2026-12-03_웹툰-PD-되는-법) ----------
+# 근거: 위 글(사람인 웹툰 PD 채용 공고 4건 2026년 11월 접수 시작 — 따옴표 안은 공고 주요업무·필수사항 문장의 일부를 그대로 옮김,
+# 한국고용정보원 직업사전 '웹툰PD' 항목. 2026-12-03 원문 열람).
+# 혼자 할 때 막히는 세 군데·준비 네 단계는 작성자 의견·조언이라 장마다 밝힌다.
+# 후킹 규칙(적용규칙.md '멈추게 하는 표지'): 표지는 답 대신 상황을 묻고(웹툰 PD는 될까요?), 장면 = 공고 네 장과 큰 숫자 0건. 마지막 장은 저장 → 상담.
+# 회사명·학원비·과정 상세 없음. 같은 날 릴스 r31의 정보 판과 같은 내용.
+PD_CHIP, PD_SERIES = "웹툰", "웹툰 PD, 그림 못 그려도 될까요?"
+
+
+def pd_sheet():
+    line = f'<div style="height:10px;background:{W70};margin-top:16px"></div>'
+    return (f'<div style="width:128px;height:168px;border:4px solid #fff;padding:20px 18px 0">'
+            f'<div style="height:14px;width:60%;background:#fff"></div>{line}{line}'
+            f'<div style="height:10px;width:70%;background:{W70};margin-top:16px"></div></div>')
+
+
+# 1 표지 — 네이비 바탕, 상황을 묻는 큰 글자 + 한 장면(공고 네 장, 0건)
+PD1 = f"""{DARK}
+<div style="margin-top:26px;font-size:42px;font-weight:600;color:{W70};letter-spacing:-.5px">웹툰은 좋아하는데 그림은 자신 없다면</div>
+<div style="margin-top:14px;font-size:196px;line-height:1.04;font-weight:800;letter-spacing:-9px;margin-left:-8px;white-space:nowrap">웹툰 PD는<br>될까요?</div>
+<div style="margin-top:44px;display:flex;align-items:flex-end;gap:20px">
+{pd_sheet()}{pd_sheet()}{pd_sheet()}{pd_sheet()}
+<div style="margin-left:26px;font-size:168px;line-height:.9;font-weight:800;letter-spacing:-6px;color:{ORANGE}">0건</div>
+</div>
+<p class="small" style="margin-top:14px">공고 네 건 중 작화 실력을 자격요건에 적은 곳</p>
+<h1 style="margin-top:36px;font-size:68px;letter-spacing:-2.5px">공고는 다른 걸<br>물었어요.</h1>
+<p class="lead" style="margin-top:20px;color:{W70}">PD가 하는 일과 공고가 찾는 사람을 담았어요.</p>
+"""
+
+# 2 하는 일 — 순서 아님
+PD2 = f"""
+<h1 style="margin-top:48px;font-size:88px">웹툰 PD는<br>이런 일을 해요.</h1>
+{submit("기획", "&quot;웹툰 기획 및<br>제작 일정 관리&quot;", True)}
+{submit("작가", "&quot;작가 서치, 테스트,<br>매칭 및 계약 업무&quot;")}
+{submit("원고", "&quot;원고 검수 및<br>퀄리티 관리&quot;")}
+<p class="body" style="margin-top:48px">네 건 모두 작가와 소통하거나 관리하는 일을<br>주요업무에 넣었어요.</p>
+<p class="small" style="margin-top:auto;padding-bottom:40px">따옴표 안은 공고 주요업무 칸의 문장 일부예요. 사람인 웹툰 PD 공고 4건(2026년 11월 접수 시작).</p>
+"""
+
+# 3 공고가 찾는 사람 — 순서 아님
+PD3 = f"""
+<h1 style="margin-top:48px;font-size:88px">공고는 이런<br>사람을 찾아요.</h1>
+{submit("읽은 양", "&quot;장르 불문 웹소설,<br>웹툰 애독자&quot;", True)}
+{submit("툴", "세 건이 포토샵이나<br>클립스튜디오를 적었어요")}
+{submit("문서", "세 건이 문서 작성이나<br>사무 프로그램을 적었어요")}
+<p class="body" style="margin-top:48px">네 건 중 두 건은 신입 지원을 받았어요.<br>작화 실력을 자격요건에 적은 곳은 없었어요.</p>
+<p class="small" style="margin-top:auto;padding-bottom:40px">사람인 웹툰 PD 공고 4건(2026년 11월 접수 시작, 12월 3일 열람). 공고는 달마다 바뀌어요.</p>
+"""
+
+# 4 혼자 할 때 막히는 곳 — 순서 아님
+PD4 = f"""
+<h1 style="margin-top:48px;font-size:88px">혼자 하면<br>여기서 막혀요.</h1>
+{submit("읽기", "많이 봤는데 왜 재미있는지<br>적어 본 적이 없어요", True)}
+{submit("기획안", "아이디어는 있는데<br>끝까지 쓴 기획안이 없어요")}
+{submit("원고 파일", "컷을 옮기거나 대사를<br>넣어 본 적이 없어요")}
+<p class="body" style="margin-top:48px">하나라도 내 얘기라면 새 작품을 더 읽기 전에<br>읽은 작품 하나를 글로 정리해 보세요.</p>
+<p class="small" style="margin-top:auto;padding-bottom:40px">공고에 있는 말이 아니라 저희 의견이에요.</p>
+"""
+
+# 5 준비 순서 — 실제 순서이므로 번호
+PD5 = f"""
+<h1 style="margin-top:48px;font-size:88px">공고에서 거꾸로<br>잡은 네 단계.</h1>
+{step(1, "읽고 적기", "다섯 편을 골라 다음 화를 누르는 이유를 적어요")}
+{step(2, "원고 파일 다뤄 보기", "포토샵, 클립스튜디오로 대사를 넣고 컷을 옮겨요")}
+{step(3, "기획안 한 편 끝내기", "한 줄 소개부터 1~3화 글콘티까지 써요", True)}
+{step(4, "공고에 맞춰 묶기", "기획안은 포트폴리오로, 읽은 기록은 자기소개서로")}
+<p class="small" style="margin-top:auto;padding-bottom:40px">이 순서는 저희가 권하는 거예요. 공고엔 없어요.</p>
+"""
+
+# 6 저장 + 상담 — 네이비 바탕
+PD6 = f"""{DARK}
+<h1 style="margin-top:36px;font-size:104px;letter-spacing:-4px">저장해 두고<br>기획안 쓸 때<br>꺼내 보세요.</h1>
+<div style="margin-top:44px;width:260px;height:14px;background:{ORANGE}"></div>
+<p class="lead" style="margin-top:44px">읽은 작품 목록을<br>그대로 가져오세요.</p>
+<p class="body" style="margin-top:24px;color:{W70}">읽은 기록, 기획안, 원고 파일 중<br>어디가 비었는지 같이 봐요.</p>
+<div class="body" style="margin-top:36px;line-height:1.8">
+<p>프로필 링크에서 <b style="color:{ORANGE}">상담 신청</b> &nbsp;<span class="small">1~2분</span></p>
+<p>전화 042-716-7439 &nbsp;<span class="small">09:00~22:00</span></p>
+<p>대전광역시 서구 대덕대로 179, 5층<br><span class="small">둔산동, 엠제이굿모닝어학원빌딩 501호</span></p>
+</div>
+"""
+
 SETS = {
     "02": ("입시", "성적 0%, 포트폴리오 100%", [S1, S2, S3, S4, S5, S6]),
     "03": (K_CHIP, K_SERIES, [K1, K2, K3, K4, K5, K6, K7]),
@@ -2273,6 +2355,7 @@ SETS = {
     "29": (HB_CHIP, HB_SERIES, [HB1, HB2, HB3, HB4, HB5, HB6]),
     "30": (MD_CHIP, MD_SERIES, [MD1, MD2, MD3, MD4, MD5, MD6]),
     "31": (WT_CHIP, WT_SERIES, [WT1, WT2, WT3, WT4, WT5, WT6]),
+    "32": (PD_CHIP, PD_SERIES, [PD1, PD2, PD3, PD4, PD5, PD6]),
 }
 
 if __name__ == "__main__":

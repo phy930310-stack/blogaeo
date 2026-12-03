@@ -199,7 +199,68 @@ R30 = dict(
     ],
 )
 
-REELS = {"28": R28, "29": R29, "30": R30}
+# ---------- r31 '뒤에 재밌어요', 지금도 통할까요? (2026-12-03) ----------
+# 원본: 본사 유튜브 쇼츠 b0N6oXOLw_Q 「독자에 맞춰 글을 써야 하는 이유」(2025-12-02, 87초, 1080×1920) — 본사 웹소설 토크쇼 강연의 한 대목, 말 자막 있음.
+#   본사 인스타 대조(2026-12-03, 로그인한 크롬으로 릴스 탭 370편): 2025-12-02에 올린 릴스가 없고,
+#   앞뒤 릴스(2025-11-13·11-14 두 편·12-19·12-26)를 열어 보니 지스타·게임 소식·웹툰 퀴즈라 겹치지 않음.
+#   웹툰 PD를 다룬 쇼츠 7편은 모두 유튜브 게시일과 같은 날 본사 릴스가 있어 쓰지 않음.
+# 쓰는 구간: 49.03~86.9초(쉬는 구간 48.11~49.03 뒤부터 말이 끝나는 86.4초까지, 끊지 않음).
+#   자막 요지 — 예전에는 독자에게 '좀 더 참아, 뒤에 재밌어'라고 할 수 있었다 → 지금은 '다음 화부터 재밌습니다'가 안 통한다
+#   → 붙잡아야 하는 독자는 지금의 독자고, 지금은 훨씬 직관적인 걸 본다.
+# 화면 배치: 원본 제목 띠(0~655px, 강연자 이름이 들어 있음)는 우리 상단 띠와 정보 판으로, 아래 손글씨 소개(1470px~, 강연자 이름)는 빈 네이비로 덮는다.
+#   영상(655~1262px)과 말 자막(~1400px)은 그대로 둔다. 인물 이름은 쓰지 않고, 본사 채널 영상임을 화면과 캡션에 밝힌다.
+# 더한 정보(원본에 없음): ① 지금 말하는 대목(예전 독자·지금 독자) ② 작품 기획을 맡는 직업 웹툰 PD의 일 세 가지와 공고가 작화 실력을 묻지 않았다는 점
+#   (posts/2026-12-03_웹툰-PD-되는-법, 같은 날 카드 32와 같은 내용, 저희가 붙인 이야기임을 화면에 밝힘).
+R31_CSS = f"""
+.band{{height:392px;padding:112px 64px 0}}
+.band .who{{font-size:36px}}
+.band h1{{margin-top:8px;font-size:90px;line-height:1.1;white-space:nowrap;letter-spacing:-3.5px}}
+.panel{{top:386px;height:270px;padding:20px 64px 0;border-top:6px solid {ORANGE}}}
+.panel .k{{font-size:34px}}
+.steps{{margin-top:14px;gap:14px;font-size:44px}}
+.steps b{{padding:8px 22px}}
+.steps b.dim{{border-color:rgba(255,255,255,.35);color:rgba(255,255,255,.45)}}
+.panel .note{{margin-top:14px;font-size:36px;line-height:1.3;font-weight:700}}
+.foot{{position:absolute;left:0;right:0;top:1420px;height:500px;background:{NAVY};padding:22px 64px 0;font-size:26px;font-weight:500;color:{W70}}}
+"""
+R31_BAND = '<div class="band"><p class="who">웹툰·웹소설 일을 하고 싶다면</p><h1>‘뒤에 재밌어요’<br>지금도 통할까요<span class="mark">?</span></h1></div>'
+
+
+def r31_foot(text):
+    return f'<div class="foot">{text}</div>'
+
+
+def r31_reader(hot, note):
+    names = ["예전 독자", "지금 독자"]
+    chips = "".join(f'<b class="{"hot" if i == hot else "dim"}">{n}</b>' for i, n in enumerate(names))
+    return (R31_BAND + f'<div class="panel"><p class="k">강연에서 지금 말하는 독자</p><div class="steps">{chips}</div><p class="note">{note}</p></div>'
+            + r31_foot("화면은 본사 채널의 웹소설 토크쇼 강연이에요."))
+
+
+def r31_pd(n, note=""):
+    names = ["기획", "작가 소통", "원고 검수"]
+    chips = "".join(f'<b class="{"hot" if i < n else "dim"}">{x}</b>' for i, x in enumerate(names))
+    extra = f'<p class="note">{note}</p>' if note else ""
+    return (R31_BAND + f'<div class="panel"><p class="k">작품 기획을 맡는 직업, 웹툰 PD</p><div class="steps">{chips}</div>{extra}</div>'
+            + r31_foot("PD 이야기는 강연 내용이 아니라 저희가 붙였어요. 화면은 본사 채널 강연이에요."))
+
+
+R31 = dict(
+    slug="뒤에-재밌어요-웹툰PD", css=R31_CSS,
+    t0=49.03, t1=86.9, end=2.6,
+    overlays=[  # 시간은 잘라 낸 구간 기준(초)
+        ("s1", r31_reader(0, "‘좀 참아, 뒤에 재밌어’가 통했대요."), 0.0, 9.9),
+        ("s2", r31_reader(1, "‘다음 화부터 재밌어요’가 안 통한대요."), 9.9, 20.4),
+        ("a1", r31_pd(1), 20.4, 24.0),
+        ("a2", r31_pd(2), 24.0, 27.5),
+        ("a3", r31_pd(3), 27.5, 31.0),
+        ("a4", r31_pd(3, "공고 네 건 중 작화 실력을 물은 곳은 없었어요."), 31.0, 37.87),
+        ("end", end("저장해 두고<br>기획안 쓸 때<br>꺼내 보세요.", "읽은 작품 목록, 그대로 가져오세요.<br>어디부터 채울지 같이 봐요.",
+                    "프로필 링크에서 상담 신청", "SBS아카데미게임학원 대전점<br>전화 042-716-7439 · 둔산동"), 37.87, 40.47),
+    ],
+)
+
+REELS = {"28": R28, "29": R29, "30": R30, "31": R31}
 
 RENDER_JS = r"""
 const { chromium } = require("playwright");
