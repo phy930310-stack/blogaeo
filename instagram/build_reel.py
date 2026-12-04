@@ -260,7 +260,41 @@ R31 = dict(
     ],
 )
 
-REELS = {"28": R28, "29": R29, "30": R30, "31": R31}
+# ── r32 「글이 안 써질 때, 100점을 쓰려 하나요?」 — 원본 GAm4DExxbLA(본사 웹소설 토크쇼 강연, 화면 배치가 r31과 같음)
+R32_BAND = '<div class="band"><p class="who">웹소설을 쓰고 싶다면</p><h1>글이 안 써질 때<br>100점을 쓰려 하나요<span class="mark">?</span></h1></div>'
+
+
+def r32_talk(hot, note):
+    names = ["100점 쓰기", "80점 쓰기"]
+    chips = "".join(f'<b class="{"hot" if i == hot else "dim"}">{n}</b>' for i, n in enumerate(names))
+    return (R32_BAND + f'<div class="panel"><p class="k">강연에서 지금 하는 말</p><div class="steps">{chips}</div><p class="note">{note}</p></div>'
+            + r31_foot("화면은 본사 채널의 웹소설 토크쇼 강연이에요."))
+
+
+def r32_route(n, note=""):
+    names = ["무료 연재", "투고", "공모전"]
+    chips = "".join(f'<b class="{"hot" if i < n else "dim"}">{x}</b>' for i, x in enumerate(names))
+    extra = f'<p class="note">{note}</p>' if note else ""
+    return (R32_BAND + f'<div class="panel"><p class="k">그 80점, 내놓는 길은 세 가지</p><div class="steps">{chips}</div>{extra}</div>'
+            + r31_foot("데뷔 경로는 강연 내용이 아니라 저희가 붙였어요.<br>수치는 2024년 웹소설 산업 현황 실태조사(창작자 800명 응답)."))
+
+
+R32 = dict(
+    slug="글이-안-써질-때-웹소설", css=R31_CSS,
+    t0=0.0, t1=42.3, end=2.6, mute_tail=True,
+    overlays=[  # 시간은 잘라 낸 구간 기준(초)
+        ("s1", r32_talk(-1, "잘될 기대 없이, 배우려고 썼대요."), 0.0, 14.9),
+        ("s2", r32_talk(0, "역량이 100일 때 100점은 어렵대요."), 14.9, 27.3),
+        ("s3", r32_talk(1, "80을 쓰다 보면 역량이 는대요."), 27.3, 32.4),
+        ("a1", r32_route(1), 32.4, 34.8),
+        ("a2", r32_route(2), 34.8, 37.0),
+        ("a3", r32_route(3, "작가 800명 중 54.9%가 무료 연재로 데뷔했어요."), 37.0, 42.3),
+        ("end", end("저장해 두고<br>글이 막힐 때<br>꺼내 보세요.", "쓰다 만 원고, 그대로 가져오세요.<br>어디서 멈췄는지 같이 봐요.",
+                    "프로필 링크에서 상담 신청", "SBS아카데미게임학원 대전점<br>전화 042-716-7439 · 둔산동"), 42.3, 44.9),
+    ],
+)
+
+REELS = {"28": R28, "29": R29, "30": R30, "31": R31, "32": R32}
 
 RENDER_JS = r"""
 const { chromium } = require("playwright");
@@ -308,7 +342,10 @@ def main():
         chain.append(f"[{last}][{i}:v]overlay=0:0:enable='between(t,{a},{b - 0.001})'[v{i}]")
         last = f"v{i}"
     fade = t1 - t0 - 0.4
-    chain.append(f"[0:a]apad=pad_dur={tail},afade=t=out:st={fade}:d={tail + 0.3}[a]")
+    if spec.get("mute_tail"):  # 끝 화면 동안 원본의 다음 말이 새지 않게 소리를 끊는다
+        chain.append(f"[0:a]atrim=0:{t1 - t0},afade=t=out:st={t1 - t0 - 0.25}:d=0.25,apad=pad_dur={tail}[a]")
+    else:
+        chain.append(f"[0:a]apad=pad_dur={tail},afade=t=out:st={fade}:d={tail + 0.3}[a]")
     cmd += ["-filter_complex", ";".join(chain), "-map", f"[{last}]", "-map", "[a]", "-t", str(total),
             "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-r", "30",
             "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-movflags", "+faststart", str(out)]

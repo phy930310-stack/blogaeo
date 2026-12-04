@@ -2324,6 +2324,71 @@ PD6 = f"""{DARK}
 </div>
 """
 
+WN_CHIP, WN_SERIES = "웹소설", "웹소설, 어디에 내야 작가가 될까요?"
+
+# 1 표지 — 네이비 바탕, 상황을 묻는 큰 글자 + 한 장면(큰 숫자 54.9%)
+WN1 = f"""{DARK}
+<div style="margin-top:26px;font-size:42px;font-weight:600;color:{W70};letter-spacing:-.5px">글은 쓰고 있는데 낼 곳을 모르겠다면</div>
+<div style="margin-top:14px;font-size:196px;line-height:1.04;font-weight:800;letter-spacing:-9px;margin-left:-8px;white-space:nowrap">웹소설,<br>어디에 내요?</div>
+<div style="margin-top:40px;font-size:200px;line-height:.9;font-weight:800;letter-spacing:-8px;color:{ORANGE}">54.9%</div>
+<p class="small" style="margin-top:16px">작가 800명 중 무료 연재로 데뷔했다고 답한 비율(2024년 실태조사)</p>
+<h1 style="margin-top:36px;font-size:68px;letter-spacing:-2.5px">가장 많은 길은<br>무료 연재였어요.</h1>
+<p class="lead" style="margin-top:20px;color:{W70}">데뷔 경로와 실제로 내는 분량을 담았어요.</p>
+"""
+
+# 2 데뷔 경로 — 조사 수치, 순서 아님
+WN2 = f"""
+<h1 style="margin-top:48px;font-size:88px">작가들은 이 길로<br>데뷔했어요.</h1>
+{submit("54.9%", "무료 웹소설 플랫폼에<br>올린 뒤 데뷔", True)}
+{submit("11.5%", "웹소설 공모전<br>이후 데뷔")}
+{submit("10.0%", "회사나 플랫폼의<br>직접 섭외")}
+<p class="body" style="margin-top:48px">연재 경험이 있는 창작자 800명에게<br>처음 데뷔한 경로를 물은 결과예요.</p>
+<p class="small" style="margin-top:auto;padding-bottom:40px">문화체육관광부·한국출판문화산업진흥원 2024년 웹소설 산업 현황 실태조사(조사 2024년 10~12월). 응답자 기준이에요.</p>
+"""
+
+# 3 실제로 내는 것 — 순서 아님
+WN3 = f"""
+<h1 style="margin-top:48px;font-size:88px">내려면 이만큼은<br>써야 해요.</h1>
+{submit("투고", "&quot;3만자(6화)<br>이상의 원고&quot;", True)}
+{submit("시놉시스", "&quot;작품 기승전결,<br>캐릭터 소개 포함&quot;")}
+{submit("공모전", "&quot;최소 30화 이상 연재 또는<br>글자수 12만 자 이상&quot;")}
+<p class="body" style="margin-top:48px">투고 양식 두 건과 2026년에 열린 공모전<br>한 건의 예시예요. 내는 곳마다 달라요.</p>
+<p class="small" style="margin-top:auto;padding-bottom:40px">따옴표 안은 투고 양식과 공모전 요강의 문장 일부예요(2026년 12월 4일 열람). 양식과 요강은 바뀌어요.</p>
+"""
+
+# 4 혼자 쓸 때 막히는 곳 — 순서 아님
+WN4 = f"""
+<h1 style="margin-top:48px;font-size:88px">혼자 쓰면<br>여기서 막혀요.</h1>
+{submit("1화", "첫 화만 고치느라<br>5화를 넘긴 적이 없어요", True)}
+{submit("결말", "시놉시스의 기승전결에서<br>끝을 못 써요")}
+{submit("독자", "어느 화에서 늘어지는지<br>혼자서는 안 보여요")}
+<p class="body" style="margin-top:48px">하나라도 내 얘기라면 새 작품을 시작하기 전에<br>지금 원고의 끝부터 정해 보세요.</p>
+<p class="small" style="margin-top:auto;padding-bottom:40px">조사나 요강에 있는 말이 아니라 저희 의견이에요.</p>
+"""
+
+# 5 준비 순서 — 실제 순서이므로 번호
+WN5 = f"""
+<h1 style="margin-top:48px;font-size:88px">분량에서 거꾸로<br>잡은 네 단계.</h1>
+{step(1, "장르와 올릴 곳 정하기", "그곳 연재작의 1~5화를 읽어요")}
+{step(2, "시놉시스 한 장 쓰기", "한 줄 소개, 기승전결, 주요 인물을 적어요")}
+{step(3, "3만 자까지 쓰기", "앞 화는 고치지 말고 끝까지 가요", True)}
+{step(4, "30화까지 이어 쓰기", "무료 연재로 올리면서 독자 반응을 봐요")}
+<p class="small" style="margin-top:auto;padding-bottom:40px">이 순서는 저희가 권하는 거예요. 양식이나 요강엔 없어요.</p>
+"""
+
+# 6 저장 + 상담 — 네이비 바탕
+WN6 = f"""{DARK}
+<h1 style="margin-top:36px;font-size:104px;letter-spacing:-4px">저장해 두고<br>글이 막힐 때<br>꺼내 보세요.</h1>
+<div style="margin-top:44px;width:260px;height:14px;background:{ORANGE}"></div>
+<p class="lead" style="margin-top:44px">쓰던 원고를<br>그대로 가져오세요.</p>
+<p class="body" style="margin-top:24px;color:{W70}">어디까지 썼는지 보고<br>몇 번째 단계부터 할지 같이 정해요.</p>
+<div class="body" style="margin-top:36px;line-height:1.8">
+<p>프로필 링크에서 <b style="color:{ORANGE}">상담 신청</b> &nbsp;<span class="small">1~2분</span></p>
+<p>전화 042-716-7439 &nbsp;<span class="small">09:00~22:00</span></p>
+<p>대전광역시 서구 대덕대로 179, 5층<br><span class="small">둔산동, 엠제이굿모닝어학원빌딩 501호</span></p>
+</div>
+"""
+
 SETS = {
     "02": ("입시", "성적 0%, 포트폴리오 100%", [S1, S2, S3, S4, S5, S6]),
     "03": (K_CHIP, K_SERIES, [K1, K2, K3, K4, K5, K6, K7]),
@@ -2356,6 +2421,7 @@ SETS = {
     "30": (MD_CHIP, MD_SERIES, [MD1, MD2, MD3, MD4, MD5, MD6]),
     "31": (WT_CHIP, WT_SERIES, [WT1, WT2, WT3, WT4, WT5, WT6]),
     "32": (PD_CHIP, PD_SERIES, [PD1, PD2, PD3, PD4, PD5, PD6]),
+    "33": (WN_CHIP, WN_SERIES, [WN1, WN2, WN3, WN4, WN5, WN6]),
 }
 
 if __name__ == "__main__":
