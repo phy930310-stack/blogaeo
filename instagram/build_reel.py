@@ -294,7 +294,68 @@ R32 = dict(
     ],
 )
 
-REELS = {"28": R28, "29": R29, "30": R30, "31": R31, "32": R32}
+# ── r33 「웹툰 계약, 만난 날 도장 찍나요?」 (2026-12-05) — 원본 nfp3PNv3V38(본사 유튜브 쇼츠 「웹툰 작가 계약 전 체크리스트 3가지」, 2026-10-13, 98초, 720×1280)
+#   본사 인스타 릴스 374편(2026-12-05 수집)과 대조: 2026-10-01~10-22 릴스 캡션에 같은 영상이 없음(_workspace/hq_lists/free.py 결과 FREE).
+# 쓰는 구간: 48.35~90.9초(끊지 않음, '근데 그 대면 미팅에서…'부터). 앞 0~20초는 작가 배분 비율 이야기라 쓰지 않는다(수익 수치로 끌지 않는다는 규칙).
+#   자막 요지 — 대면 미팅 자리에서 계약서를 쓰는 건 아니다 → 가계약서를 받아 충분히 검토한 뒤 계약한다, 만난 자리에서 계약하는 경우는 거의 없다
+#   → 협업은 양쪽 다 완벽할 수 없다는 걸 인정하고, 서로의 파트가 아니어도 보완할 방법을 고민하면 좋다.
+# 화면 배치: 원본 제목(0~500px, 비율 이야기 제목)은 우리 상단 띠와 정보 판으로 덮는다. 그림(501~1587px)과 말 자막, 아래 본사 로고는 그대로 둔다.
+#   화면에 강연자가 나오지 않고 이름도 쓰지 않는다. 본사 채널 영상임을 화면과 캡션에 밝힌다.
+# 더한 정보(원본에 없음): ① 지금 말하는 대목(미팅·가계약서·검토·계약) ② 파트를 나눠 맡는 일인 웹툰 어시스턴트의 공정 네 가지와
+#   공고 다섯 건 중 네 건이 신입 지원을 받았다는 점(posts/2026-12-05_웹툰-어시스턴트-되는-법, 같은 날 카드 34와 같은 내용, 저희가 붙인 이야기임을 화면에 밝힘).
+R33_CSS = f"""
+.band{{height:278px;padding:100px 60px 0}}
+.band h1{{margin-top:0;font-size:76px;line-height:1.1;white-space:nowrap;letter-spacing:-3px}}
+.panel{{top:278px;height:224px;padding:12px 60px 0;border-top:6px solid {ORANGE}}}
+.panel .k{{font-size:28px}}
+.steps{{margin-top:10px;gap:12px;font-size:40px;letter-spacing:-1.2px}}
+.steps b{{padding:6px 20px;border-width:2px}}
+.steps b.dim{{border-color:rgba(255,255,255,.35);color:rgba(255,255,255,.45)}}
+.panel .note{{margin-top:10px;font-size:37px;line-height:1.3;font-weight:700;letter-spacing:-1px;white-space:nowrap}}
+"""
+R33_BAND = '<div class="band"><h1>웹툰 계약,<br>만난 날 도장 찍나요<span class="mark">?</span></h1></div>'
+
+
+def r33_panel(k, names, hot, note, upto=False):
+    lit = (lambda i: i < hot) if upto else (lambda i: i == hot)
+    chips = "".join(f'<b class="{"hot" if lit(i) else "dim"}">{n}</b>' for i, n in enumerate(names))
+    extra = f'<p class="note">{note}</p>' if note else ""
+    return R33_BAND + f'<div class="panel"><p class="k">{k}</p><div class="steps">{chips}</div>{extra}</div>'
+
+
+def r33_talk(hot, note):
+    return r33_panel("화면은 본사 채널 웹툰 세미나 · 지금 하는 말", ["미팅", "가계약서", "검토", "계약"], hot, note)
+
+
+def r33_team(hot, note):
+    return r33_panel("화면은 본사 채널 웹툰 세미나 · 지금 하는 말", ["혼자 완벽하게", "서로 보완하기"], hot, note)
+
+
+def r33_assist(n, note=""):
+    return r33_panel("여기부터는 저희가 붙였어요 · 공정을 나눠 맡는 어시스턴트", ["선화", "채색", "배경", "후보정"], n, note, upto=True)
+
+
+R33 = dict(
+    slug="웹툰-계약-만난-날-도장", css=R33_CSS,
+    t0=48.35, t1=90.9, end=2.6,
+    overlays=[  # 시간은 잘라 낸 구간 기준(초)
+        ("s1", r33_talk(0, "미팅 자리에서 계약서를 쓰진 않는대요."), 0.0, 4.65),
+        ("s2", r33_talk(1, "가계약서를 먼저 받아 본대요."), 4.65, 12.9),
+        ("s3", r33_talk(2, "충분히 검토할 시간을 갖는대요."), 12.9, 16.05),
+        ("s4", r33_talk(3, "만난 자리에서 계약하는 일은 거의 없대요."), 16.05, 21.15),
+        ("s5", r33_team(-1, "협업은 양쪽 다 완벽할 수 없대요."), 21.15, 28.45),
+        ("s6", r33_team(-1, "그걸 서로 인정하는 게 먼저래요."), 28.45, 32.45),
+        ("s7", r33_team(1, "내 파트가 아니어도 보완할 방법을 찾는대요."), 32.45, 36.15),
+        ("a1", r33_assist(1), 36.15, 36.85),
+        ("a2", r33_assist(2), 36.85, 37.55),
+        ("a3", r33_assist(3), 37.55, 38.25),
+        ("a4", r33_assist(4, "공고 다섯 건 중 네 건이 신입도 받았어요."), 38.25, 42.55),
+        ("end", end("저장해 두고<br>계약 얘기 나오면<br>꺼내 보세요.", "그려 둔 그림, 그대로 가져오세요.<br>어느 공정부터 할지 같이 봐요.",
+                    "프로필 링크에서 상담 신청", "SBS아카데미게임학원 대전점<br>전화 042-716-7439 · 둔산동"), 42.55, 45.15),
+    ],
+)
+
+REELS = {"28": R28, "29": R29, "30": R30, "31": R31, "32": R32, "33": R33}
 
 RENDER_JS = r"""
 const { chromium } = require("playwright");

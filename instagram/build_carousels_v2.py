@@ -2389,6 +2389,71 @@ WN6 = f"""{DARK}
 </div>
 """
 
+WA_CHIP, WA_SERIES = "웹툰", "웹툰 어시스턴트, 신입도 뽑을까요?"
+
+# 1 표지 — 네이비 바탕, 상황을 묻는 큰 글자 + 한 장면(큰 숫자 5건 중 4건)
+WA1 = f"""{DARK}
+<div style="margin-top:26px;font-size:42px;font-weight:600;color:{W70};letter-spacing:-.5px">그림이 아직 부족한 것 같아 망설인다면</div>
+<div style="margin-top:14px;font-size:196px;line-height:1.04;font-weight:800;letter-spacing:-9px;margin-left:-8px;white-space:nowrap">어시스턴트,<br>신입 뽑아요?</div>
+<div style="margin-top:40px;font-size:176px;line-height:.9;font-weight:800;letter-spacing:-8px;color:{ORANGE};white-space:nowrap">5건 중 4건</div>
+<p class="small" style="margin-top:16px">웹툰 제작사 어시스턴트 공고 다섯 건 중 신입 지원을 받은 수(2026년 12월 5일 열람)</p>
+<h1 style="margin-top:36px;font-size:68px;letter-spacing:-2.5px">뽑아요. 대신<br>그림 테스트를 봐요.</h1>
+<p class="lead" style="margin-top:20px;color:{W70}">맡는 일과 준비 순서를 담았어요.</p>
+"""
+
+# 2 맡는 일 — 공정, 순서 아님
+WA2 = f"""
+<h1 style="margin-top:48px;font-size:88px">어시스턴트는<br>한 공정을 맡아요.</h1>
+{submit("선화", "콘티를 바탕으로<br>스케치와 선을 그려요", True)}
+{submit("채색", "끊어진 선을 잇고<br>면을 나눠 색을 칠해요")}
+{submit("후보정", "채색이 끝난 원고에<br>이펙트와 집중선을 넣어요")}
+<p class="body" style="margin-top:48px">배경만 맡을 사람을 따로 뽑는<br>공고도 있었어요.</p>
+<p class="small" style="margin-top:auto;padding-bottom:40px">공고의 주요업무 칸과 한국고용정보원 직업사전 '만화컬러작가' 항목(2023년 조사)에서 옮겼어요.</p>
+"""
+
+# 3 공고가 본 것 — 센 결과, 순서 아님
+WA3 = f"""
+<h1 style="margin-top:48px;font-size:88px">공고 다섯 건은<br>이렇게 뽑았어요.</h1>
+{submit("4건", "신입도 지원할 수 있다고<br>적었어요", True)}
+{submit("4건", "서류 다음에 그림 테스트나<br>과제를 봤어요")}
+{submit("2건", "제출서류에 포트폴리오를<br>적었어요")}
+<p class="body" style="margin-top:48px">다섯 건을 읽고 센 결과예요. 예시일 뿐이니<br>지원할 공고는 직접 열어 보세요.</p>
+<p class="small" style="margin-top:auto;padding-bottom:40px">채용 사이트에 올라온 웹툰 제작사 공고 다섯 건(2026년 12월 5일 열람). 공고는 수시로 바뀌어요.</p>
+"""
+
+# 4 혼자 준비할 때 막히는 곳 — 순서 아님
+WA4 = f"""
+<h1 style="margin-top:48px;font-size:88px">혼자 준비하면<br>여기서 막혀요.</h1>
+{submit("그림체", "남이 그린 선 위에<br>작업해 본 적이 없어요", True)}
+{submit("분량", "한 장은 잘 그리는데<br>20컷을 고르게 못 맞춰요")}
+{submit("기록", "작업 전 파일이 없어서<br>내가 맡은 몫이 안 보여요")}
+<p class="body" style="margin-top:48px">하나라도 내 얘기라면 새 그림을 늘리기보다<br>한 공정을 연속된 컷으로 연습해 보세요.</p>
+<p class="small" style="margin-top:auto;padding-bottom:40px">공고에 있는 말이 아니라 저희 의견이에요.</p>
+"""
+
+# 5 준비 순서 — 실제 순서이므로 번호
+WA5 = f"""
+<h1 style="margin-top:48px;font-size:88px">테스트에서 거꾸로<br>잡은 네 단계.</h1>
+{step(1, "공정 하나 고르기", "선화, 채색, 배경, 후보정 중에서 정해요")}
+{step(2, "남의 선 위에서 연습하기", "친구와 원고를 바꿔 내 공정만 맡아요")}
+{step(3, "연속된 컷으로 늘리기", "20컷 넘게 같은 품질로 끝내요", True)}
+{step(4, "전후를 나란히 묶기", "받은 상태와 끝낸 상태를 같이 보여 줘요")}
+<p class="small" style="margin-top:auto;padding-bottom:40px">이 순서는 저희가 권하는 거예요. 공고엔 없어요.</p>
+"""
+
+# 6 저장 + 상담 — 네이비 바탕
+WA6 = f"""{DARK}
+<h1 style="margin-top:36px;font-size:104px;letter-spacing:-4px">저장해 두고<br>지원 준비할 때<br>꺼내 보세요.</h1>
+<div style="margin-top:44px;width:260px;height:14px;background:{ORANGE}"></div>
+<p class="lead" style="margin-top:44px">그려 둔 그림을<br>그대로 가져오세요.</p>
+<p class="body" style="margin-top:24px;color:{W70}">선화든 채색이든 보고<br>어느 공정부터 할지 같이 정해요.</p>
+<div class="body" style="margin-top:36px;line-height:1.8">
+<p>프로필 링크에서 <b style="color:{ORANGE}">상담 신청</b> &nbsp;<span class="small">1~2분</span></p>
+<p>전화 042-716-7439 &nbsp;<span class="small">09:00~22:00</span></p>
+<p>대전광역시 서구 대덕대로 179, 5층<br><span class="small">둔산동, 엠제이굿모닝어학원빌딩 501호</span></p>
+</div>
+"""
+
 SETS = {
     "02": ("입시", "성적 0%, 포트폴리오 100%", [S1, S2, S3, S4, S5, S6]),
     "03": (K_CHIP, K_SERIES, [K1, K2, K3, K4, K5, K6, K7]),
@@ -2422,6 +2487,7 @@ SETS = {
     "31": (WT_CHIP, WT_SERIES, [WT1, WT2, WT3, WT4, WT5, WT6]),
     "32": (PD_CHIP, PD_SERIES, [PD1, PD2, PD3, PD4, PD5, PD6]),
     "33": (WN_CHIP, WN_SERIES, [WN1, WN2, WN3, WN4, WN5, WN6]),
+    "34": (WA_CHIP, WA_SERIES, [WA1, WA2, WA3, WA4, WA5, WA6]),
 }
 
 if __name__ == "__main__":

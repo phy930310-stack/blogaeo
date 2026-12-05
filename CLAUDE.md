@@ -11,4 +11,5 @@ SBS아카데미게임학원 대전점 블로그(네이버 + 티스토리)를 AEO
 - 키워드 데이터·주제 계획: `keywords/` (clusters.md, used.csv)
 - 티스토리 업로드: 사용자 PC에서 `tools/tistory-uploader` (비공개 저장까지만)
 - 지어낸 학원 정보(강사진·합격률·수강료·책임자) 금지. 글 삭제·주소 형식 변경·결제/광고 연동은 사용자 확인 후에만.
+- 하위 작업 모델(2026-12-05 사용자 지시): 원고 작성(티스토리·네이버 본문 초안)·윤문·검수 같은 하위 작업은 `fork`로 띄우지 않는다. fork는 메인 모델(Fable)을 그대로 써서 이번 주 Fable 사용량의 약 10%(7.1M)를 차지했다. 대신 `Agent`에 `subagent_type` "general-purpose"(윤문은 "humanize-monolith"), `model` "opus", `effort` "high"를 지정한다. fork가 아니므로 대화 맥락을 모르니 브리프에 주제·키워드, 이 파일과 `.claude/skills/aeo-blog/SKILL.md`·`brand/profile.md` 경로, 관련 메모리 파일 경로, 출력 파일 경로·형식을 모두 적는다. 주제 선정·최종 검토·업로드 판단은 메인이 한다.
 - 매 작업 후 커밋·push하고, 결과물은 zip으로 사용자에게 전달한다(클라우드 세션은 종료 시 파일이 사라짐).
