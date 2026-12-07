@@ -42,7 +42,7 @@
 | r31 | r31_뒤에-재밌어요-웹툰PD.mp4 | https://www.youtube.com/shorts/b0N6oXOLw_Q | 40초 | 1080×1920 | 편집본(`instagram/build_reel.py 31`), 2026-12-03 https://www.instagram.com/reel/Dgedljqyjy1/ |
 | r32 | r32_글이-안-써질-때-웹소설.mp4 | https://www.youtube.com/shorts/GAm4DExxbLA | 45초 | 1080×1920 | 편집본(`instagram/build_reel.py 32`), 2026-12-04 https://www.instagram.com/reel/Dghdiq0B1lK/ |
 | r33 | r33_웹툰-계약-만난-날-도장.mp4 | https://www.youtube.com/shorts/nfp3PNv3V38 | 45초 | 1080×1920(원본 720×1280을 키움) | 편집본(`instagram/build_reel.py 33`), 2026-12-05 https://www.instagram.com/reel/DgjaQjJCWOK/ |
-| r34 | r34_강의-다음-내-게임-하나.mp4 | https://www.youtube.com/shorts/bQp1GBPTGNQ | 45초 | 1080×1920 | 편집본(`instagram/build_reel.py 34`), 2026-12-07 (2026-12-07 게시 대기) |
+| r34 | r34_강의-다음-내-게임-하나.mp4 | https://www.youtube.com/shorts/bQp1GBPTGNQ | 45초 | 1080×1920 | 편집본(`instagram/build_reel.py 34`), 2026-12-07 https://www.instagram.com/reel/DgpgWLOhahI/ |
 
 2026-11-03 두 번째 묶음(r06~r09)을 `yt-dlp --flat-playlist -J --extractor-args "youtube:lang=ko" <채널>/shorts`(224개)에서 입시 관련 제목으로 골라 자동 자막과 함께 받음. '청강대 같이 가볼까?'(hMXQ1oowixI)는 음악만 있어 제외. 영상 코덱은 AV1이어도 r01~r05처럼 API 게시가 됐다. 다음 묶음 후보(미확보): 24학년도 청강대 간담회 [게임 기획편](35mThaUTMKI)·[게임 프로그래밍편](RMYkvGk2vEc), 게임 기획 합격생 인터뷰(Qk7I9u6eJ7g), 청강대 합격생 '안 늦었어요'(YJiVm0_X6MA).
 
