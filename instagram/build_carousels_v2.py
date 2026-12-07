@@ -2454,6 +2454,71 @@ WA6 = f"""{DARK}
 </div>
 """
 
+UB_CHIP, UB_SERIES = "개발", "유니티 강의, 다 따라 했는데 멈췄나요?"
+
+# 1 표지 — 네이비 바탕, 상황을 묻는 큰 글자 + 한 장면(큰 글자 C# 5가지)
+UB1 = f"""{DARK}
+<div style="margin-top:26px;font-size:42px;font-weight:600;color:{W70};letter-spacing:-.5px">유니티 강의는 끝까지 따라 했는데</div>
+<div style="margin-top:14px;font-size:182px;line-height:1.04;font-weight:800;letter-spacing:-9px;margin-left:-8px;white-space:nowrap">빈 프로젝트,<br>첫 줄 써져요?</div>
+<div style="margin-top:40px;font-size:176px;line-height:.9;font-weight:800;letter-spacing:-8px;color:{ORANGE};white-space:nowrap">C# 5가지</div>
+<p class="small" style="margin-top:16px">첫 게임에 쓰는 기초 문법 수예요. 입문 예제를 보고 저희가 묶은 기준이에요.</p>
+<h1 style="margin-top:36px;font-size:68px;letter-spacing:-2.5px">문법이 모자라서<br>멈춘 게 아닐 수 있어요.</h1>
+<p class="lead" style="margin-top:20px;color:{W70}">막히는 곳과 푸는 방법을 담았어요.</p>
+"""
+
+# 2 혼자 할 때 막히는 곳 — 순서 아님
+UB2 = f"""
+<h1 style="margin-top:48px;font-size:88px">혼자 하면<br>여기서 막혀요.</h1>
+{submit("버전", "강의마다 버전이 달라<br>메뉴를 찾다 시간이 가요", True)}
+{submit("첫 줄", "따라 할 땐 되는데<br>빈 프로젝트에선 못 써요")}
+{submit("오류", "빨간 메시지를 안 읽고<br>강의부터 다시 틀어요")}
+<p class="body" style="margin-top:48px">기능은 여러 개 만들었는데 끝까지 완성한<br>게임이 없다면 그것도 같은 신호예요.</p>
+<p class="small" style="margin-top:auto;padding-bottom:40px">공식 자료에 있는 말이 아니라 저희 의견이에요.</p>
+"""
+
+# 3 첫 게임에 쓰는 C# — 순서 아님
+UB3 = f"""
+<h1 style="margin-top:48px;font-size:88px">첫 게임에 쓰는<br>C#은 다섯 가지.</h1>
+{submit("변수·조건문", "값을 담고<br>맞는지 판정해요", True)}
+{submit("반복문", "여러 개를<br>한 번에 다뤄요")}
+{submit("함수·클래스", "기능을 묶고<br>스크립트의 틀을 잡아요")}
+<p class="body" style="margin-top:48px">나머지 문법은 게임을 만들다<br>필요해질 때 찾아봐도 늦지 않아요.</p>
+<p class="small" style="margin-top:auto;padding-bottom:40px">입문 예제에 쓰이는 문법을 저희가 묶은 기준이에요. 취업까지 보면 더 필요해요.</p>
+"""
+
+# 4 푸는 방법 — 순서 아님
+UB4 = f"""
+<h1 style="margin-top:48px;font-size:88px">막혔을 땐<br>이렇게 풀어요.</h1>
+{submit("버전", "강의 하나를 정하고<br>그 버전으로 맞춰요", True)}
+{submit("첫 줄", "따라 만든 게임의<br>규칙 하나만 바꿔 봐요")}
+{submit("오류", "Console 창에서 파일 이름과<br>줄 번호부터 봐요")}
+<p class="body" style="margin-top:48px">피하는 게임을 모으는 게임으로<br>바꾸는 정도면 충분해요.</p>
+<p class="small" style="margin-top:auto;padding-bottom:40px">저희가 권하는 방법이에요.</p>
+"""
+
+# 5 순서 — 실제 순서이므로 번호
+UB5 = f"""
+<h1 style="margin-top:48px;font-size:88px">설치부터 완성까지<br>이 순서로 가요.</h1>
+{step(1, "강의와 같은 버전 설치하기", "강의를 아직 안 골랐다면 Unity 6.3 LTS")}
+{step(2, "에디터와 오브젝트 익히기", "컴포넌트를 붙였다 떼 봐요")}
+{step(3, "C# 스크립트 붙이기", "키를 누르면 움직이게 해요", True)}
+{step(4, "작은 게임 하나 끝내기", "시작 화면과 게임 오버까지 만들어요")}
+<p class="small" style="margin-top:auto;padding-bottom:40px">Unity 매뉴얼의 시작 안내를 바탕으로 저희가 묶은 순서예요. 버전은 2026년 12월 7일 기준이에요.</p>
+"""
+
+# 6 저장 + 상담 — 네이비 바탕
+UB6 = f"""{DARK}
+<h1 style="margin-top:36px;font-size:104px;letter-spacing:-4px">저장해 두고<br>유니티 막힐 때<br>꺼내 보세요.</h1>
+<div style="margin-top:44px;width:260px;height:14px;background:{ORANGE}"></div>
+<p class="lead" style="margin-top:44px">만들다 멈춘 프로젝트를<br>그대로 가져오세요.</p>
+<p class="body" style="margin-top:24px;color:{W70}">어디서 멈췄는지 보고<br>다음 한 달에 할 일을 같이 정해요.</p>
+<div class="body" style="margin-top:36px;line-height:1.8">
+<p>프로필 링크에서 <b style="color:{ORANGE}">상담 신청</b> &nbsp;<span class="small">1~2분</span></p>
+<p>전화 042-716-7439 &nbsp;<span class="small">09:00~22:00</span></p>
+<p>대전광역시 서구 대덕대로 179, 5층<br><span class="small">둔산동, 엠제이굿모닝어학원빌딩 501호</span></p>
+</div>
+"""
+
 SETS = {
     "02": ("입시", "성적 0%, 포트폴리오 100%", [S1, S2, S3, S4, S5, S6]),
     "03": (K_CHIP, K_SERIES, [K1, K2, K3, K4, K5, K6, K7]),
@@ -2488,6 +2553,7 @@ SETS = {
     "32": (PD_CHIP, PD_SERIES, [PD1, PD2, PD3, PD4, PD5, PD6]),
     "33": (WN_CHIP, WN_SERIES, [WN1, WN2, WN3, WN4, WN5, WN6]),
     "34": (WA_CHIP, WA_SERIES, [WA1, WA2, WA3, WA4, WA5, WA6]),
+    "35": (UB_CHIP, UB_SERIES, [UB1, UB2, UB3, UB4, UB5, UB6]),
 }
 
 if __name__ == "__main__":
