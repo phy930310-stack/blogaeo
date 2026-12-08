@@ -404,7 +404,45 @@ R34 = dict(
     ],
 )
 
-REELS = {"28": R28, "29": R29, "30": R30, "31": R31, "32": R32, "33": R33, "34": R34}
+# ── r35 「재미있는 글, 그 재미가 뭘까요?」 (2026-12-08) — 원본 EoRldUvnS3w(본사 웹소설 토크쇼 강연의 '재미' 대목, 2025-10-27, 96초, 화면 배치가 r31·r32와 같음)
+#   본사 인스타 대조: 2025-10~12 강연 쇼츠는 본사 릴스에 현장 스케치(2025-10-30)만 있어 겹치지 않음(2026-12-03·04 확인).
+#   먼저 본 청강대 게임학과 투어 쇼츠(hMXQ1oowixI, 2026-07-07)는 본사 릴스 2026-05-29에 같은 행사 영상이 있어 뺐다.
+# 쓰는 구간: 30.2~61.7초(쉬는 구간에서 끊음). 앞 0~30초는 작품 이름과 결제 금액 이야기가 섞여 쓰지 않는다.
+R35_BAND = '<div class="band"><p class="who">웹소설을 쓰고 싶다면</p><h1>재미있는 글,<br>그 재미가 뭘까요<span class="mark">?</span></h1></div>'
+
+
+def r35_talk(hot, note):
+    names = ["재미의 뜻", "재미의 종류"]
+    chips = "".join(f'<b class="{"hot" if i == hot else "dim"}">{n}</b>' for i, n in enumerate(names))
+    return (R35_BAND + f'<div class="panel"><p class="k">강연에서 지금 하는 말</p><div class="steps">{chips}</div><p class="note">{note}</p></div>'
+            + r31_foot("화면은 본사 채널의 웹소설 토크쇼 강연이에요."))
+
+
+def r35_step(n, note=""):
+    names = ["장르", "시놉시스", "3만 자", "30화"]
+    chips = "".join(f'<b class="{"hot" if i < n else "dim"}">{x}</b>' for i, x in enumerate(names))
+    extra = f'<p class="note">{note}</p>' if note else ""
+    return (R35_BAND + f'<div class="panel"><p class="k">그 재미, 글로 옮기는 네 단계</p><div class="steps">{chips}</div>{extra}</div>'
+            + r31_foot("네 단계는 강연 내용이 아니라 저희가 붙였어요.<br>저희가 권하는 순서예요."))
+
+
+R35 = dict(
+    slug="재미가-뭘까요-웹소설", css=R31_CSS,
+    t0=30.2, t1=61.7, end=2.6, mute_tail=True,
+    overlays=[  # 시간은 잘라 낸 구간 기준(초)
+        ("s1", r35_talk(0, "작가들을 만날 때마다 물어봤대요."), 0.0, 8.0),
+        ("s2", r35_talk(0, "보기 전과 본 뒤, 감정이 바뀌는 과정이래요."), 8.0, 15.3),
+        ("s3", r35_talk(1, "웃기는 것도, 슬픈 것도 재미래요."), 15.3, 19.5),
+        ("a1", r35_step(1), 19.5, 21.0),
+        ("a2", r35_step(2), 21.0, 22.5),
+        ("a3", r35_step(3), 22.5, 24.0),
+        ("a4", r35_step(4, "앞 화는 고치지 말고 끝까지 가요."), 24.0, 31.5),
+        ("end", end("저장해 두고<br>글이 막힐 때<br>꺼내 보세요.", "쓰다 만 원고, 그대로 가져오세요.<br>어디서 멈췄는지 같이 봐요.",
+                    "프로필 링크에서 상담 신청", "SBS아카데미게임학원 대전점<br>전화 042-716-7439 · 둔산동"), 31.5, 34.1),
+    ],
+)
+
+REELS = {"28": R28, "29": R29, "30": R30, "31": R31, "32": R32, "33": R33, "34": R34, "35": R35}
 
 RENDER_JS = r"""
 const { chromium } = require("playwright");

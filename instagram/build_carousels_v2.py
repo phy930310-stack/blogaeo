@@ -2519,6 +2519,72 @@ UB6 = f"""{DARK}
 </div>
 """
 
+# ── 36 「웹툰 학원, 뭘 보고 골라요?」 (2026-12-08) — posts/2026-12-08_웹툰-학원-고르는-법
+WS_CHIP, WS_SERIES = "웹툰", "웹툰 학원, 뭘 보고 골라요?"
+
+# 1 표지 — 네이비 바탕, 상황을 묻는 큰 글자 + 한 장면(큰 글자 네 종류)
+WS1 = f"""{DARK}
+<div style="margin-top:26px;font-size:42px;font-weight:600;color:{W70};letter-spacing:-.5px">웹툰 학원을 검색했는데</div>
+<div style="margin-top:14px;font-size:182px;line-height:1.04;font-weight:800;letter-spacing:-9px;margin-left:-8px;white-space:nowrap">웹툰 학원,<br>다 같을까요?</div>
+<div style="margin-top:40px;font-size:176px;line-height:.9;font-weight:800;letter-spacing:-8px;color:{ORANGE};white-space:nowrap">네 종류</div>
+<p class="small" style="margin-top:16px">목적에 따라 저희가 나눈 구분이에요.</p>
+<h1 style="margin-top:36px;font-size:68px;letter-spacing:-2.5px">목적을 먼저 정해야<br>학원을 고를 수 있어요.</h1>
+<p class="lead" style="margin-top:20px;color:{W70}">종류와 상담 질문을 담았어요.</p>
+"""
+
+# 2 네 종류 — 순서 아님
+WS2 = f"""
+<h1 style="margin-top:48px;font-size:88px">‘웹툰 학원’은<br>네 종류예요.</h1>
+{submit("취미 화실", "디지털 드로잉과<br>짧은 만화를 그려요", True)}
+{submit("입시 미술", "고사장에서 보는<br>실기를 연습해요")}
+{submit("데뷔·취업", "작화에 콘티와<br>연출까지 배워요")}
+{submit("국비 과정", "고용24에 등록된<br>훈련과정이에요")}
+<p class="small" style="margin-top:auto;padding-bottom:40px">법으로 정한 구분이 아니라 저희가 나눈 거예요.</p>
+"""
+
+# 3 목적별로 먼저 볼 것 — 순서 아님
+WS3 = f"""
+<h1 style="margin-top:48px;font-size:88px">목적마다<br>먼저 볼 게 달라요.</h1>
+{submit("취미", "오가기 편한지<br>시간이 맞는지 봐요", True)}
+{submit("입시", "낼 전형이 실기인지<br>면접인지부터 정해요")}
+{submit("데뷔·취업", "끝났을 때 원고가<br>남는지 봐요")}
+<p class="body" style="margin-top:48px">국비로 배우려면 상담에서<br>과정부터 확인해요.</p>
+<p class="small" style="margin-top:auto;padding-bottom:40px">저희가 권하는 기준이에요.</p>
+"""
+
+# 4 상담 질문 — 순서 아님
+WS4 = f"""
+<h1 style="margin-top:48px;font-size:88px">상담에서<br>이걸 물어보세요.</h1>
+{submit("결과물", "끝나면 원고가<br>얼마나 남나요?", True)}
+{submit("피드백", "누가 얼마나 자주<br>원고를 봐 주나요?")}
+{submit("연출", "작화만인가요,<br>콘티까지 다루나요?")}
+<p class="body" style="margin-top:48px">같은 질문을 두 곳에 하고<br>답을 나란히 적어 보세요.</p>
+<p class="small" style="margin-top:auto;padding-bottom:40px">저희가 권하는 질문이에요.</p>
+"""
+
+# 5 국비 순서 — 실제 순서이므로 번호
+WS5 = f"""
+<h1 style="margin-top:48px;font-size:88px">국비로 배운다면<br>이 순서로 가요.</h1>
+{step(1, "학원 상담하기", "카드 대상 과정인지 물어봐요", True)}
+{step(2, "과정 확인하기", "고용24에서 과정 이름으로 찾아요")}
+{step(3, "카드 신청하기", "고용24나 고용센터에서 신청해요")}
+<p class="body" style="margin-top:48px">카드부터 만들면 과정에 따라<br>입과가 안 될 수 있어요.</p>
+<p class="small" style="margin-top:auto;padding-bottom:40px">신청하는 곳은 고용24 발급안내 기준이에요(2026년 12월 8일 확인). 순서는 저희가 권하는 거예요.</p>
+"""
+
+# 6 저장 + 상담 — 네이비 바탕
+WS6 = f"""{DARK}
+<h1 style="margin-top:36px;font-size:104px;letter-spacing:-4px">저장해 두고<br>상담 가기 전에<br>꺼내 보세요.</h1>
+<div style="margin-top:44px;width:260px;height:14px;background:{ORANGE}"></div>
+<p class="lead" style="margin-top:44px">그려 둔 컷을<br>그대로 가져오세요.</p>
+<p class="body" style="margin-top:24px;color:{W70}">목적에 맞는 과정인지 보고<br>어디서 시작할지 같이 정해요.</p>
+<div class="body" style="margin-top:36px;line-height:1.8">
+<p>프로필 링크에서 <b style="color:{ORANGE}">상담 신청</b> &nbsp;<span class="small">1~2분</span></p>
+<p>전화 042-716-7439 &nbsp;<span class="small">09:00~22:00</span></p>
+<p>대전광역시 서구 대덕대로 179, 5층<br><span class="small">둔산동, 엠제이굿모닝어학원빌딩 501호</span></p>
+</div>
+"""
+
 SETS = {
     "02": ("입시", "성적 0%, 포트폴리오 100%", [S1, S2, S3, S4, S5, S6]),
     "03": (K_CHIP, K_SERIES, [K1, K2, K3, K4, K5, K6, K7]),
@@ -2554,6 +2620,7 @@ SETS = {
     "33": (WN_CHIP, WN_SERIES, [WN1, WN2, WN3, WN4, WN5, WN6]),
     "34": (WA_CHIP, WA_SERIES, [WA1, WA2, WA3, WA4, WA5, WA6]),
     "35": (UB_CHIP, UB_SERIES, [UB1, UB2, UB3, UB4, UB5, UB6]),
+    "36": (WS_CHIP, WS_SERIES, [WS1, WS2, WS3, WS4, WS5, WS6]),
 }
 
 if __name__ == "__main__":
