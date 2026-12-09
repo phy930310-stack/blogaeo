@@ -2585,6 +2585,71 @@ WS6 = f"""{DARK}
 </div>
 """
 
+# ── 37 「캐릭터 그림, 얼굴만 그렸나요?」 (2026-12-09) — posts/2026-10-08_게임-캐릭터-디자인
+CD_CHIP, CD_SERIES = "게임원화", "캐릭터 그림, 얼굴만 그렸나요?"
+
+# 1 표지 — 네이비 바탕, 상황을 묻는 큰 글자 + 한 장면(큰 글자 실루엣)
+CD1 = f"""{DARK}
+<div style="margin-top:26px;font-size:42px;font-weight:600;color:{W70};letter-spacing:-.5px">캐릭터 그림은 많은데</div>
+<div style="margin-top:14px;font-size:182px;line-height:1.04;font-weight:800;letter-spacing:-9px;margin-left:-8px;white-space:nowrap">얼굴만<br>그렸나요?</div>
+<div style="margin-top:40px;font-size:176px;line-height:.9;font-weight:800;letter-spacing:-8px;color:{ORANGE};white-space:nowrap">실루엣</div>
+<p class="small" style="margin-top:16px">검게 칠해도 누군지 보이나요?</p>
+<h1 style="margin-top:36px;font-size:68px;letter-spacing:-2.5px">디자인은 다시 그릴 수<br>있게 설계하는 일이에요.</h1>
+<p class="lead" style="margin-top:20px;color:{W70}">순서와 포폴 구성을 담았어요.</p>
+"""
+
+# 2 일러스트와 디자인 — 순서 아님
+CD2 = f"""
+<h1 style="margin-top:48px;font-size:88px">일러스트와 디자인은<br>보는 게 달라요.</h1>
+{submit("일러스트", "한 장면의 분위기와<br>완성도를 봐요", True)}
+{submit("디자인", "알아보기 쉬운지,<br>다시 그릴 수 있는지 봐요")}
+<p class="body" style="margin-top:48px">원화를 보고 3D 모델러와<br>애니메이터가 작업해요.</p>
+<p class="small" style="margin-top:auto;padding-bottom:40px">저희가 정리한 구분이에요.</p>
+"""
+
+# 3 형태가 주는 인상 — 순서 아님
+CD3 = f"""
+<h1 style="margin-top:48px;font-size:88px">형태가 성격을<br>먼저 말해요.</h1>
+{submit("원·곡선", "친근하고 부드러운<br>인상을 줘요", True)}
+{submit("사각형", "안정감과 힘이<br>느껴져요")}
+{submit("삼각형", "속도와 위협이<br>느껴져요")}
+<p class="body" style="margin-top:48px">큰 덩어리와 장식에<br>다른 도형을 섞어도 돼요.</p>
+<p class="small" style="margin-top:auto;padding-bottom:40px">형태별 인상은 캐릭터 디자인 실무 자료 기준이에요.</p>
+"""
+
+# 4 디자인 순서 — 실제 순서이므로 번호
+CD4 = f"""
+<h1 style="margin-top:48px;font-size:88px">큰 형태에서<br>디테일 순으로 가요.</h1>
+{step(1, "키워드와 형태 정하기", "성격·직업·속성과 주 도형", True)}
+{step(2, "실루엣 여러 안 그리기", "검은색으로 5~10개 그려요")}
+{step(3, "흑백 확인 뒤 색 정하기", "주색·보조색·포인트색")}
+{step(4, "설정 시트로 묶기", "앞·옆·뒤, 표정, 소품")}
+<p class="small" style="margin-top:auto;padding-bottom:40px">순서는 저희가 권하는 거예요.</p>
+"""
+
+# 5 포트폴리오 구성 — 순서 아님
+CD5 = f"""
+<h1 style="margin-top:48px;font-size:88px">포폴에는<br>과정을 같이 넣어요.</h1>
+{submit("실루엣 시안", "여러 안에서<br>하나를 고른 과정", True)}
+{submit("설정 시트", "앞·옆·뒤 모습과<br>색상표")}
+{submit("표정 시트", "표정 4~6개와<br>대표 포즈")}
+{submit("완성 그림", "설정이 장면에서<br>어떻게 보이는지")}
+<p class="small" style="margin-top:auto;padding-bottom:40px">입시는 지원 학교 모집요강의 제출 형식을 먼저 확인해요.</p>
+"""
+
+# 6 저장 + 상담 — 네이비 바탕
+CD6 = f"""{DARK}
+<h1 style="margin-top:36px;font-size:104px;letter-spacing:-4px">저장해 두고<br>캐릭터 그릴 때<br>꺼내 보세요.</h1>
+<div style="margin-top:44px;width:260px;height:14px;background:{ORANGE}"></div>
+<p class="lead" style="margin-top:44px">그려 둔 캐릭터를<br>그대로 가져오세요.</p>
+<p class="body" style="margin-top:24px;color:{W70}">실루엣과 설정 시트까지<br>포폴 구성을 같이 정해요.</p>
+<div class="body" style="margin-top:36px;line-height:1.8">
+<p>프로필 링크에서 <b style="color:{ORANGE}">상담 신청</b> &nbsp;<span class="small">1~2분</span></p>
+<p>전화 042-716-7439 &nbsp;<span class="small">09:00~22:00</span></p>
+<p>대전광역시 서구 대덕대로 179, 5층<br><span class="small">둔산동, 엠제이굿모닝어학원빌딩 501호</span></p>
+</div>
+"""
+
 SETS = {
     "02": ("입시", "성적 0%, 포트폴리오 100%", [S1, S2, S3, S4, S5, S6]),
     "03": (K_CHIP, K_SERIES, [K1, K2, K3, K4, K5, K6, K7]),
@@ -2621,6 +2686,7 @@ SETS = {
     "34": (WA_CHIP, WA_SERIES, [WA1, WA2, WA3, WA4, WA5, WA6]),
     "35": (UB_CHIP, UB_SERIES, [UB1, UB2, UB3, UB4, UB5, UB6]),
     "36": (WS_CHIP, WS_SERIES, [WS1, WS2, WS3, WS4, WS5, WS6]),
+    "37": (CD_CHIP, CD_SERIES, [CD1, CD2, CD3, CD4, CD5, CD6]),
 }
 
 if __name__ == "__main__":
