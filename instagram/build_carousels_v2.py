@@ -2650,6 +2650,71 @@ CD6 = f"""{DARK}
 </div>
 """
 
+# ── 38 비전공자 게임회사 취업 (2026-12-10, 근거: posts/2026-12-09_비전공자-게임회사-취업) ──
+NM_CHIP, NM_SERIES = "취업", "전공 아닌데, 게임회사 지원돼요?"
+
+# 1 표지 — 네이비 바탕, 독자의 걱정을 묻는 큰 글자 + 한 장면(읽은 공고 수)
+NM1 = f"""{DARK}
+<div style="margin-top:26px;font-size:42px;font-weight:600;color:{W70};letter-spacing:-.5px">전공이 아닌데</div>
+<div style="margin-top:14px;font-size:176px;line-height:1.04;font-weight:800;letter-spacing:-9px;margin-left:-8px;white-space:nowrap">지원해도<br>되나요?</div>
+<div style="margin-top:40px;font-size:190px;line-height:.9;font-weight:800;letter-spacing:-8px;color:{ORANGE};white-space:nowrap">21건</div>
+<p class="small" style="margin-top:16px">신입·경력 무관 공고를 읽어 봤어요.</p>
+<h1 style="margin-top:36px;font-size:68px;letter-spacing:-2.5px">학력 칸은 모두<br>'학력무관'이었어요.</h1>
+<p class="lead" style="margin-top:20px;color:{W70}">대신 뭘 보는지 담았어요.</p>
+"""
+
+# 2 전공 표기 — 순서 아님
+NM2 = f"""
+<h1 style="margin-top:48px;font-size:88px">전공을 적은 공고는<br>19건 중 4건.</h1>
+{fact("21", "건", "학력 칸이 '학력무관'", "읽은 공고 21건 모두")}
+{fact("4", "건", "전공을 적은 공고", "본문을 읽은 19건 가운데", True)}
+<p class="body" style="margin-top:52px">4건 중 3건은 프로그래밍 공고였어요.<br>지원할 공고마다 자격요건을 확인해요.</p>
+<p class="small" style="margin-top:auto;padding-bottom:40px">채용 사이트의 신입·경력 무관 공고 21건, 2026.12.9에 읽었어요.<br>표본이 작아 채용 시장 전체를 대표하지는 않아요.</p>
+"""
+
+# 3 전공 대신 보는 것 — 순서 아님
+NM3 = f"""
+<h1 style="margin-top:48px;font-size:88px">전공 대신<br>작업물을 받았어요.</h1>
+{fact("19", "건", "포트폴리오·작업 문서", "본문을 읽은 19건 모두", True)}
+{fact("10", "건", "과제·테스트 전형", "19건 가운데 전형에 적은 공고")}
+<p class="body" style="margin-top:52px">전공 칸은 비어 있어도<br>작업물 칸이 빈 공고는 없었어요.</p>
+<p class="small" style="margin-top:auto;padding-bottom:40px">같은 공고 21건 기준. 포트폴리오를 '필수'로 적은 공고는 10건이에요.</p>
+"""
+
+# 4 직군 고르기 — 순서 아님
+NM4 = f"""
+<h1 style="margin-top:48px;font-size:88px">할 줄 아는 것에서<br>직군을 골라요.</h1>
+{submit("그림", "원화·일러스트 공고부터", True)}
+{submit("글과 숫자", "기획 공고부터")}
+{submit("코드", "프로그래밍 공고부터")}
+{submit("3D 툴", "3D 모델링 공고부터")}
+<p class="body" style="margin-top:48px">직군이 정해져야<br>낼 작업물이 정해져요.</p>
+<p class="small" style="margin-top:auto;padding-bottom:40px">저희가 정리한 연결이에요.</p>
+"""
+
+# 5 준비 순서 — 실제 순서이므로 번호
+NM5 = f"""
+<h1 style="margin-top:48px;font-size:88px">준비 순서는<br>공고에서 거꾸로 짜요.</h1>
+{step(1, "공고 5건 모으기", "경력이 신입이나 무관인 공고로", True)}
+{step(2, "제출물·자격요건 옮겨 적기", "전공을 요구하는 공고는 여기서 걸러요")}
+{step(3, "작업물 하나 끝내기", "여러 공고에 겹치는 문장을 보여 줄 것")}
+{step(4, "공고에 다시 대 보기", "pdf나 URL처럼 공고가 정한 형식으로")}
+<p class="small" style="margin-top:auto;padding-bottom:40px">순서는 저희가 권하는 거예요.</p>
+"""
+
+# 6 저장 + 상담 — 네이비 바탕
+NM6 = f"""{DARK}
+<h1 style="margin-top:36px;font-size:104px;letter-spacing:-4px">저장해 두고<br>공고 볼 때<br>꺼내 보세요.</h1>
+<div style="margin-top:44px;width:260px;height:14px;background:{ORANGE}"></div>
+<p class="lead" style="margin-top:44px">공고 한 건과 작업물을<br>그대로 가져오세요.</p>
+<p class="body" style="margin-top:24px;color:{W70}">어느 직군에 가까운지,<br>무엇부터 채울지 같이 봐요.</p>
+<div class="body" style="margin-top:36px;line-height:1.8">
+<p>프로필 링크에서 <b style="color:{ORANGE}">상담 신청</b> &nbsp;<span class="small">1~2분</span></p>
+<p>전화 042-716-7439 &nbsp;<span class="small">09:00~22:00</span></p>
+<p>대전광역시 서구 대덕대로 179, 5층<br><span class="small">둔산동, 엠제이굿모닝어학원빌딩 501호</span></p>
+</div>
+"""
+
 SETS = {
     "02": ("입시", "성적 0%, 포트폴리오 100%", [S1, S2, S3, S4, S5, S6]),
     "03": (K_CHIP, K_SERIES, [K1, K2, K3, K4, K5, K6, K7]),
@@ -2687,6 +2752,7 @@ SETS = {
     "35": (UB_CHIP, UB_SERIES, [UB1, UB2, UB3, UB4, UB5, UB6]),
     "36": (WS_CHIP, WS_SERIES, [WS1, WS2, WS3, WS4, WS5, WS6]),
     "37": (CD_CHIP, CD_SERIES, [CD1, CD2, CD3, CD4, CD5, CD6]),
+    "38": (NM_CHIP, NM_SERIES, [NM1, NM2, NM3, NM4, NM5, NM6]),
 }
 
 if __name__ == "__main__":
