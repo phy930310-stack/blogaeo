@@ -46,7 +46,7 @@
 | r35 | r35_재미가-뭘까요-웹소설.mp4 | https://www.youtube.com/shorts/EoRldUvnS3w | 34초 | 1080×1920 | 편집본(`instagram/build_reel.py 35`), 2026-12-08 https://www.instagram.com/reel/DgriNm0sIDU/ |
 | r36 | r36_캐릭터-설정-글로만-기획.mp4 | https://www.youtube.com/shorts/uNAYtpGOK98 | 41초 | 1080×1920 | 편집본(`instagram/build_reel.py 36`), 2026-12-09 https://www.instagram.com/reel/Dgtq7TWMwb6/ |
 | r37 | r37_코딩-몰라도-게임-만드나요.mp4 | https://www.youtube.com/shorts/yY61L2PPWPo | 38초 | 1080×1920(원본 1280×2276) | 편집본(`instagram/build_reel.py 37`), 2026-12-10 https://www.instagram.com/reel/DgwmG2lRIAA/ |
-| r38 | r38_게임-한-편-끝까지.mp4 | https://www.youtube.com/watch?v=6P2yo035mw8 | 32초 | 1080×1920(가로 원본 1920×1080을 창 안에) | 편집본(`instagram/build_reel_v3.py 38`, 새 틀 v3), 2026-12-11 (2026-12-11 게시 대기) |
+| r38 | r38_게임-한-편-끝까지.mp4 | https://www.youtube.com/watch?v=6P2yo035mw8 | 32초 | 1080×1920(가로 원본 1920×1080을 창 안에) | 편집본(`instagram/build_reel_v3.py 38`, 새 틀 v3), 2026-12-11 https://www.instagram.com/reel/DgzjlsNh7bp/ |
 
 2026-11-03 두 번째 묶음(r06~r09)을 `yt-dlp --flat-playlist -J --extractor-args "youtube:lang=ko" <채널>/shorts`(224개)에서 입시 관련 제목으로 골라 자동 자막과 함께 받음. '청강대 같이 가볼까?'(hMXQ1oowixI)는 음악만 있어 제외. 영상 코덱은 AV1이어도 r01~r05처럼 API 게시가 됐다. 다음 묶음 후보(미확보): 24학년도 청강대 간담회 [게임 기획편](35mThaUTMKI)·[게임 프로그래밍편](RMYkvGk2vEc), 게임 기획 합격생 인터뷰(Qk7I9u6eJ7g), 청강대 합격생 '안 늦었어요'(YJiVm0_X6MA).
 
