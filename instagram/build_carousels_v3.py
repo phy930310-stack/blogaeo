@@ -1,0 +1,158 @@
+"""카드뉴스 v3 — 어두운 '창' 틀 (2026-12-11).
+
+사용: python -X utf8 instagram/build_carousels_v3.py && node .claude/skills/aeo-blog/scripts/render.mjs instagram/assets v2_39_
+파일 이름은 publish.py가 찾는 v2_NN_MM 그대로 쓴다(instagram/assets/v2_39_01.png ~ 06.png).
+
+2026-12-11 사용자 의견("디자인이 구리다")과 팀 직원 릴스(어두운 바탕 · 창 테두리 · 색 강조)를 보고 바꾼 틀. 릴스 틀(build_reel_v3.py)과 짝.
+- 바탕: 어두운 남색 + 옅은 격자 + 모서리 빛. 위에는 창 머리줄(점 세 개 · 학원 이름 · 장 번호).
+- 장마다 '// 꼬리표' 한 줄 + 큰 제목(색 강조 한 곳) + 줄 목록. 초록 = 긍정·핵심, 주황 = 주의·기한, 파랑 = 정보.
+- v2 규칙은 그대로: 표지는 상황 + 질문 + 큰 숫자, 마지막 장은 저장·상담, 수치는 확인한 글에서만.
+"""
+from build_assets import SRC, page
+
+BG, INK, SUB = "#0A0F1E", "#F3F6FF", "rgba(243,246,255,.66)"
+GREEN, BLUE, ORANGE = "#3BE38F", "#5CB3FF", "#FF7A45"
+LINE = "rgba(255,255,255,.11)"
+
+CSS = f"""
+.canvas{{background:{BG};color:{INK}}}
+.bgsvg{{position:absolute;left:0;top:0}}
+.mono{{font-family:Consolas,'Cascadia Mono','D2Coding',P}}
+.g{{color:{GREEN}}} .b{{color:{BLUE}}} .o{{color:{ORANGE}}}
+.bar{{position:absolute;left:0;right:0;top:0;height:92px;padding:0 48px;display:flex;align-items:center;gap:13px;
+  background:rgba(255,255,255,.045);border-bottom:2px solid rgba(255,255,255,.08);font-size:27px;font-weight:700;letter-spacing:-.3px}}
+.bar i{{width:18px;height:18px;border-radius:50%}}
+.bar b{{margin-left:12px}}
+.bar span{{margin-left:auto;font-size:26px;color:{GREEN};letter-spacing:1px}}
+.in{{position:absolute;left:84px;right:84px;top:92px;bottom:0;padding:54px 0 58px;display:flex;flex-direction:column}}
+.kick{{font-size:34px;font-weight:600;color:{GREEN};letter-spacing:-.2px}}
+h1{{font-weight:800;letter-spacing:-3.4px;line-height:1.14;margin-top:18px}}
+.win{{margin-top:44px;padding:40px 46px 44px;border-radius:30px;background:rgba(255,255,255,.05);border:2px solid rgba(92,179,255,.5)}}
+.win .lab{{font-size:29px;font-weight:600;color:{BLUE}}}
+.win p{{font-size:40px;font-weight:600;letter-spacing:-.8px;color:{SUB}}}
+.li{{display:flex;align-items:center;gap:30px;padding:31px 0;border-bottom:2px solid {LINE}}}
+.li .n{{flex:none;width:200px;font-size:33px;font-weight:600;color:{SUB};letter-spacing:-.4px}}
+.li .n.num{{width:74px;font-size:40px;color:{BLUE}}}
+.li b{{display:block;font-size:48px;font-weight:800;letter-spacing:-1.6px;line-height:1.2}}
+.li em{{display:block;font-style:normal;margin-top:6px;font-size:30px;font-weight:500;color:{SUB};letter-spacing:-.5px}}
+.li .big{{flex:none;width:250px;font-size:112px;font-weight:800;letter-spacing:-5px;line-height:1}}
+.li .big small{{font-size:46px;letter-spacing:-1px;margin-left:4px}}
+.li.dim b,.li.dim .big{{color:rgba(243,246,255,.38)}}
+.body{{font-size:40px;line-height:1.46;font-weight:600;letter-spacing:-.8px}}
+.small{{font-size:27px;line-height:1.5;color:{SUB};font-weight:500;letter-spacing:-.3px}}
+.foot{{margin-top:auto;display:flex;align-items:center;justify-content:space-between}}
+.foot img{{height:32px;display:block}}
+.foot span{{font-size:27px;color:{SUB};font-weight:600}}
+.cta{{align-self:flex-start;margin-top:48px;padding:22px 50px 26px;border-radius:999px;background:{BLUE};color:#06121A;font-size:46px;font-weight:800;letter-spacing:-1.1px}}
+"""
+
+BGSVG = f"""<svg class="bgsvg" width="1080" height="1350" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg"><defs>
+<pattern id="gr" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="2"/></pattern>
+<radialGradient id="ga" cx="90%" cy="4%" r="64%"><stop offset="0" stop-color="#2243A8" stop-opacity=".8"/><stop offset="1" stop-color="#2243A8" stop-opacity="0"/></radialGradient>
+<radialGradient id="gb" cx="2%" cy="92%" r="52%"><stop offset="0" stop-color="#0F7A5C" stop-opacity=".42"/><stop offset="1" stop-color="#0F7A5C" stop-opacity="0"/></radialGradient></defs>
+<rect width="1080" height="1350" fill="url(#ga)"/><rect width="1080" height="1350" fill="url(#gb)"/><rect width="1080" height="1350" fill="url(#gr)"/></svg>"""
+
+
+def frame(n, body, total=6):
+    tail = "옆으로 넘겨 보세요 →" if n == 1 else ("@sbs_game_daejeon" if n == total else "대전점")
+    bar = ('<div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i>'
+           f'<b>SBS아카데미게임학원 대전점</b><span class="mono">{n:02d}/{total:02d}</span></div>')
+    foot = f'<div class="foot"><img src="logo/SBS아카데미게임학원_White.png" alt="SBS아카데미게임학원"><span>{tail}</span></div>'
+    return page(1080, 1350, f'{BGSVG}{bar}<div class="in">{body}{foot}</div>', CSS)
+
+
+def kick(text):
+    return f'<div class="kick"><span class="mono">//</span> {text}</div>'
+
+
+def row(label, title, note="", tone="", num=False):
+    t = f' class="{tone}"' if tone else ""
+    e = f"<em>{note}</em>" if note else ""
+    return f'<div class="li"><span class="n{" num mono" if num else ""}">{label}</span><div><b{t}>{title}</b>{e}</div></div>'
+
+
+def count(label, num, unit, title, note, tone="g", dim=False):
+    return (f'<div class="li{" dim" if dim else ""}"><span class="n" style="width:150px">{label}</span>'
+            f'<span class="big {"" if dim else tone}">{num}<small>{unit}</small></span><div><b style="font-size:40px">{title}</b><em>{note}</em></div></div>')
+
+
+# ───────────────────────── 39 내신 낮은데, 웹툰과 갈 수 있나요? (2026-12-11, 6장) ─────────────────────────
+# 근거: posts/2026-12-10_웹툰학과-입시-고2-겨울방학 — 청강대 2028학년도 입학전형 시행계획(2026.4: 웹툰만화콘텐츠 면접전형 수시 1차 40명·정시 30명,
+#   면접 100%·교과 성적 미반영, 수시 2차 모집 없음), 청강대 2027학년도 모집요강 면접고사(A4 30매 JPG, 손그림 50% 이상, 면접 날 실물 지참,
+#   디지털 페이지에 프로그램명), 2027 수시 1차 웹툰 면접전형 40명 모집 459명 지원 11.48:1(2026-10-01 09시 중간 집계). 겨울방학 다섯 단계는 작성자 의견.
+# 70명은 40 + 30을 더한 수(시행계획에 합계로 적힌 숫자는 아님 — 장 안에 두 줄로 나눠 보여 준다).
+WX1 = f"""
+{kick("내신이 낮은 예비 고3")}
+<h1 style="font-size:150px;letter-spacing:-7px;line-height:1.06;margin-left:-6px">웹툰과,<br>갈 수 있나요?</h1>
+<div class="win"><p class="lab mono">청강대 웹툰만화콘텐츠 · 2028학년도 계획</p>
+<div class="g" style="margin-top:14px;font-size:170px;line-height:1.02;font-weight:800;letter-spacing:-8px;white-space:nowrap">면접 100%</div>
+<p style="margin-top:16px">면접전형은 교과 성적을 반영하지 않아요.</p></div>
+<p class="body" style="margin-top:38px;color:{SUB}">몇 명을 뽑고 뭘 내는지 담았어요.</p>
+"""
+
+WX2 = f"""
+{kick("면접전형 모집인원")}
+<h1 style="font-size:88px">내신을 안 보는 자리,<br><span class="g">70명</span>이에요.</h1>
+<div style="margin-top:30px">
+{count("수시 1차", "40", "명", "면접 100%", "교과 성적 미반영")}
+{count("정시", "30", "명", "면접 100%", "교과 성적 미반영")}
+{count("수시 2차", "0", "명", "모집 없음", "이 전공은 2028 계획에 없어요", dim=True)}
+</div>
+<p class="small" style="margin-top:30px">청강대 2028학년도 입학전형 시행계획(2026.4) 기준이에요.<br>확정 모집요강은 2027년 5월 이후에 나와요.</p>
+"""
+
+WX3 = f"""
+{kick("2027학년도 요강의 포트폴리오")}
+<h1 style="font-size:88px">포트폴리오 절반은<br><span class="o">손그림</span>이에요.</h1>
+<div style="margin-top:26px">
+{row("분량", "A4 30매", "이미지(JPG)로 올려요")}
+{row("손그림", "분량의 50% 이상", "수작업 결과물(핸드드로잉)", "o")}
+{row("면접 날", "손그림 실물을 가져가요")}
+{row("디지털 작업", "페이지마다 프로그램명", "생성형 AI를 썼다면 그것도 적어요")}
+</div>
+<p class="small" style="margin-top:28px">2028학년도 제출물은 아직 안 나왔어요.<br>그때까지는 2027학년도 요강이 기준이에요.</p>
+"""
+
+WX4 = f"""
+{kick("2027학년도 수시 1차 면접전형")}
+<h1 style="font-size:96px">쉽지는 않아요.</h1>
+<div class="o" style="margin-top:50px;font-size:216px;line-height:1;font-weight:800;letter-spacing:-9px;white-space:nowrap;margin-left:-6px">11.48<span style="font-size:120px;letter-spacing:-2px"> : 1</span></div>
+<div style="margin-top:44px">
+{row("모집", "40명")}
+{row("지원", "459명")}
+</div>
+<p class="body" style="margin-top:40px">그래서 작품을 일찍 시작해요.</p>
+<p class="small" style="margin-top:22px">학교가 공개한 2026.10.1 오전 9시 중간 집계예요.<br>최종 경쟁률은 아니에요.</p>
+"""
+
+WX5 = f"""
+{kick("고2 겨울방학 다섯 단계")}
+<h1 style="font-size:84px">방학이 끝날 때<br><span class="g">원고 한 편</span>이 남게.</h1>
+<div style="margin-top:20px">
+{row("01", "요강 조건 옮겨 적기", "", "", True)}
+{row("02", "짧은 이야기 하나 정하기", "", "", True)}
+{row("03", "콘티와 밑그림은 종이에", "", "", True)}
+{row("04", "원고 끝까지 그리기", "컷 수를 줄여서라도 끝내요", "g", True)}
+{row("05", "1분 설명 연습", "", "", True)}
+</div>
+<p class="small" style="margin-top:24px">순서는 저희가 권하는 방법이에요.</p>
+"""
+
+WX6 = f"""
+<div class="kick mono">$ ./start --first-webtoon</div>
+<h1 style="font-size:120px;letter-spacing:-5.5px;line-height:1.1;margin-top:30px">저장해 두고<br>방학 첫 주에<br><span class="g">꺼내 보세요.</span></h1>
+<p class="body" style="margin-top:44px;color:{SUB}">그려 둔 그림을 가져오세요.<br>겨울방학에 그릴 원고 범위를 같이 정해요.</p>
+<div class="cta">프로필 링크에서 상담 신청</div>
+<p class="mono g" style="margin-top:34px;font-size:60px;font-weight:700;letter-spacing:1px">042-716-7439</p>
+<p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
+"""
+
+SETS = {"39": [WX1, WX2, WX3, WX4, WX5, WX6]}
+
+if __name__ == "__main__":
+    n = 0
+    for key, slides in SETS.items():
+        for i, body in enumerate(slides, start=1):
+            (SRC / f"v2_{key}_{i:02d}.html").write_text(frame(i, body, len(slides)), encoding="utf-8")
+            n += 1
+    print("written", n)

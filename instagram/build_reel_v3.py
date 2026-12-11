@@ -1,0 +1,205 @@
+"""편집 릴스 v3 — 어두운 화면에 영상을 '창'으로 넣는 틀 (2026-12-11).
+
+    python -X utf8 instagram/build_reel_v3.py 38 <원본 영상 경로>
+
+2026-12-11 사용자 의견("디자인이 구리다")과 팀 직원이 만든 릴스(어두운 바탕 · 창 테두리 · 색 강조 · 진행 막대)를 보고 바꾼 틀.
+build_reel.py(v2)는 원본을 화면 가득 깔고 네이비 띠를 덮었다. v3은 이렇게 다르다.
+  1) 바탕은 어두운 남색 + 옅은 격자. 영상은 가운데 창(16:9) 안에서만 돈다 — 가로 영상(게임 플레이)을 자르지 않고 쓴다.
+  2) 장면마다 위에 '// 꼬리표' + 두 줄 제목(색 강조 한 곳), 창 아래에 알약 표지 + 한두 줄 설명. 글자는 서서히 나타난다.
+  3) 창 아래 진행 막대가 영상 길이만큼 찬다. 끝 화면은 상담 안내.
+  4) 원본의 여러 구간을 이어 붙일 수 있다(cuts). 소리는 한 구간을 끊지 않고 쓴다(audio).
+산출: instagram/reels/rNN_<slug>.mp4 (1080×1920, H.264 30fps + AAC). 겹침 원본 HTML은 instagram/reels/src/.
+"""
+import subprocess, sys
+from pathlib import Path
+
+HERE = Path(__file__).parent
+SRC = HERE / "reels" / "src"
+SRC.mkdir(parents=True, exist_ok=True)
+FONT = "../../../.claude/skills/aeo-blog/assets/fonts"
+LOGO = "../../assets/src/logo/SBS아카데미게임학원_White.png"
+BG, INK, SUB = "#0A0F1E", "#F3F6FF", "rgba(243,246,255,.66)"
+GREEN, BLUE, ORANGE = "#3BE38F", "#5CB3FF", "#FF7A45"
+BOX = (40, 620, 1000, 562)   # 영상 창: x, y, w, h
+BAR = (40, 1206, 1000, 8)    # 진행 막대 자리
+TRACK = "0x1C2540"           # 막대가 아직 안 찬 자리의 색(바탕 캔버스)
+
+CSS = f"""
+@font-face{{font-family:P;src:url({FONT}/Pretendard-Regular.otf);font-weight:400}}
+@font-face{{font-family:P;src:url({FONT}/Pretendard-SemiBold.otf);font-weight:600}}
+@font-face{{font-family:P;src:url({FONT}/Pretendard-Bold.otf);font-weight:700}}
+@font-face{{font-family:P;src:url({FONT}/Pretendard-ExtraBold.otf);font-weight:800}}
+*{{margin:0;padding:0;box-sizing:border-box}}
+html,body{{background:transparent}}
+.canvas{{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:P;word-break:keep-all;color:{INK}}}
+.bg{{position:absolute;left:0;top:0}}
+.mono{{font-family:Consolas,'Cascadia Mono','D2Coding',P}}
+.g{{color:{GREEN}}} .b{{color:{BLUE}}} .o{{color:{ORANGE}}}
+.bar{{position:absolute;left:0;right:0;top:0;height:118px;padding:0 48px;display:flex;align-items:center;gap:14px;
+  background:rgba(255,255,255,.045);border-bottom:2px solid rgba(255,255,255,.08);font-size:31px;font-weight:700;letter-spacing:-.4px}}
+.bar i{{width:20px;height:20px;border-radius:50%}}
+.bar b{{margin-left:14px;font-weight:700}}
+.bar span{{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:25px;color:{GREEN};letter-spacing:1px}}
+.bar span i{{width:14px;height:14px;background:{GREEN}}}
+.foot{{position:absolute;left:0;right:0;top:1540px;text-align:center;font-size:33px;font-weight:600;color:{SUB};letter-spacing:-.3px}}
+.kick{{position:absolute;left:0;right:0;top:268px;text-align:center;font-size:38px;font-weight:600;color:{GREEN};letter-spacing:-.2px}}
+h1{{position:absolute;left:30px;right:30px;top:330px;text-align:center;font-size:94px;line-height:1.16;font-weight:800;letter-spacing:-3.6px}}
+.pillrow{{position:absolute;left:0;right:0;top:1262px;display:flex;justify-content:center}}
+.pill{{padding:14px 40px 16px;border-radius:999px;font-size:42px;font-weight:800;letter-spacing:-.8px;color:#06121A}}
+.pill.g{{background:{GREEN}}} .pill.b{{background:{BLUE}}} .pill.o{{background:{ORANGE}}}
+.pill.line{{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.22);color:{INK};font-weight:700}}
+.note{{position:absolute;left:60px;right:60px;top:1366px;text-align:center;font-size:43px;line-height:1.42;font-weight:600;letter-spacing:-.8px;color:{SUB}}}
+.note b{{color:{INK};font-weight:700}}
+.ring{{position:absolute;border:4px solid {BLUE};border-radius:12px;box-shadow:0 0 0 6px rgba(92,179,255,.22)}}
+.end{{position:absolute;left:0;right:0;top:118px;bottom:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:300px}}
+.end .cmd{{font-size:36px;color:{GREEN};font-weight:600}}
+.end h2{{margin-top:56px;font-size:104px;line-height:1.16;font-weight:800;letter-spacing:-4px}}
+.end .lead{{margin-top:44px;font-size:46px;line-height:1.45;font-weight:600;color:{SUB};letter-spacing:-.8px}}
+.end .cta{{margin-top:76px;padding:26px 60px 30px;border-radius:999px;background:{BLUE};color:#06121A;font-size:52px;font-weight:800;letter-spacing:-1.2px}}
+.end .tel{{margin-top:44px;font-size:66px;font-weight:700;color:{GREEN};letter-spacing:1px}}
+.end .nap{{margin-top:22px;font-size:36px;font-weight:600;color:{SUB}}}
+.end img{{margin-top:70px;height:44px}}
+"""
+
+
+def bg(holes=True):
+    x, y, w, h = BOX
+    bx, by, bw, bh = BAR
+    cut = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="26" fill="#000"/>'
+           f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="4" fill="#000"/>') if holes else ""
+    edge = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="26" fill="none" stroke="rgba(92,179,255,.6)" stroke-width="3"/>' if holes else ""
+    return f"""<svg class="bg" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><defs>
+<pattern id="gr" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="2"/></pattern>
+<radialGradient id="ga" cx="88%" cy="6%" r="62%"><stop offset="0" stop-color="#2243A8" stop-opacity=".8"/><stop offset="1" stop-color="#2243A8" stop-opacity="0"/></radialGradient>
+<radialGradient id="gb" cx="4%" cy="80%" r="52%"><stop offset="0" stop-color="#0F7A5C" stop-opacity=".42"/><stop offset="1" stop-color="#0F7A5C" stop-opacity="0"/></radialGradient>
+<mask id="m"><rect width="1080" height="1920" fill="#fff"/>{cut}</mask></defs>
+<g mask="url(#m)"><rect width="1080" height="1920" fill="{BG}"/><rect width="1080" height="1920" fill="url(#ga)"/><rect width="1080" height="1920" fill="url(#gb)"/><rect width="1080" height="1920" fill="url(#gr)"/></g>{edge}</svg>"""
+
+
+TOPBAR = ('<div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i>'
+          '<b>SBS아카데미게임학원 대전점</b><span class="mono"><i></i>PLAY</span></div>')
+
+
+def chrome(foot):
+    return bg() + TOPBAR + f'<div class="foot">{foot}</div>'
+
+
+def scene(kick, title, pill, tone, note, extra=""):
+    return (f'<div class="kick"><span class="mono">//</span> {kick}</div><h1>{title}</h1>'
+            f'<div class="pillrow"><div class="pill {tone}">{pill}</div></div><p class="note">{note}</p>{extra}')
+
+
+def endcard(cmd, h2, lead, cta, tel, nap):
+    return (bg(False) + TOPBAR + f'<div class="end"><p class="cmd mono">{cmd}</p><h2>{h2}</h2><p class="lead">{lead}</p>'
+            f'<div class="cta">{cta}</div><p class="tel mono">{tel}</p><p class="nap">{nap}</p><img src="{LOGO}" alt=""></div>')
+
+
+def html(body):
+    return f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="canvas">{body}</div></body></html>'
+
+
+# ---------- r38 게임 한 편, 끝까지 만들었나요? (2026-12-11) ----------
+# 원본: 본사 유튜브 6P2yo035mw8 「청강대 합격생 … 수강생 포트폴리오 ②」(2024-12-31, 152초, 1920×1080, 슈팅 게임 플레이 영상).
+#   수강생 이름·작품 이름은 화면 글자·캡션에 쓰지 않는다. 제목 화면(0~20초, 148초~)은 쓰지 않는다.
+# 화면에서 직접 확인한 것(2026-12-11): 오른쪽 위 표시가 NORMAL 1/6 → 6/6으로 올라감, 6/6에서 큰 적과 위쪽 체력 막대,
+#   끝나면 Score·High Score 창. 그 밖의 설명(제작 기간·사용 엔진 등)은 영상에 없어 쓰지 않는다.
+# 더한 정보(원본에 없음): 2028학년도 전문대 수시 1차 원서접수 2027.9.20~10.8(전문대학포털 일정, 2026-12-10 확인 — posts/2026-12-10 글).
+# 본사 인스타 대조는 하지 않았다(2024년 영상이라 2026-04 이후 릴스 목록 밖). 소리는 원본 24초부터 끊지 않고 쓴다(들어 보지는 못함).
+R38 = dict(
+    slug="게임-한-편-끝까지",
+    foot="상담 042-716-7439 · 프로필 링크에서 신청",
+    audio=(24.0, 8),  # 원본에서 소리를 가져올 시작 초, 키울 dB(원본 평균 -29.9dB)
+    cuts=[(24.0, 29.0), (42.0, 44.0), (58.5, 60.5), (86.0, 88.0), (110.0, 116.0), (142.4, 147.4), (78.0, 84.0), (138.0, 141.5)],
+    scenes=[  # 이름, HTML, 시작, 끝(초)
+        ("s1", scene("고2 겨울방학", '게임 한 편,<br><span class="g">끝까지</span> 만들었나요?', "▶ 합격생 포트폴리오 플레이 화면", "line",
+                     "본사 채널에 올라온<br>청강대 게임 전공 합격생의 게임이에요."), 0.0, 5.0),
+        ("s2", scene("화면 오른쪽 위 숫자", '<span class="b">1/6</span>에서 <span class="b">6/6</span>까지<br>단계가 이어져요', "01 여섯 단계", "b",
+                     "한 판으로 끝나지 않고<br>다음 단계로 넘어가요.",
+                     '<div class="ring" style="left:866px;top:632px;width:170px;height:44px"></div>'), 5.0, 11.0),
+        ("s3", scene("마지막 단계", '보스전으로<br><span class="o">끝을 냈어요</span>', "02 보스전", "o",
+                     "큰 적이 나오고<br>위쪽에 체력 막대가 떠요."), 11.0, 17.0),
+        ("s4", scene("결과 화면", '점수와 최고 점수도<br><span class="g">남겨요</span>', "03 점수 기록", "g",
+                     "끝나면 이번 점수와<br>최고 점수를 보여 줘요."), 17.0, 22.0),
+        ("s5", scene("지금 고2라면", '원서 접수는<br><span class="o">2027년 9월 20일</span>부터', "2028학년도 전문대 수시 1차", "line",
+                     "여기부터는 저희가 붙였어요.<br><b>방학에는 작은 게임 한 편을 끝내 봐요.</b>"), 22.0, 28.0),
+    ],
+    end=("end", endcard("$ ./start --my-first-game", '겨울방학에<br><span class="g">한 편</span>만 끝내 봐요',
+                        "만들던 게임, 그대로 가져오세요.<br>어디까지 끝낼지 같이 정해요.", "프로필 링크에서 상담 신청",
+                        "042-716-7439", "SBS아카데미게임학원 대전점 · 둔산동"), 28.0, 31.5),
+)
+
+REELS = {"38": R38}
+
+RENDER_JS = r"""
+const { chromium } = require("playwright");
+const { pathToFileURL } = require("url");
+(async () => {
+  const b = await chromium.launch(process.env.PLAYWRIGHT_CHANNEL ? { channel: process.env.PLAYWRIGHT_CHANNEL } : {});
+  const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  for (const f of process.argv.slice(2)) {
+    await p.goto(pathToFileURL(f).href);
+    await p.evaluate(() => document.fonts.ready);
+    await (await p.$(".canvas")).screenshot({ path: f.replace(/\.html$/, ".png"), omitBackground: true });
+  }
+  await b.close();
+})();
+"""
+
+
+def ffmpeg():
+    import imageio_ffmpeg
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
+def main():
+    key, source = sys.argv[1], str(Path(sys.argv[2]))
+    spec = REELS[key]
+    layers = [("chrome", html(chrome(spec["foot"])), None, None)] + list(spec["scenes"]) + [spec["end"]]
+    pngs = []
+    for name, body, _, _ in layers:
+        f = SRC / f"r{key}_{name}.html"
+        f.write_text(body if name == "chrome" else html(body), encoding="utf-8")
+        pngs.append(str(f))
+    js = SRC / "_render.cjs"
+    js.write_text(RENDER_JS, encoding="utf-8")
+    subprocess.run(["node", str(js)] + pngs, check=True)
+
+    total = spec["end"][3]
+    x, y, w, h = BOX
+    bx, by, bw, bh = BAR
+    cmd = [ffmpeg(), "-hide_banner", "-loglevel", "error", "-y"]
+    for a, b in spec["cuts"]:
+        cmd += ["-ss", str(a), "-t", str(round(b - a, 3)), "-i", source]
+    n = len(spec["cuts"])
+    a0, gain = spec["audio"]
+    cmd += ["-ss", str(a0), "-t", str(total), "-i", source]          # n: 소리
+    for p in pngs:
+        cmd += ["-loop", "1", "-framerate", "30", "-t", str(total), "-i", p.replace(".html", ".png")]  # n+1: 틀, n+2…: 장면
+    fc = [f"[{k}:v]fps=30,scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},setsar=1,setpts=PTS-STARTPTS[c{k}]" for k in range(n)]
+    fc.append("".join(f"[c{k}]" for k in range(n)) + f"concat=n={n}:v=1:a=0[vid]")
+    fc.append(f"color=c={TRACK}:s=1080x1920:r=30:d={total}[canvas]")
+    fc.append(f"color=c=0x{GREEN[1:]}:s={bw}x{bh}:r=30:d={total}[barsrc]")
+    fc.append(f"[canvas][vid]overlay={x}:{y}:eof_action=repeat[l0]")
+    fc.append(f"[l0][barsrc]overlay=x='{bx}-{bw}+{bw}*t/{total}':y={by}[l1]")
+    fc.append(f"[l1][{n + 1}:v]overlay=0:0[l2]")
+    last = "l2"
+    for i, (_, _, a, b) in enumerate(list(spec["scenes"]) + [spec["end"]]):
+        idx = n + 2 + i
+        is_end = i == len(spec["scenes"])
+        fade = f"fade=t=in:st={a}:d={0.35 if is_end else 0.25}:alpha=1" + ("" if is_end else f",fade=t=out:st={b - 0.15}:d=0.15:alpha=1")
+        if i == 0:  # 첫 장면은 처음부터 또렷하게(표지로 쓰이는 첫 화면이 흐리지 않게)
+            fade = f"fade=t=out:st={b - 0.15}:d=0.15:alpha=1"
+        fc.append(f"[{idx}:v]format=rgba,{fade}[t{i}]")
+        fc.append(f"[{last}][t{i}]overlay=0:0:enable='between(t,{a},{b})'[m{i}]")
+        last = f"m{i}"
+    fc.append(f"[{n}:a]asetpts=PTS-STARTPTS,volume={gain}dB,afade=t=in:st=0:d=0.3,afade=t=out:st={total - 1.6}:d=1.6,apad=whole_dur={total}[a]")
+    out = HERE / "reels" / f"r{key}_{spec['slug']}.mp4"
+    cmd += ["-filter_complex", ";".join(fc), "-map", f"[{last}]", "-map", "[a]", "-t", str(total),
+            "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-r", "30",
+            "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-movflags", "+faststart", str(out)]
+    subprocess.run(cmd, check=True)
+    print("saved", out.relative_to(HERE.parent), f"{total:.1f}s")
+
+
+if __name__ == "__main__":
+    main()
