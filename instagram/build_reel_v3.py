@@ -128,7 +128,23 @@ R38 = dict(
                         "042-716-7439", "SBS아카데미게임학원 대전점 · 둔산동"), 28.0, 31.5),
 )
 
-REELS = {"38": R38}
+R39 = dict(
+    slug="이-게임-말로-설명되나요",
+    foot="상담 042-716-7439 · 프로필 링크에서 신청",
+    audio=(14.0, -3),
+    vf="eq=gamma=1.3",  # 원본 화면이 어두워 창 안에서 보이도록 밝기만 올림
+    cuts=[(14.0, 19.0), (37.0, 43.0), (52.0, 57.0), (84.0, 87.0), (100.5, 103.5), (20.0, 26.0), (26.0, 29.5)],
+    scenes=[
+        ("s1", scene("포트폴리오·면접 전형", '이 게임,<br><span class="g">말로</span> 설명되나요?', "▶ 합격생 포트폴리오 플레이 화면", "line", "본사 채널에 올라온<br>청강대 합격생의 게임 포트폴리오예요."), 0.0, 5.0),
+        ("s2", scene("능력치 창", '장비를 빼면<br>공격력 <span class="b">115 → 65</span>', "01 장비와 능력치", "b", "장비 하나에<br>공격력 50이 붙어 있어요.", '<div class="ring" style="left:134px;top:927px;width:124px;height:38px"></div>'), 5.0, 11.0),
+        ("s3", scene("화면 위 가운데", '남은 시간이<br><span class="o">1초씩</span> 줄어요', "02 제한 시간", "o", "위쪽 가운데 시계가<br>05:58부터 내려가요.", '<div class="ring" style="left:484px;top:620px;width:112px;height:44px"></div>'), 11.0, 16.0),
+        ("s4", scene("마지막 방", '보스 체력 <span class="g">5000</span>을<br>다 깎으면 끝나요', "03 보스전", "g", "체력 막대가 바닥나면<br>Game Clear가 떠요."), 16.0, 22.0),
+        ("s5", scene("면접에서는", '면접은 1인당<br><span class="o">15분 내외</span>예요', "청강대 2027학년도 모집요강", "line", "여기부터는 저희가 붙였어요.<br><b>왜 그렇게 만들었는지 적어 둬요.</b>"), 22.0, 28.0),
+    ],
+    end=("end", endcard("$ ./start --explain-my-game", '만든 게임,<br><span class="g">말로</span> 꺼내 봐요', "포트폴리오를 가져오세요.<br>어디까지 설명되는지 같이 봐요.", "프로필 링크에서 상담 신청", "042-716-7439", "SBS아카데미게임학원 대전점 · 둔산동"), 28.0, 31.5),
+)
+
+REELS = {"38": R38, "39": R39}
 
 RENDER_JS = r"""
 const { chromium } = require("playwright");
@@ -175,7 +191,8 @@ def main():
     cmd += ["-ss", str(a0), "-t", str(total), "-i", source]          # n: 소리
     for p in pngs:
         cmd += ["-loop", "1", "-framerate", "30", "-t", str(total), "-i", p.replace(".html", ".png")]  # n+1: 틀, n+2…: 장면
-    fc = [f"[{k}:v]fps=30,scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},setsar=1,setpts=PTS-STARTPTS[c{k}]" for k in range(n)]
+    vf = ("," + spec["vf"]) if spec.get("vf") else ""
+    fc = [f"[{k}:v]fps=30,scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},setsar=1{vf},setpts=PTS-STARTPTS[c{k}]" for k in range(n)]
     fc.append("".join(f"[c{k}]" for k in range(n)) + f"concat=n={n}:v=1:a=0[vid]")
     fc.append(f"color=c={TRACK}:s=1080x1920:r=30:d={total}[canvas]")
     fc.append(f"color=c=0x{GREEN[1:]}:s={bw}x{bh}:r=30:d={total}[barsrc]")

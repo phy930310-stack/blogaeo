@@ -147,7 +147,80 @@ WX6 = f"""
 <p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
 """
 
-SETS = {"39": [WX1, WX2, WX3, WX4, WX5, WX6]}
+# ───────────────────────── 40 포폴 냈으면 끝일까요? (2026-12-12, 6장) ─────────────────────────
+# 근거: 청강문화산업대 2027학년도 모집요강(2026-12-12 메인이 쪽을 이미지로 열어 직접 읽음)
+#   p.29 전형방법 — 수시 1차 면접전형(게임 포함) 면접 100, 평가방법 "학교생활기록부(비교과) 및 포트폴리오(필수)"
+#   p.39 면접전형 면접고사 — "제출서류를 바탕으로 한 1인당 15분 내외 인터뷰", 게임은 1차 서류심사로 모집인원의 2배수 선발 뒤 2차 면접, 시간 예약제(접수 마감 후 공지)
+#   p.40 포트폴리오 구성(게임, 택 1) — A형 게임기획(게임창작기획서) · B형 게임 그래픽(초기 구상부터 최종 완성까지 단계별 작업 과정 이미지 필수)
+#        · C형 게임 프로그래밍(핵심 소스 코드, 기술 명세서) · D형 게임QA&비즈니스(상용 게임 역기획서와 테스트 케이스)
+# 4·5장의 '세 가지'와 기록 순서는 작성자 권고(요강에 적힌 질문이 아님) — 장 안에 밝힘.
+IV1 = f"""
+{kick("포트폴리오·면접 전형")}
+<h1 style="font-size:150px;letter-spacing:-7px;line-height:1.06;margin-left:-6px">포폴 냈으면<br>끝일까요?</h1>
+<div class="win"><p class="lab mono">청강대 게임 면접전형 · 2027학년도 요강</p>
+<div class="o" style="margin-top:14px;font-size:170px;line-height:1.02;font-weight:800;letter-spacing:-8px;white-space:nowrap">면접 15분</div>
+<p style="margin-top:16px">1인당 15분 내외로 인터뷰를 해요.</p></div>
+<p class="body" style="margin-top:38px;color:{SUB}">어떻게 진행되고 뭘 준비하는지 담았어요.</p>
+"""
+
+IV2 = f"""
+{kick("면접전형 진행 순서")}
+<h1 style="font-size:88px">서류로 먼저 거르고<br><span class="g">면접</span>을 봐요.</h1>
+<div style="margin-top:26px">
+{row("1차", "서류 심사", "모집인원의 2배수를 뽑아요")}
+{row("2차", "면접", "1인당 15분 내외 인터뷰", "g")}
+{row("반영 비율", "면접 100%", "학생부 비교과와 포트폴리오(필수)로 평가")}
+{row("시간", "예약제로 운영", "예약 방법은 접수 마감 뒤에 공지")}
+</div>
+<p class="small" style="margin-top:28px">청강대 2027학년도 모집요강의 게임 면접전형 기준이에요.<br>2028학년도 요강이 나오면 다시 확인하세요.</p>
+"""
+
+IV3 = f"""
+{kick("면접의 바탕")}
+<h1 style="font-size:88px">질문은 <span class="b">낸 서류</span>를<br>바탕으로 해요.</h1>
+<div style="margin-top:26px">
+{row("기획", "게임창작기획서")}
+{row("그래픽", "작업 과정 이미지 필수", "구상부터 완성까지 단계별로", "b")}
+{row("프로그래밍", "핵심 코드와 기술 명세서")}
+{row("QA·비즈", "역기획서와 테스트 케이스")}
+</div>
+<p class="small" style="margin-top:28px">게임 전공 포트폴리오는 네 유형 중 하나를 골라 내요.<br>2027학년도 요강의 포트폴리오 구성 기준이에요.</p>
+"""
+
+IV4 = f"""
+{kick("저희가 권하는 준비")}
+<h1 style="font-size:92px">작품마다<br><span class="o">세 가지</span>를 말해 봐요.</h1>
+<div style="margin-top:30px">
+{row("01", "왜 만들었나", "만들게 된 이유와 의도", "", True)}
+{row("02", "어떻게 만들었나", "과정과 내가 맡은 부분", "", True)}
+{row("03", "뭐가 아쉬웠나", "다음에 고칠 곳", "", True)}
+</div>
+<p class="body" style="margin-top:40px">말로 안 나오면 아직 준비가 덜 된 거예요.</p>
+<p class="small" style="margin-top:22px">요강에 적힌 질문이 아니에요. 저희가 권하는 연습이에요.</p>
+"""
+
+IV5 = f"""
+{kick("겨울방학부터")}
+<h1 style="font-size:88px">만들면서<br><span class="g">기록</span>을 남겨요.</h1>
+<div style="margin-top:22px">
+{row("01", "시작할 때 의도 한 줄 적기", "", "", True)}
+{row("02", "중간 과정 저장하기", "스케치, 고치기 전 화면, 버린 안", "", True)}
+{row("03", "끝나면 아쉬운 점 적기", "", "", True)}
+{row("04", "1분 설명을 소리 내어 해 보기", "", "g", True)}
+</div>
+<p class="small" style="margin-top:26px">순서는 저희가 권하는 방법이에요.</p>
+"""
+
+IV6 = f"""
+<div class="kick mono">$ ./start --explain-my-work</div>
+<h1 style="font-size:120px;letter-spacing:-5.5px;line-height:1.1;margin-top:30px">저장해 두고<br>작품 끝낼 때<br><span class="g">꺼내 보세요.</span></h1>
+<p class="body" style="margin-top:44px;color:{SUB}">만든 작품을 가져오세요.<br>어디까지 설명되는지 같이 봐요.</p>
+<div class="cta">프로필 링크에서 상담 신청</div>
+<p class="mono g" style="margin-top:34px;font-size:60px;font-weight:700;letter-spacing:1px">042-716-7439</p>
+<p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
+"""
+
+SETS = {"39": [WX1, WX2, WX3, WX4, WX5, WX6], "40": [IV1, IV2, IV3, IV4, IV5, IV6]}
 
 if __name__ == "__main__":
     n = 0
