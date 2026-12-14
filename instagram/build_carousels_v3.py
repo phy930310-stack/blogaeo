@@ -220,7 +220,73 @@ IV6 = f"""
 <p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
 """
 
-SETS = {"39": [WX1, WX2, WX3, WX4, WX5, WX6], "40": [IV1, IV2, IV3, IV4, IV5, IV6]}
+# ───────────────────────── 41 게임 포폴, 뭘 넣어야 하죠? (2026-12-14, 6장) ─────────────────────────
+# 근거: 직군별 '공고가 적은 세 가지'는 우리 글 네 편에서 확인한 것 —
+#   posts/2026-11-20(게임잡 캐릭터 원화 공고 3건: 인체 구조와 비례·구도와 연출·캐릭터 시트), posts/2026-12-01(3D 모델러 공고 3건: 격자선·텍스처 맵·엔진 화면으로 묶어 냄),
+#   posts/2026-11-25(기획 공고 3건: 기획 의도 문서·스프레드시트 수치·엔진), posts/2026-11-23(프로그래머 공고 3건: 직접 쓴 소스 코드·설명 문서·제출 형태).
+# 작품 이미지: 대전점 홈페이지 포트폴리오 보관함(images/portfolio, 2026-12-12 사용자 지시) — 수강생 이름·작품 이름은 쓰지 않는다.
+#   2장 concept_104_3 · 3장 graphic_208_8 · 4장 design_13328_6 · 5장 programming_10191_1 (index.csv '사용한 글'에 instagram_41 기록)
+PF = "../../../images/portfolio/raw"
+
+
+def shot(path, h=470, pos="center", fit="cover", bgc="#0B1022"):
+    return (f'<div style="margin-top:26px;height:{h}px;border-radius:24px;overflow:hidden;border:2px solid rgba(255,255,255,.16);background:{bgc}">'
+            f'<img src="{PF}/{path}" style="width:100%;height:100%;object-fit:{fit};object-position:{pos};display:block" alt=""></div>'
+            '<p class="small" style="margin-top:12px;font-size:24px">SBS아카데미게임학원 대전점 홈페이지 포트폴리오 · 수강생 작품</p>')
+
+
+def rows3(items):
+    return '<div style="margin-top:6px">' + "".join(
+        f'<div class="li" style="padding:19px 0"><span class="n num mono">{n}</span><div><b style="font-size:42px">{t}</b></div></div>' for n, t in items) + "</div>"
+
+
+PF1 = f"""
+{kick("게임 포트폴리오")}
+<h1 style="font-size:150px;letter-spacing:-7px;line-height:1.06;margin-left:-6px">게임 포폴,<br>뭘 넣어야<br>하죠?</h1>
+<div class="win"><p class="lab mono">원화 · 3D · 기획 · 프로그래밍</p>
+<div class="o" style="margin-top:12px;font-size:118px;line-height:1.06;font-weight:800;letter-spacing:-5.5px;white-space:nowrap">분야마다 달라요</div>
+<p style="margin-top:14px">수강생 작품으로 한 장씩 보여 드려요.</p></div>
+"""
+
+PF2 = f"""
+{kick("원화 · 일러스트")}
+<h1 style="font-size:84px">완성작 한 장으로는<br><span class="g">모자라요.</span></h1>
+{shot("concept/104_3.jpg", 430, "center 18%")}
+{rows3([("01", "인체 구조와 비례"), ("02", "구도와 연출"), ("03", "캐릭터 시트와 작업 과정")])}
+"""
+
+PF3 = f"""
+{kick("3D 모델링")}
+<h1 style="font-size:84px">렌더 이미지만<br><span class="b">내지 않아요.</span></h1>
+{shot("graphic/208_8.jpg", 430, "center")}
+{rows3([("01", "격자선이 보이는 화면"), ("02", "텍스처 맵"), ("03", "엔진에 올린 화면")])}
+"""
+
+PF4 = f"""
+{kick("게임 기획")}
+<h1 style="font-size:84px">아이디어 말고<br><span class="o">문서와 숫자</span>예요.</h1>
+{shot("design/13328_6.jpg", 430, "center 30%", "cover", "#FFFFFF")}
+{rows3([("01", "기획 의도를 적은 문서"), ("02", "계산식이 남은 수치 시트"), ("03", "엔진에서 돌려 본 결과")])}
+"""
+
+PF5 = f"""
+{kick("게임 프로그래밍")}
+<h1 style="font-size:84px">플레이 영상에<br><span class="g">코드</span>를 붙여요.</h1>
+{shot("programming/10191_1.jpg", 430, "center 40%")}
+{rows3([("01", "직접 쓴 소스 코드"), ("02", "왜 그렇게 짰는지 적은 문서"), ("03", "pdf나 주소로 정리한 제출본")])}
+"""
+
+PF6 = f"""
+<div class="kick mono">$ ./start --my-portfolio</div>
+<h1 style="font-size:118px;letter-spacing:-5.5px;line-height:1.1;margin-top:30px">저장해 두고<br>내 분야 장만<br><span class="g">다시 보세요.</span></h1>
+<p class="body" style="margin-top:40px;color:{SUB}">지금까지 만든 걸 가져오세요.<br>뭐가 비었는지 같이 봐요.</p>
+<div class="cta">프로필 링크에서 상담 신청</div>
+<p class="mono g" style="margin-top:34px;font-size:60px;font-weight:700;letter-spacing:1px">042-716-7439</p>
+<p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
+<p class="small" style="margin-top:18px;font-size:24px">2~5장은 채용 공고의 요구를 제출물로 풀어 쓴 거예요. 2026년 11~12월 확인.</p>
+"""
+
+SETS = {"39": [WX1, WX2, WX3, WX4, WX5, WX6], "40": [IV1, IV2, IV3, IV4, IV5, IV6], "41": [PF1, PF2, PF3, PF4, PF5, PF6]}
 
 if __name__ == "__main__":
     n = 0
