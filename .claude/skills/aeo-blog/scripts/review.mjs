@@ -22,7 +22,11 @@ function tistoryUrls(u) {
   return { desk: u, mob: `${x.origin}/m${x.pathname.replace(/^\/m/, "")}` };
 }
 
-const browser = await chromium.launch(process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {});
+// PLAYWRIGHT_CHANNEL=chrome 이면 PC에 깔린 크롬을 쓴다(render.mjs와 같은 방식)
+const browser = await chromium.launch({
+  ...(process.env.PLAYWRIGHT_CHANNEL ? { channel: process.env.PLAYWRIGHT_CHANNEL } : {}),
+  ...(process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {}),
+});
 
 async function open(url, mobile) {
   const ctx = await browser.newContext({ ...(mobile ? devices["iPhone 13"] : { viewport: { width: 1280, height: 900 } }), ignoreHTTPSErrors: true, locale: "ko-KR" });
