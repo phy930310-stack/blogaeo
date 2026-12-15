@@ -286,7 +286,80 @@ PF6 = f"""
 <p class="small" style="margin-top:18px;font-size:24px">2~5장은 채용 공고의 요구를 제출물로 풀어 쓴 거예요. 2026년 11~12월 확인.</p>
 """
 
-SETS = {"39": [WX1, WX2, WX3, WX4, WX5, WX6], "40": [IV1, IV2, IV3, IV4, IV5, IV6], "41": [PF1, PF2, PF3, PF4, PF5, PF6]}
+# ───────────────────────── 42 기획자 면접, 뭘 물어봤을까요? (2026-12-15, 6장) ─────────────────────────
+# 근거: posts/2026-12-14_게임기획자-취업-인터뷰/작업보고서.md '글에 쓴 발언별 확인 표' — 본사 유튜브(SBS아카데미게임학원TV) 취업자 인터뷰 세 편
+#   (YTeIW0IL0GQ 2024-02 · NtaXS5D5R-0 2024-11 · uBCRA1AKDCs 2024-12)의 화면 자막 띠에서 글자로 확인한 말만 쓴다.
+#   첫 번째 분: "본인이 좋아하는 게임과, 좋아하는 게임 장르에 대해 질문을 받았습니다" · 요점만 정리해 답변 · 좋아하는 장르와 합류할 프로젝트 장르가 일치해 합격한 것 같다
+#   두 번째 분(시나리오 기획): ①캐릭터를 만들 때 가장 중요한 것은? ②좋아하는 캐릭터와 그 이유 ③최근 재밌게 본 만화 or 애니메이션은? · 이유를 상세히 설명하고 캐릭터 분석도 대답 · 모의 면접으로 말하기 습관 개선
+#   세 번째 분: ①기획 공부에 따른 게임 플레이 차이점 ②기획자로서 가장 중요하게 생각하는 것? ③기획 업무적으로 중요하게 생각하는 것? · 개발자의 시선 / 커뮤니케이션 / 시간 관리와 우선순위
+#   준비: 첫 번째 분 "포트폴리오 작업에 열중", 두 번째 분 "게임 플레이 경험 정리 … 면접에서 질문을 이끌어 낼 수 있습니다", 세 번째 분 "수업을 들으며 포트폴리오를 꾸준히 제작"
+# '질문 7개' = 1 + 3 + 3(첫 번째 분의 게임·장르 질문은 한 개로 셈). 인물·회사·게임·지점 이름은 쓰지 않는다. 세 분 모두 대전점이 아닌 다른 지점 수강생 — 5장과 캡션에 밝힌다.
+QA1 = f"""
+{kick("게임 기획자 취업")}
+<h1 style="font-size:138px;letter-spacing:-6.5px;line-height:1.08;margin-left:-6px">기획자 면접,<br>뭘 물어봤을까요?</h1>
+<div class="win"><p class="lab mono">본사 채널 취업자 인터뷰 세 편</p>
+<div class="g" style="margin-top:14px;font-size:170px;line-height:1.02;font-weight:800;letter-spacing:-8px;white-space:nowrap">질문 7개</div>
+<p style="margin-top:16px">취업한 세 사람이 받았다고 말한 질문이에요.</p></div>
+<p class="body" style="margin-top:38px;color:{SUB}">어떻게 답했는지도 같이 담았어요.</p>
+"""
+
+QA2 = f"""
+{kick("첫 번째 분")}
+<h1 style="font-size:88px">좋아하는 게임과<br><span class="g">장르</span>를 물었어요.</h1>
+<div style="margin-top:26px">
+{row("질문", "좋아하는 게임과 장르")}
+{row("답", "요점만 간략하게 정리", "", "g")}
+{row("본인 생각", "장르가 맞아서 붙은 것 같다", "좋아하는 장르가 합류할 프로젝트와 같았대요")}
+</div>
+<p class="body" style="margin-top:40px">좋아하는 게임은 미리 정리해 둬요.</p>
+<p class="small" style="margin-top:22px">한 사람의 경험이에요. 회사마다 묻는 게 달라요.</p>
+"""
+
+QA3 = f"""
+{kick("두 번째 분 · 시나리오 기획")}
+<h1 style="font-size:88px">질문 셋이 모두<br><span class="b">캐릭터</span>였어요.</h1>
+<div style="margin-top:22px">
+{row("01", "캐릭터를 만들 때<br>가장 중요한 것은?", "", "", True)}
+{row("02", "좋아하는 캐릭터와 그 이유", "", "", True)}
+{row("03", "최근 재밌게 본<br>만화나 애니메이션은?", "", "", True)}
+</div>
+<p class="body" style="margin-top:34px">답에는 이유와 캐릭터 분석까지 붙였대요.</p>
+"""
+
+QA4 = f"""
+{kick("세 번째 분")}
+<h1 style="font-size:88px">기획자로서의<br><span class="o">생각</span>을 물었어요.</h1>
+<div style="margin-top:22px">
+{row("01", "기획을 배운 뒤 달라진 플레이", "개발자의 시선으로 보게 됐다고 답했대요", "", True)}
+{row("02", "기획자로서 가장 중요한 것", "커뮤니케이션이라고 답했대요", "", True)}
+{row("03", "기획 업무에서 중요한 것", "시간 관리와 우선순위라고 답했대요", "", True)}
+</div>
+<p class="small" style="margin-top:28px">질문 제목은 인터뷰 영상의 화면 자막을 줄여 적었어요.</p>
+"""
+
+QA5 = f"""
+{kick("세 사람이 준비한 것")}
+<h1 style="font-size:88px">준비의 중심은<br><span class="g">포트폴리오</span>였어요.</h1>
+<div style="margin-top:22px">
+{row("첫 번째 분", "포트폴리오 작업에 열중")}
+{row("두 번째 분", "게임 플레이 경험 정리", "면접에서 질문을 이끌어 낼 수 있대요", "g")}
+{row("세 번째 분", "수업을 들으며 꾸준히 제작")}
+</div>
+<p class="body" style="margin-top:32px">두 번째 분은 모의 면접으로<br>말하기 습관도 고쳤대요.</p>
+<p class="small" style="margin-top:20px">2024년에 공개된 인터뷰예요.<br>세 분 모두 대전점이 아닌 다른 지점 수강생이에요.</p>
+"""
+
+QA6 = f"""
+<div class="kick mono">$ ./start --my-interview</div>
+<h1 style="font-size:120px;letter-spacing:-5.5px;line-height:1.1;margin-top:30px">저장해 두고<br>면접 전날<br><span class="g">꺼내 보세요.</span></h1>
+<p class="body" style="margin-top:44px;color:{SUB}">쓰던 기획서를 가져오세요.<br>면접에서 어떻게 설명할지 같이 봐요.</p>
+<div class="cta">프로필 링크에서 상담 신청</div>
+<p class="mono g" style="margin-top:34px;font-size:60px;font-weight:700;letter-spacing:1px">042-716-7439</p>
+<p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
+"""
+
+SETS = {"39": [WX1, WX2, WX3, WX4, WX5, WX6], "40": [IV1, IV2, IV3, IV4, IV5, IV6], "41": [PF1, PF2, PF3, PF4, PF5, PF6],
+        "42": [QA1, QA2, QA3, QA4, QA5, QA6]}
 
 if __name__ == "__main__":
     n = 0
