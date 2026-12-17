@@ -358,8 +358,73 @@ QA6 = f"""
 <p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
 """
 
+# ---------- 43 「AI가 그리는데, 원화가 준비해도 될까요?」 (2026-12-17) ----------
+# 근거: posts/2026-12-15_게임-원화가-AI-시대/작업보고서.md 의 공고 집계 표(채용 사이트 원화 직무 목록 1쪽, 경력 '신입'·'무관' 16건, 2026-12-15 열람).
+#   AI 표기 4건(업무·필수 역량 3, 우대만 1) · 미표기 12건 · 사용 금지 0건 · 표기 방법을 정한 공고 1건
+#   포트폴리오 14건(필수 7·제출서류 4·필요시 3) · 기본기를 문장으로 적음 7건 · 과제·테스트 9건(전형 단계 2·필요하면 추가 7)
+#   AI를 적은 공고 3건의 원문은 메인이 12-15에 다시 열어 대조함. 회사 이름은 쓰지 않는다. 준비 순서는 작성자 의견이라고 밝힌다.
+AI1 = f"""
+{kick("게임 원화가 × AI")}
+<h1 style="font-size:124px;letter-spacing:-6px;line-height:1.08;margin-left:-5px">AI가 그리는데,<br>원화가 준비해도<br>될까요?</h1>
+<div class="win"><p class="lab mono">신입·경력 무관 원화 공고</p>
+<div class="o" style="margin-top:12px;font-size:170px;line-height:1.02;font-weight:800;letter-spacing:-8px;white-space:nowrap">16건</div>
+<p style="margin-top:14px">12월 15일에 하나씩 열어 읽었어요.</p></div>
+<p class="body" style="margin-top:34px;color:{SUB}">AI를 적은 공고는 몇 건이었을까요?</p>
+"""
+
+AI2 = f"""
+{kick("AI를 적은 공고")}
+<h1 style="font-size:88px">16건 중<br><span class="g">4건</span>이었어요.</h1>
+<div style="margin-top:26px">
+{row("12건", "AI를 한 줄도 적지 않음", "업무·자격·우대 어디에도 없었어요", "g")}
+{row("3건", "업무나 필수 역량에 적음")}
+{row("1건", "우대 사항에만 적음")}
+</div>
+<p class="body" style="margin-top:36px">AI 사용을 금지한 공고는 없었어요.</p>
+<p class="small" style="margin-top:20px">채용 사이트 한 곳의 목록 1쪽만 본 작은 표본이에요.</p>
+"""
+
+AI3 = f"""
+{kick("AI를 적은 네 건")}
+<h1 style="font-size:88px">AI는 <span class="b">도구</span>로<br>적혀 있었어요.</h1>
+<div style="margin-top:22px">
+{row("01", "AI를 활용한 콘셉트 제시", "", "", True)}
+{row("02", "AI 툴로 작업 효율 높이기", "", "", True)}
+{row("03", "AI 활용 아트 작업 경험", "우대 사항이에요", "", True)}
+</div>
+<p class="body" style="margin-top:34px">한 공고는 AI를 쓴 단계와<br>직접 작업한 부분을 나눠 적으라고 했어요.</p>
+<p class="small" style="margin-top:20px">공고 문장을 어구로 줄여 적었어요.</p>
+"""
+
+AI4 = f"""
+{kick("빠지지 않는 요구")}
+<h1 style="font-size:88px"><span class="o">14건</span>이<br>포트폴리오를 받았어요.</h1>
+<div style="margin-top:22px">
+{row("14건", "포트폴리오 제출", "필수 7 · 제출서류 4 · 필요시 3", "o")}
+{row("7건", "기본기를 문장으로 적음", "인체·구도·투시·색")}
+{row("9건", "과제나 테스트를 적음", "전형 단계 2 · 필요하면 추가 7")}
+</div>
+<p class="body" style="margin-top:32px">그림 실력을 직접 보는 단계가<br>남아 있어요.</p>
+"""
+
+AI5 = f"""
+{kick("저희가 권하는 순서")}
+<h1 style="font-size:88px">그림이 먼저,<br><span class="g">AI는 마지막</span>이에요.</h1>
+{rows3([("01", "인체·구도·투시·색 기본기"), ("02", "지원할 화풍으로 시트와 완성작"), ("03", "러프·선화·채색 단계별 파일"), ("04", "AI는 보조로, 쓰면 표기")])}
+<p class="small" style="margin-top:26px">순서는 공고를 읽고 정리한 저희 의견이에요.<br>지원 전에 공고 원문을 꼭 다시 확인하세요.</p>
+"""
+
+AI6 = f"""
+<div class="kick mono">$ ./start --draw-first</div>
+<h1 style="font-size:120px;letter-spacing:-5.5px;line-height:1.1;margin-top:30px">저장해 두고<br>포폴 짤 때<br><span class="g">꺼내 보세요.</span></h1>
+<p class="body" style="margin-top:44px;color:{SUB}">그리던 그림을 그대로 가져오세요.<br>어디부터 채울지 같이 봐요.</p>
+<div class="cta">프로필 링크에서 상담 신청</div>
+<p class="mono g" style="margin-top:34px;font-size:60px;font-weight:700;letter-spacing:1px">042-716-7439</p>
+<p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
+"""
+
 SETS = {"39": [WX1, WX2, WX3, WX4, WX5, WX6], "40": [IV1, IV2, IV3, IV4, IV5, IV6], "41": [PF1, PF2, PF3, PF4, PF5, PF6],
-        "42": [QA1, QA2, QA3, QA4, QA5, QA6]}
+        "42": [QA1, QA2, QA3, QA4, QA5, QA6], "43": [AI1, AI2, AI3, AI4, AI5, AI6]}
 
 if __name__ == "__main__":
     n = 0
