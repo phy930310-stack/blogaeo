@@ -217,7 +217,34 @@ R42 = dict(
     end=("end", endcard("$ ./start --add-tutorial", '만든 게임,<br><span class="g">설명</span>도 넣어 봐요', "만들던 게임을 가져오세요.<br>뭘 더 넣을지 같이 정해요.", "프로필 링크에서 상담 신청", "042-716-7439", "SBS아카데미게임학원 대전점 · 둔산동"), 28.0, 31.5),
 )
 
-REELS = {"38": R38, "39": R39, "40": R40, "41": R41, "42": R42}
+# r43 「국비 수강생은 뭘 만들었을까요?」 (2026-12-18)
+# 원본: 본사 유튜브 KybSUxsMoyM(2025-08-27, 309초, 1280×720, 제목 '국비지원 수강생 … 포트폴리오'). 유니티로 만든 멀티플레이 레이싱 게임을
+#   화면 아래 자막으로 설명하는 영상. 1초 간격으로 잘라 직접 읽은 자막:
+#   4~10초 "Photon Fusion 2를 사용하여 다양한 플레이어 간의 동기화와 / 실시간 상호작용을 하는 레이싱 게임을 만들었습니다."
+#   150~154초 "이를 통해 유니티의 휠 콜라이더를 활용한 / 실제와 유사한 물리 기반의 주행감을 구현했습니다."
+#   217~223초 "차량 데이터는 무게, 기어비, 엔진 토크, 바퀴의 마찰 값 등 / 다양한 물리 설정과 그 변화율, 서스펜션 설정 등을 포함합니다."(화면은 스프레드시트)
+#   작품 이름이 보이는 제목 화면(0~3초, 304초~)은 쓰지 않는다. 수강생 이름은 영상 제목에만 있고 화면·캡션에 쓰지 않는다. 지점 표시는 6초 간격 화면과 설명란에서 찾지 못했다.
+# 더한 정보: 대전점 국비 과정 중 게임프로그래밍은 유니티 기준(brand/profile.md), 국비 안내 순서 '상담 → 과정 확인 → 카드 신청'.
+# 본사 인스타 대조: 유튜브 게시일(2025-08-27) 앞뒤 하루(08-26~08-28)에 본사 릴스 게시가 없다(_workspace/hq_lists 2026-12-05 수집분, 날짜로만 대조).
+#   소리는 원본 86초부터 끊지 않고 쓴다(배경음악, earshot describe: Music 0.81·말소리 없음, 평균 -17.2dB, 들어 보지는 못함).
+R43 = dict(
+    slug="국비-수강생은-뭘-만들었을까요",
+    foot="상담 042-716-7439 · 프로필 링크에서 신청",
+    audio=(86.0, 0),
+    # 대기실 화면 왼쪽 위의 작품 로고와 스프레드시트 위쪽의 브라우저 주소 줄이 보이지 않게 두 구간은 잘라서 쓴다.
+    cuts=[(89.5, 94.5), (4.0, 10.0, "crop=iw*0.84:ih*0.84:iw*0.16:ih*0.16"), (149.5, 155.5),
+          (216.5, 221.5, "crop=iw*0.8:ih*0.8:iw*0.1:ih*0.2"), (120.0, 126.0), (239.0, 242.5)],
+    scenes=[
+        ("s1", scene("국비지원 수강생 포트폴리오", '국비 수강생은<br>뭘 <span class="g">만들었을까요?</span>', "▶ 포트폴리오 설명 영상", "line", "본사 채널에 올라온<br>수강생의 레이싱 게임이에요."), 0.0, 5.0),
+        ("s2", scene("게임 소개 자막", '<span class="b">여럿이 같이</span><br>달리는 레이싱이에요', "01 실시간 멀티플레이", "b", "'실시간 상호작용을 하는<br>레이싱 게임'이라고 소개해요."), 5.0, 11.0),
+        ("s3", scene("주행감", '<span class="o">실제 차처럼</span><br>달리게 만들었어요', "02 물리 기반 주행", "o", "유니티의 휠 콜라이더로<br>주행감을 구현했다고 적었어요."), 11.0, 17.0),
+        ("s4", scene("차량 데이터", '차 성능은<br><span class="g">표</span>로 정리했어요', "03 무게·기어비·엔진 토크", "g", "바퀴의 마찰 값과<br>서스펜션 설정도 들어 있어요."), 17.0, 22.0),
+        ("s5", scene("여기부터는 저희 이야기", '대전점 국비 과정도<br><span class="o">유니티</span>로 배워요', "게임프로그래밍(유니티)", "line", "<b>국비는 상담이 먼저예요.</b><br>카드 신청은 그다음에 하세요."), 22.0, 28.0),
+    ],
+    end=("end", endcard("$ ./start --ask-first", '국비 과정,<br><span class="g">상담</span>부터 받아요', "만들고 싶은 게임을 들려주세요.<br>맞는 과정을 같이 찾아요.", "프로필 링크에서 상담 신청", "042-716-7439", "SBS아카데미게임학원 대전점 · 둔산동"), 28.0, 31.5),
+)
+
+REELS = {"38": R38, "39": R39, "40": R40, "41": R41, "42": R42, "43": R43}
 
 RENDER_JS = r"""
 const { chromium } = require("playwright");
@@ -257,7 +284,7 @@ def main():
     x, y, w, h = BOX
     bx, by, bw, bh = BAR
     cmd = [ffmpeg(), "-hide_banner", "-loglevel", "error", "-y"]
-    for a, b in spec["cuts"]:
+    for a, b, *_ in spec["cuts"]:  # (시작, 끝) 또는 (시작, 끝, 그 구간에만 거는 필터)
         cmd += ["-ss", str(a), "-t", str(round(b - a, 3)), "-i", source]
     n = len(spec["cuts"])
     a0, gain = spec["audio"]
@@ -265,7 +292,8 @@ def main():
     for p in pngs:
         cmd += ["-loop", "1", "-framerate", "30", "-t", str(total), "-i", p.replace(".html", ".png")]  # n+1: 틀, n+2…: 장면
     vf = ("," + spec["vf"]) if spec.get("vf") else ""
-    fc = [f"[{k}:v]fps=30,scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},setsar=1{vf},setpts=PTS-STARTPTS[c{k}]" for k in range(n)]
+    pre = [(c[2] + ",") if len(c) > 2 else "" for c in spec["cuts"]]
+    fc = [f"[{k}:v]fps=30,{pre[k]}scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},setsar=1{vf},setpts=PTS-STARTPTS[c{k}]" for k in range(n)]
     fc.append("".join(f"[c{k}]" for k in range(n)) + f"concat=n={n}:v=1:a=0[vid]")
     fc.append(f"color=c={TRACK}:s=1080x1920:r=30:d={total}[canvas]")
     fc.append(f"color=c=0x{GREEN[1:]}:s={bw}x{bh}:r=30:d={total}[barsrc]")

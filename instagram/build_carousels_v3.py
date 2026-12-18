@@ -423,8 +423,73 @@ AI6 = f"""
 <p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
 """
 
+# ---------- 44 「게임 시나리오, 글만 잘 쓰면 될까요?」 (2026-12-18) ----------
+# 근거: posts/2026-12-17_게임-시나리오-작가-되는-법/작업보고서.md 4절 집계표(채용 사이트 게임기획 직무 목록의 시나리오 계열 28건 중 신입·무관 11건, 2026-12-17 열람).
+#   세계관·설정 9 · 대사·대본 7 · 퀘스트·이벤트 7 · 문서 작성 6(업무·자격) · 게임 시스템·플레이 이해 6(우대 1 포함) · 전공 요구 0(11건 모두 학력무관)
+#   포트폴리오 9(필수 5·제출서류 4) · 글 샘플을 콕 집은 공고 3(필수·제출) · 과제·테스트 4
+#   인용: #1 "글만 쓸 줄 알았지, 게임 기획과 물리적 기획 작업에 대한 이해가 없는 분은 지원하지 말아주세요." / #4 "'대사집 형태'의 스토리 에피소드 첨부"
+#   집계는 12-17 서브에이전트, 메인은 본문에 인용한 공고 3건 원문만 다시 열어 대조함. 회사 이름은 쓰지 않는다. 준비 순서는 12-17 글의 다섯 단계 중 넷(작성자 의견이라고 밝힘).
+SC1 = f"""
+{kick("게임 시나리오 작가")}
+<h1 style="font-size:132px;letter-spacing:-6.5px;line-height:1.08;margin-left:-5px">게임 시나리오,<br>글만 잘 쓰면<br>될까요?</h1>
+<div class="win"><p class="lab mono">신입·경력 무관 시나리오 공고</p>
+<div class="g" style="margin-top:12px;font-size:170px;line-height:1.02;font-weight:800;letter-spacing:-8px;white-space:nowrap">11건</div>
+<p style="margin-top:14px">12월 17일에 하나씩 열어 읽었어요.</p></div>
+<p class="body" style="margin-top:34px;color:{SUB}">공고는 글 말고 뭘 더 적었을까요?</p>
+"""
+
+SC2 = f"""
+{kick("공고가 적은 일")}
+<h1 style="font-size:88px"><span class="g">9건</span>이 세계관과<br>설정을 적었어요.</h1>
+<div style="margin-top:26px">
+{row("9건", "세계관·설정", "캐릭터 설정, 스토리 설계", "g")}
+{row("7건", "대사·대본", "보이스 대사, 인게임 대본")}
+{row("7건", "퀘스트·이벤트", "퀘스트 흐름, 이벤트 스크립트")}
+</div>
+<p class="small" style="margin-top:30px">채용 사이트 한 곳에서 모은 작은 표본이에요.</p>
+"""
+
+SC3 = f"""
+{kick("글 말고 적힌 것")}
+<h1 style="font-size:88px"><span class="b">문서</span>와 <span class="b">게임 이해</span>도<br>적혀 있었어요.</h1>
+<div style="margin-top:22px">
+{row("6건", "문서 작성", "설정을 문서로 정리해 전달")}
+{row("6건", "게임 시스템·플레이 이해", "우대 1건 포함")}
+{row("0건", "전공 요구", "11건 모두 학력 무관")}
+</div>
+<p class="body" style="margin-top:32px">한 공고는 글만 쓸 줄 아는 분은<br>지원하지 말아 달라고 적었어요.</p>
+"""
+
+SC4 = f"""
+{kick("빠지지 않는 요구")}
+<h1 style="font-size:88px"><span class="o">9건</span>이<br>포트폴리오를 받았어요.</h1>
+<div style="margin-top:22px">
+{row("9건", "포트폴리오 제출", "필수 5 · 제출서류 4", "o")}
+{row("3건", "글 샘플을 콕 집음", "시나리오·대사 샘플")}
+{row("4건", "과제나 테스트", "퀘스트 작성, 라이팅 과제")}
+</div>
+<p class="body" style="margin-top:32px">한 공고는 '대사집 형태'의<br>스토리 에피소드를 내라고 했어요.</p>
+"""
+
+SC5 = f"""
+{kick("저희가 권하는 순서")}
+<h1 style="font-size:88px">설정부터 쓰고,<br><span class="g">문서</span>로 옮겨요.</h1>
+{rows3([("01", "세계관과 캐릭터 설정서 한 벌"), ("02", "대사집 한 편"), ("03", "퀘스트 문서로 옮기기"), ("04", "작은 게임에 넣어 보기")])}
+<p class="small" style="margin-top:26px">순서는 공고를 읽고 정리한 저희 의견이에요.<br>지원 전에 공고 원문을 꼭 다시 확인하세요.</p>
+"""
+
+SC6 = f"""
+<div class="kick mono">$ ./start --write-first</div>
+<h1 style="font-size:120px;letter-spacing:-5.5px;line-height:1.1;margin-top:30px">저장해 두고<br>포폴 짤 때<br><span class="g">꺼내 보세요.</span></h1>
+<p class="body" style="margin-top:44px;color:{SUB}">쓰던 글을 그대로 가져오세요.<br>어떤 문서로 묶을지 같이 봐요.</p>
+<div class="cta">프로필 링크에서 상담 신청</div>
+<p class="mono g" style="margin-top:34px;font-size:60px;font-weight:700;letter-spacing:1px">042-716-7439</p>
+<p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
+"""
+
 SETS = {"39": [WX1, WX2, WX3, WX4, WX5, WX6], "40": [IV1, IV2, IV3, IV4, IV5, IV6], "41": [PF1, PF2, PF3, PF4, PF5, PF6],
-        "42": [QA1, QA2, QA3, QA4, QA5, QA6], "43": [AI1, AI2, AI3, AI4, AI5, AI6]}
+        "42": [QA1, QA2, QA3, QA4, QA5, QA6], "43": [AI1, AI2, AI3, AI4, AI5, AI6],
+        "44": [SC1, SC2, SC3, SC4, SC5, SC6]}
 
 if __name__ == "__main__":
     n = 0
