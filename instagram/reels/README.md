@@ -51,7 +51,7 @@
 | r40 | r40_게임-팀으로-만들어-봤나요.mp4 | https://www.youtube.com/watch?v=vUK1-Tyj2Uw | 32초 | 1080×1920(가로 원본 1920×1080을 창 안에) | 편집본(`instagram/build_reel_v3.py 40`, v3 틀), 2026-12-14 https://www.instagram.com/reel/Dg6M7Y0hp9S/ |
 | r41 | r41_포폴-영상-플레이만-찍었나요.mp4 | https://www.youtube.com/watch?v=hsJSIDy48G0 | 32초 | 1080×1920(가로 원본 1280×720을 창 안에) | 편집본(`instagram/build_reel_v3.py 41`, v3 틀), 2026-12-15 https://www.instagram.com/reel/Dg9cBSHJ6Sp/ |
 | r42 | r42_조작법-게임이-알려-주나요.mp4 | https://www.youtube.com/watch?v=BsAXVS2iosc | 32초 | 1080×1920(가로 원본 1280×720을 창 안에) | 편집본(`instagram/build_reel_v3.py 42`, v3 틀), 2026-12-17 https://www.instagram.com/reel/DhCDuHGPWjO/ |
-| r43 | r43_국비-수강생은-뭘-만들었을까요.mp4 | https://www.youtube.com/watch?v=KybSUxsMoyM | 32초 | 1080×1920(가로 원본 1280×720을 창 안에) | 편집본(`instagram/build_reel_v3.py 43`, v3 틀), 2026-12-18 게시 예정 |
+| r43 | r43_국비-수강생은-뭘-만들었을까요.mp4 | https://www.youtube.com/watch?v=KybSUxsMoyM | 32초 | 1080×1920(가로 원본 1280×720을 창 안에) | 편집본(`instagram/build_reel_v3.py 43`, v3 틀), 2026-12-18 https://www.instagram.com/reel/DhEftILhvkE/ |
 
 2026-11-03 두 번째 묶음(r06~r09)을 `yt-dlp --flat-playlist -J --extractor-args "youtube:lang=ko" <채널>/shorts`(224개)에서 입시 관련 제목으로 골라 자동 자막과 함께 받음. '청강대 같이 가볼까?'(hMXQ1oowixI)는 음악만 있어 제외. 영상 코덱은 AV1이어도 r01~r05처럼 API 게시가 됐다. 다음 묶음 후보(미확보): 24학년도 청강대 간담회 [게임 기획편](35mThaUTMKI)·[게임 프로그래밍편](RMYkvGk2vEc), 게임 기획 합격생 인터뷰(Qk7I9u6eJ7g), 청강대 합격생 '안 늦었어요'(YJiVm0_X6MA).
 
