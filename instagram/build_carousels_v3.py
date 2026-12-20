@@ -487,9 +487,75 @@ SC6 = f"""
 <p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
 """
 
+# ---------- 45 「레벨 디자이너, 신입도 뽑을까요?」 (2026-12-20) ----------
+# 근거: posts/2026-12-18_게임-레벨-디자이너-되는-법/작업보고서.md 4·5절(채용 사이트 게임기획 직무 목록, 2026-12-18 열람).
+#   제목에 레벨·던전이 들어간 기획 공고 19건 중 경력 1년↑ 17(3년↑ 7·5년↑ 5 등), 신입·무관 2
+#   업무에 레벨 일이 적힌 신입·무관 공고 14건: 포트폴리오 11(필수 2) · 엔진 경험 8(유니티 5·언리얼 3) · 플레이 경험·게임 분석 8
+#   데이터 테이블·엑셀 7 · 기획 의도 문서 6 · 과제·테스트 명시 4(필요시 추가 2)
+#   인용 #13(287863) "레벨 구성이나 몬스터 배치안을 작성하고, 기획 의도를 설명할 수 있으신 분" — 12-18 메인 원문 대조분.
+#   준비 순서는 12-18 글 Q5 다섯 단계 중 넷(작성자 의견). 회사 이름은 쓰지 않는다.
+LV1 = f"""
+{kick("게임 레벨 디자이너")}
+<h1 style="font-size:132px;letter-spacing:-6.5px;line-height:1.08;margin-left:-5px">레벨 디자이너,<br>신입도<br>뽑을까요?</h1>
+<div class="win"><p class="lab mono">제목에 '레벨·던전'이 들어간 기획 공고</p>
+<div class="g" style="margin-top:12px;font-size:170px;line-height:1.02;font-weight:800;letter-spacing:-8px;white-space:nowrap">19건</div>
+<p style="margin-top:14px">12월 18일에 경력 칸을 하나씩 봤어요.</p></div>
+<p class="body" style="margin-top:34px;color:{SUB}">맵 짜는 게 좋다면 어디서 시작할까요?</p>
+"""
+
+LV2 = f"""
+{kick("제목만 보면")}
+<h1 style="font-size:88px"><span class="o">17건</span>이<br>경력직이었어요.</h1>
+<div style="margin-top:26px">
+{row("17건", "경력 1년 이상", "3년↑ 7건, 5년↑ 5건", "o")}
+{row("2건", "신입·경력 무관", "제목에 레벨이 붙은 공고 중")}
+</div>
+<p class="body" style="margin-top:32px">그런데 신입·무관 기획 공고를 열어 보니<br><b>14건</b>이 업무에 레벨 일을 적었어요.</p>
+<p class="small" style="margin-top:22px">채용 사이트 한 곳에서 모은 작은 표본이에요.</p>
+"""
+
+LV3 = f"""
+{kick("신입 공고 14건이 받은 것")}
+<h1 style="font-size:88px"><span class="g">11건</span>이<br>포트폴리오를 받았어요.</h1>
+<div style="margin-top:22px">
+{row("11건", "포트폴리오 제출", "필수라고 적은 곳 2건", "g")}
+{row("8건", "엔진 경험", "유니티 5 · 언리얼 3")}
+{row("8건", "플레이 경험·게임 분석", "자격 5 · 우대 3")}
+</div>
+<p class="body" style="margin-top:32px">맵을 짜 봤다는 말보다<br>짠 레벨을 보여 주는 쪽이 낫다고 봐요.</p>
+<p class="small" style="margin-top:22px">같은 14건에서 센 숫자라 항목이 겹쳐요.</p>
+"""
+
+LV4 = f"""
+{kick("맵 말고 적힌 것")}
+<h1 style="font-size:88px"><span class="b">숫자</span>와 <span class="b">문서</span>도<br>적혀 있었어요.</h1>
+<div style="margin-top:22px">
+{row("7건", "데이터 테이블·엑셀", "수치를 표로 다루는 일")}
+{row("6건", "기획 의도를 문서로", "왜 그렇게 짰는지")}
+{row("4건", "과제나 테스트", "필요하면 추가 2건 더")}
+</div>
+<p class="body" style="margin-top:32px">한 공고는 몬스터 배치안을 쓰고<br>기획 의도를 설명할 수 있는 분을 찾았어요.</p>
+"""
+
+LV5 = f"""
+{kick("저희가 권하는 순서")}
+<h1 style="font-size:88px">작은 레벨 하나를<br><span class="g">끝까지</span> 가져가요.</h1>
+{rows3([("01", "좋아하는 레벨을 배치도로 뜯어보기"), ("02", "종이에 내 레벨 짜기"), ("03", "엔진에서 회색 상자로 세우기"), ("04", "남에게 시켜 보고 고친 이유 적기")])}
+<p class="small" style="margin-top:26px">순서는 공고를 읽고 정리한 저희 의견이에요.<br>지원 전에 공고 원문을 꼭 다시 확인하세요.</p>
+"""
+
+LV6 = f"""
+<div class="kick mono">$ ./start --map-first</div>
+<h1 style="font-size:120px;letter-spacing:-5.5px;line-height:1.1;margin-top:30px">저장해 두고<br>맵 짤 때<br><span class="g">꺼내 보세요.</span></h1>
+<p class="body" style="margin-top:44px;color:{SUB}">종이에 그린 맵도 그대로 가져오세요.<br>어디부터 채울지 같이 봐요.</p>
+<div class="cta">프로필 링크에서 상담 신청</div>
+<p class="mono g" style="margin-top:34px;font-size:60px;font-weight:700;letter-spacing:1px">042-716-7439</p>
+<p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
+"""
+
 SETS = {"39": [WX1, WX2, WX3, WX4, WX5, WX6], "40": [IV1, IV2, IV3, IV4, IV5, IV6], "41": [PF1, PF2, PF3, PF4, PF5, PF6],
         "42": [QA1, QA2, QA3, QA4, QA5, QA6], "43": [AI1, AI2, AI3, AI4, AI5, AI6],
-        "44": [SC1, SC2, SC3, SC4, SC5, SC6]}
+        "44": [SC1, SC2, SC3, SC4, SC5, SC6], "45": [LV1, LV2, LV3, LV4, LV5, LV6]}
 
 if __name__ == "__main__":
     n = 0
