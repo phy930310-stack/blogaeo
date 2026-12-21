@@ -553,9 +553,72 @@ LV6 = f"""
 <p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
 """
 
+# --- 46 유니티 신입 공고 8건 (12-20 티스토리 글 집계, 2026-12-20 열람, 작은 표본·저희 의견) ---
+#   제목에 Unity가 들어간 프로그래머 공고 9건 중 3년↑ 6 / 신입·무관 8건 중 제목에 엔진 이름 없음 6
+#   포트폴리오나 코드 7, 코드·GitHub 6(필수 2), 직접 짠 부분 밝히기 4 / C# 6, 완성·출시·라이브 4, CS 기초 3
+#   인용 287387 "유니티 C#으로 게임을 끝까지 만들어 본 분" — 12-20 메인 원문 대조분. 회사 이름은 쓰지 않는다.
+UN1 = f"""
+{kick("유니티 클라이언트 프로그래머")}
+<h1 style="font-size:132px;letter-spacing:-6.5px;line-height:1.08;margin-left:-5px">유니티 신입,<br>뭘 보여<br>줘야 할까요?</h1>
+<div class="win"><p class="lab mono">유니티로 개발하는 신입·경력 무관 공고</p>
+<div class="g" style="margin-top:12px;font-size:170px;line-height:1.02;font-weight:800;letter-spacing:-8px;white-space:nowrap">8건</div>
+<p style="margin-top:14px">12월 20일에 한 건씩 열어 봤어요.</p></div>
+<p class="body" style="margin-top:34px;color:{SUB}">C#은 배웠는데 다음이 막막하다면요.</p>
+"""
+
+UN2 = f"""
+{kick("제목만 보면")}
+<h1 style="font-size:88px"><span class="o">6건</span>이<br>3년 이상이었어요.</h1>
+<div style="margin-top:26px">
+{row("6건", "3년 이상 요구", "제목에 유니티가 들어간 9건 중", "o")}
+{row("6건", "제목에 엔진 이름 없음", "신입·무관 8건 중")}
+</div>
+<p class="body" style="margin-top:32px">신입 자리는 제목에 유니티가 없는 공고에<br>많이 숨어 있었어요. <b>본문을 열어 보세요.</b></p>
+<p class="small" style="margin-top:22px">채용 사이트 한 곳에서 모은 작은 표본이에요.</p>
+"""
+
+UN3 = f"""
+{kick("신입·무관 8건이 받은 것")}
+<h1 style="font-size:88px"><span class="g">7건</span>이<br>포트폴리오나 코드를<br>받았어요.</h1>
+<div style="margin-top:22px">
+{row("6건", "코드·GitHub", "필수라고 적은 곳 2건", "g")}
+{row("4건", "직접 짠 부분 밝히기", "내가 맡은 기능을 적어 달라고")}
+</div>
+<p class="body" style="margin-top:32px">강의 따라 만든 결과물보다<br>내가 짠 코드를 보여 주는 쪽이 낫다고 봐요.</p>
+<p class="small" style="margin-top:22px">같은 8건에서 센 숫자라 항목이 겹쳐요.</p>
+"""
+
+UN4 = f"""
+{kick("공고가 적은 실력")}
+<h1 style="font-size:88px"><span class="b">C#</span>과<br><span class="b">끝까지 만든 게임</span>.</h1>
+<div style="margin-top:22px">
+{row("6건", "C#", "자격이나 우대에")}
+{row("4건", "완성·출시·라이브 경험", "끝까지 가 본 경험")}
+{row("3건", "CS 기초", "전공·자료구조·알고리즘")}
+</div>
+<p class="body" style="margin-top:32px">한 공고는 유니티 C#으로<br>게임을 끝까지 만들어 본 분을 찾았어요.</p>
+"""
+
+UN5 = f"""
+{kick("저희가 권하는 순서")}
+<h1 style="font-size:88px">작은 게임 하나를<br><span class="g">끝까지</span> 만들어요.</h1>
+{rows3([("01", "가고 싶은 공고 세 건 고르기"), ("02", "C# 기초와 유니티 기본기"), ("03", "시작부터 끝 화면까지 빌드하기"), ("04", "코드는 GitHub, 설명은 영상으로")])}
+<p class="small" style="margin-top:26px">순서는 공고를 읽고 정리한 저희 의견이에요.<br>지원 전에 공고 원문을 꼭 다시 확인하세요.</p>
+"""
+
+UN6 = f"""
+<div class="kick mono">$ ./build --finish-one</div>
+<h1 style="font-size:120px;letter-spacing:-5.5px;line-height:1.1;margin-top:30px">저장해 두고<br>코드 짤 때<br><span class="g">꺼내 보세요.</span></h1>
+<p class="body" style="margin-top:44px;color:{SUB}">만들다 만 게임도 그대로 가져오세요.<br>어디까지 끝낼지 같이 정해요.</p>
+<div class="cta">프로필 링크에서 상담 신청</div>
+<p class="mono g" style="margin-top:34px;font-size:60px;font-weight:700;letter-spacing:1px">042-716-7439</p>
+<p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
+"""
+
 SETS = {"39": [WX1, WX2, WX3, WX4, WX5, WX6], "40": [IV1, IV2, IV3, IV4, IV5, IV6], "41": [PF1, PF2, PF3, PF4, PF5, PF6],
         "42": [QA1, QA2, QA3, QA4, QA5, QA6], "43": [AI1, AI2, AI3, AI4, AI5, AI6],
-        "44": [SC1, SC2, SC3, SC4, SC5, SC6], "45": [LV1, LV2, LV3, LV4, LV5, LV6]}
+        "44": [SC1, SC2, SC3, SC4, SC5, SC6], "45": [LV1, LV2, LV3, LV4, LV5, LV6],
+        "46": [UN1, UN2, UN3, UN4, UN5, UN6]}
 
 if __name__ == "__main__":
     n = 0
