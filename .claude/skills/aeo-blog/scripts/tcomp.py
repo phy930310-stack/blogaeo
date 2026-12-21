@@ -103,4 +103,4 @@ def naver_footer(kind, slug, line):
     return (f"─────────────\nSBS아카데미게임학원 대전점 {team}\n"
             "📍 대전광역시 서구 대덕대로 179, 5층 (둔산동, 엠제이굿모닝어학원빌딩 501호)\n📞 042-716-7439\n🕘 운영시간 09:00~22:00\n"
             f"{line}\n\n▶ 게임학원 홈페이지: https://dj-001.sbsgameacademy.com/{utm}\n▶ 웹툰학원 홈페이지: https://dj-001.sbswebtoon.com/{utm}\n"
-            + (f"▶ 게임·웹툰 입시 안내: {ADMISSION}{utm}\n" if kind == "입시" else "") + "\n[지도]\n")
+            + (f"▶ 게임·웹툰 입시 안내: {ADMISSION}{utm}\n" if kind == "입시" else ""))
