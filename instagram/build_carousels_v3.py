@@ -615,10 +615,73 @@ UN6 = f"""
 <p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
 """
 
+# --- 47 언리얼 신입 공고 4건 (12-21 티스토리 글 집계, 2026-12-21 열람, 작은 표본·저희 의견) ---
+#   언리얼 게임 공고 14건 중 연차 요구 12 / 신입·무관 표본 4: C++·언리얼 경험 4, 포트폴리오 4, 실무 면접 4, 블루프린트 0
+#   우대 출시·라이브 4, 멀티 3, 최적화 3. 인용 3개(285547·232535)는 12-21 메인 원문 대조분. 회사 이름은 쓰지 않는다.
+UR1 = f"""
+{kick("언리얼 클라이언트 프로그래머")}
+<h1 style="font-size:132px;letter-spacing:-6.5px;line-height:1.08;margin-left:-5px">언리얼 신입,<br>자리가<br>있긴 할까요?</h1>
+<div class="win"><p class="lab mono">언리얼로 개발하는 게임 공고</p>
+<div class="g" style="margin-top:12px;font-size:170px;line-height:1.02;font-weight:800;letter-spacing:-8px;white-space:nowrap">14건</div>
+<p style="margin-top:14px">12월 21일에 한 건씩 열어 봤어요.</p></div>
+<p class="body" style="margin-top:34px;color:{SUB}">언리얼로 취업하고 싶은데 막막하다면요.</p>
+"""
+
+UR2 = f"""
+{kick("경력 칸만 보면")}
+<h1 style="font-size:88px"><span class="o">12건</span>이<br>연차를 적었어요.</h1>
+<div style="margin-top:26px">
+{row("12건", "1년~10년 이상 요구", "언리얼 게임 공고 14건 중", "o")}
+{row("4건", "신입·경력 무관", "회사 채용 페이지까지 찾아 모은 수")}
+</div>
+<p class="body" style="margin-top:32px">신입 자리가 아예 없진 않아요.<br><b>대신 찾아다녀야 보여요.</b></p>
+<p class="small" style="margin-top:22px">채용 사이트와 회사 페이지에서 모은 작은 표본이에요.</p>
+"""
+
+UR3 = f"""
+{kick("경력 무관이어도")}
+<h1 style="font-size:88px"><span class="g">4건 모두</span><br>개발 경험을<br>물었어요.</h1>
+<div style="margin-top:22px">
+{row("4건", "C++와 언리얼 개발 경험", "자격 요건에", "g")}
+{row("1건", "개인·팀 프로젝트 포함", "학생 때 만든 것도 경험으로")}
+</div>
+<p class="body" style="margin-top:32px">경력은 없어도 되지만<br>만들어 본 건 있어야 한다는 뜻이에요.</p>
+"""
+
+UR4 = f"""
+{kick("우대 사항에 나온 것")}
+<h1 style="font-size:88px"><span class="b">멀티플레이</span>와<br><span class="b">최적화</span>.</h1>
+<div style="margin-top:22px">
+{row("4건", "출시·라이브 경험", "끝까지 가 본 경험")}
+{row("3건", "멀티플레이·네트워크", "한 공고는 데디 서버 멀티플레이")}
+{row("3건", "최적화·프로파일링", "개선 결과를 숫자로")}
+</div>
+<p class="body" style="margin-top:32px">블루프린트를 적은 공고는 <b>0건</b>이었어요.<br>C++ 코드로 보여 줄 부분이 필요해요.</p>
+"""
+
+UR5 = f"""
+{kick("면접에서 다시 보는 것")}
+<h1 style="font-size:88px">포트폴리오를<br><span class="g">면접에서</span> 또 봐요.</h1>
+<div style="margin-top:22px">
+{row("4건", "포트폴리오 제출", "필수 1건 · 이력서 혹은 1건", "g")}
+{row("4건", "실무 면접 단계", "서류 다음에 실무진이 직접")}
+</div>
+<p class="body" style="margin-top:32px">한 공고는 실무 면접에서<br>포트폴리오를 함께 본다고 적었어요.<br><b>내가 짠 부분을 말로 설명할 준비</b>가 필요해요.</p>
+"""
+
+UR6 = f"""
+<div class="kick mono">$ ./build --cpp --multiplayer</div>
+<h1 style="font-size:120px;letter-spacing:-5.5px;line-height:1.1;margin-top:30px">저장해 두고<br>포트폴리오 짤 때<br><span class="g">꺼내 보세요.</span></h1>
+<p class="body" style="margin-top:44px;color:{SUB}">블루프린트로 만든 게임도 가져오세요.<br>C++로 옮길 부분부터 같이 정해요.</p>
+<div class="cta">프로필 링크에서 상담 신청</div>
+<p class="mono g" style="margin-top:34px;font-size:60px;font-weight:700;letter-spacing:1px">042-716-7439</p>
+<p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
+"""
+
 SETS = {"39": [WX1, WX2, WX3, WX4, WX5, WX6], "40": [IV1, IV2, IV3, IV4, IV5, IV6], "41": [PF1, PF2, PF3, PF4, PF5, PF6],
         "42": [QA1, QA2, QA3, QA4, QA5, QA6], "43": [AI1, AI2, AI3, AI4, AI5, AI6],
         "44": [SC1, SC2, SC3, SC4, SC5, SC6], "45": [LV1, LV2, LV3, LV4, LV5, LV6],
-        "46": [UN1, UN2, UN3, UN4, UN5, UN6]}
+        "46": [UN1, UN2, UN3, UN4, UN5, UN6], "47": [UR1, UR2, UR3, UR4, UR5, UR6]}
 
 if __name__ == "__main__":
     n = 0
