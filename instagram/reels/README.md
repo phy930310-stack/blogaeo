@@ -54,7 +54,7 @@
 | r43 | r43_국비-수강생은-뭘-만들었을까요.mp4 | https://www.youtube.com/watch?v=KybSUxsMoyM | 32초 | 1080×1920(가로 원본 1280×720을 창 안에) | 편집본(`instagram/build_reel_v3.py 43`, v3 틀), 2026-12-18 https://www.instagram.com/reel/DhEftILhvkE/ |
 | r44 | r44_합격-포트폴리오-게임-한-판.mp4 | https://www.youtube.com/watch?v=9RvXVqjAYDk | 34초 | 1080×1920(가로 원본 1920×1080을 창 안에) | 편집본(`instagram/build_reel_v3.py 44`, v3 틀), 2026-12-20 https://www.instagram.com/reel/DhJ2BZZo7-4/ |
 | r45 | r45_유니티-포트폴리오-코드까지-설명.mp4 | https://www.youtube.com/watch?v=manhpszepio | 35초 | 1080×1920(가로 원본 1920×1080을 창 안에) | 편집본(`instagram/build_reel_v3.py 45`, v3 틀), 2026-12-21 https://www.instagram.com/reel/DhM7E-ABQVH/ |
-| r46 | r46_언리얼-포트폴리오-혼자-3달.mp4 | https://www.youtube.com/watch?v=qzYWEuSY30M | 37.5초 | 1080×1920(가로 원본 640×360을 창 안에) | 편집본(`instagram/build_reel_v3.py 46`, v3 틀, 아래 20% 잘라 자막 띠 제거, 이름 든 소개 6~18초 미사용, 2024-06-28 원본·앞뒤 하루 본사 릴스 없음), 2026-12-22 URL_r46 |
+| r46 | r46_언리얼-포트폴리오-혼자-3달.mp4 | https://www.youtube.com/watch?v=qzYWEuSY30M | 37.5초 | 1080×1920(가로 원본 640×360을 창 안에) | 편집본(`instagram/build_reel_v3.py 46`, v3 틀, 아래 20% 잘라 자막 띠 제거, 이름 든 소개 6~18초 미사용, 2024-06-28 원본·앞뒤 하루 본사 릴스 없음), 2026-12-22 https://www.instagram.com/reel/DhOzJMgBcCD/ |
 
 2026-11-03 두 번째 묶음(r06~r09)을 `yt-dlp --flat-playlist -J --extractor-args "youtube:lang=ko" <채널>/shorts`(224개)에서 입시 관련 제목으로 골라 자동 자막과 함께 받음. '청강대 같이 가볼까?'(hMXQ1oowixI)는 음악만 있어 제외. 영상 코덱은 AV1이어도 r01~r05처럼 API 게시가 됐다. 다음 묶음 후보(미확보): 24학년도 청강대 간담회 [게임 기획편](35mThaUTMKI)·[게임 프로그래밍편](RMYkvGk2vEc), 게임 기획 합격생 인터뷰(Qk7I9u6eJ7g), 청강대 합격생 '안 늦었어요'(YJiVm0_X6MA).
 
