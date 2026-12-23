@@ -678,10 +678,68 @@ UR6 = f"""
 <p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
 """
 
+# --- 48 원화 신입 공고 10건 (12-22 티스토리 글 표본 11건에서 여러 아트 업무를 묶은 인턴 공고 1건을 뺌, 2026-12-23 메인이 원문 재확인, 작은 표본·저희 의견) ---
+#   포트폴리오 언급 10(필수 6, 제출서류 3, 필요시 1), 장수 지정 0 / 3D 이해·툴 4, 유니티 우대 3 / 면접 10, 면접 두 번 5, 필요시 과제·테스트 3
+#   인용 288078 "포트폴리오는 본인이 직접 작업한 작업물만 제출되어야 합니다", 287850 "제출 양식이나 분량에는 제한이 없습니다" — 원문 대조분. 회사 이름은 쓰지 않는다.
+CA1 = f"""
+{kick("게임 원화가 신입")}
+<h1 style="font-size:132px;letter-spacing:-6.5px;line-height:1.08;margin-left:-5px">원화 포폴,<br>몇 장이면<br>될까요?</h1>
+<div class="win"><p class="lab mono">신입·경력 무관 원화 공고 10건 중</p>
+<div class="o" style="margin-top:12px;font-size:170px;line-height:1.02;font-weight:800;letter-spacing:-8px;white-space:nowrap">0건</div>
+<p style="margin-top:14px">장수를 정해 준 공고예요.</p></div>
+<p class="body" style="margin-top:34px;color:{SUB}">몇 장 채워야 하나 세고 있었다면요.</p>
+"""
+
+CA2 = f"""
+{kick("장수는 안 정했지만")}
+<h1 style="font-size:88px"><span class="g">10건 모두</span><br>포트폴리오를<br>적었어요.</h1>
+<div style="margin-top:22px">
+{row("6건", "필수라고 못 박음", "없으면 지원이 안 돼요", "g")}
+{row("4건", "제출 서류에 포함", "한 곳은 필요할 때만")}
+</div>
+<p class="body" style="margin-top:32px">한 공고는 양식도 분량도<br>제한이 없다고 적었어요.</p>
+"""
+
+CA3 = f"""
+{kick("그림 말고 물어본 것")}
+<h1 style="font-size:88px"><span class="b">3D</span>와 <span class="b">유니티</span>가<br>같이 나왔어요.</h1>
+<div style="margin-top:22px">
+{row("4건", "3D 이해나 3D 툴", "자격 2건 · 우대 2건")}
+{row("3건", "유니티 경험", "모두 우대 사항")}
+</div>
+<p class="body" style="margin-top:32px">잘 그린 한 장에서 끝나지 않고<br><b>게임에 들어갈 그림</b>인지 본다고<br>저희는 읽었어요.</p>
+"""
+
+CA4 = f"""
+{kick("서류 다음은")}
+<h1 style="font-size:88px"><span class="o">절반</span>이 면접을<br>두 번 봐요.</h1>
+<div style="margin-top:22px">
+{row("5건", "1차와 2차 면접", "10건 모두 면접은 있었어요", "o")}
+{row("3건", "필요하면 과제·테스트", "면접 뒤에 붙는 곳도 있어요")}
+</div>
+<p class="body" style="margin-top:32px">한 공고는 <b>본인이 직접 작업한 것만</b><br>내 달라고 적었어요.<br>어디까지 내가 했는지 말할 수 있어야 해요.</p>
+"""
+
+CA5 = f"""
+{kick("저희라면 이렇게 채워요")}
+<h1 style="font-size:88px">장수보다<br><span class="g">순서</span>부터 정해요.</h1>
+{rows3([("01", "가고 싶은 공고 세 건 고르기"), ("02", "그 게임 그림체로 캐릭터 한 명"), ("03", "앞·옆·뒤와 장비까지 시트로"), ("04", "약한 그림은 빼고 다시 세기")])}
+<p class="small" style="margin-top:26px">작은 표본이고 순서는 저희 의견이에요.</p>
+"""
+
+CA6 = f"""
+<div class="kick mono">$ ./portfolio --pick-best</div>
+<h1 style="font-size:120px;letter-spacing:-5.5px;line-height:1.1;margin-top:30px">저장해 두고<br>포폴 고를 때<br><span class="g">꺼내 보세요.</span></h1>
+<p class="body" style="margin-top:44px;color:{SUB}">그려 둔 그림을 가져오세요.<br>넣을 것과 뺄 것을 같이 골라요.</p>
+<div class="cta">프로필 링크에서 상담 신청</div>
+<p class="mono g" style="margin-top:34px;font-size:60px;font-weight:700;letter-spacing:1px">042-716-7439</p>
+<p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
+"""
+
 SETS = {"39": [WX1, WX2, WX3, WX4, WX5, WX6], "40": [IV1, IV2, IV3, IV4, IV5, IV6], "41": [PF1, PF2, PF3, PF4, PF5, PF6],
         "42": [QA1, QA2, QA3, QA4, QA5, QA6], "43": [AI1, AI2, AI3, AI4, AI5, AI6],
         "44": [SC1, SC2, SC3, SC4, SC5, SC6], "45": [LV1, LV2, LV3, LV4, LV5, LV6],
-        "46": [UN1, UN2, UN3, UN4, UN5, UN6], "47": [UR1, UR2, UR3, UR4, UR5, UR6]}
+        "46": [UN1, UN2, UN3, UN4, UN5, UN6], "47": [UR1, UR2, UR3, UR4, UR5, UR6], "48": [CA1, CA2, CA3, CA4, CA5, CA6]}
 
 if __name__ == "__main__":
     n = 0
