@@ -736,10 +736,70 @@ CA6 = f"""
 <p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
 """
 
+# --- 49 게임 3D 모델러 신입 공고 14건 (12-23 티스토리 글 표본, 작은 표본·저희 의견) ---
+#   3ds Max 10(다른 툴로 대신 가능 3), 텍스처 10, 게임 엔진 9(언리얼 6·유니티 2·이름 없이 1), 최적화 7 / 포트폴리오 언급 13(필수 9), 장수 지정 0
+#   과제 절차에 있음 3·필요시 5, 면접 13(전형절차 빈 공고 1건 제외) / 만든 부분 밝히기 2. 회사 이름은 쓰지 않는다.
+MD1 = f"""
+{kick("게임 3D 모델러 신입")}
+<h1 style="font-size:132px;letter-spacing:-6.5px;line-height:1.08;margin-left:-5px">모델링만<br>잘하면<br>될까요?</h1>
+<div class="win"><p class="lab mono">신입·경력 무관 3D 모델러 공고 14건 중</p>
+<div class="o" style="margin-top:12px;font-size:170px;line-height:1.02;font-weight:800;letter-spacing:-8px;white-space:nowrap">10건</div>
+<p style="margin-top:14px">텍스처까지 적은 공고예요.</p></div>
+<p class="body" style="margin-top:34px;color:{SUB}">회색 모델만 쌓아 두고 있었다면요.</p>
+"""
+
+MD2 = f"""
+{kick("툴은 이걸 가장 많이")}
+<h1 style="font-size:88px"><span class="g">3ds Max</span>가<br>14건 중 10건.</h1>
+<div style="margin-top:22px">
+{row("10건", "3ds Max", "3건은 다른 툴로 대신해도 돼요", "g")}
+{row("7건", "서브스턴스 페인터", "텍스처를 입히는 툴")}
+{row("5건", "지브러쉬", "세밀한 형태를 깎는 툴")}
+</div>
+<p class="body" style="margin-top:32px">한 가지 툴을 끝까지 쓰는 게<br>먼저라고 저희는 봐요.</p>
+"""
+
+MD3 = f"""
+{kick("모델링 다음에 물어본 것")}
+<h1 style="font-size:88px"><span class="b">엔진</span>에 넣어<br>봤는지도 봐요.</h1>
+<div style="margin-top:22px">
+{row("9건", "게임 엔진", "언리얼 6 · 유니티 2 · 이름 없이 1")}
+{row("7건", "최적화", "가볍게 돌아가는 모델")}
+</div>
+<p class="body" style="margin-top:32px">예쁜 렌더 한 장에서 멈추지 말고<br><b>게임 화면에 세워 둔 모습</b>까지<br>찍어 두면 좋아요.</p>
+"""
+
+MD4 = f"""
+{kick("서류를 내고 나면")}
+<h1 style="font-size:88px"><span class="o">과제</span>가 나올 수<br>있는 곳이 8건.</h1>
+<div style="margin-top:22px">
+{row("3건", "전형 절차에 과제", "처음부터 정해져 있어요", "o")}
+{row("5건", "필요하면 과제 추가", "공고 아래 안내에 있어요")}
+</div>
+<p class="body" style="margin-top:32px">포트폴리오는 13건이 적었는데<br>장수를 정해 준 곳은 <b>0건</b>이었어요.</p>
+"""
+
+MD5 = f"""
+{kick("저희라면 이렇게 채워요")}
+<h1 style="font-size:88px">하나를<br><span class="g">끝까지</span> 가요.</h1>
+{rows3([("01", "작은 소품 하나 모델링"), ("02", "텍스처까지 입히기"), ("03", "엔진에 올려 화면 찍기"), ("04", "내가 만든 부분 적어 두기")])}
+<p class="small" style="margin-top:26px">작은 표본이고 순서는 저희 의견이에요.</p>
+"""
+
+MD6 = f"""
+<div class="kick mono">$ ./model --texture --engine</div>
+<h1 style="font-size:120px;letter-spacing:-5.5px;line-height:1.1;margin-top:30px">저장해 두고<br>모델 만들 때<br><span class="g">꺼내 보세요.</span></h1>
+<p class="body" style="margin-top:44px;color:{SUB}">만들다 만 모델도 가져오세요.<br>어디부터 이어 갈지 같이 정해요.</p>
+<div class="cta">프로필 링크에서 상담 신청</div>
+<p class="mono g" style="margin-top:34px;font-size:60px;font-weight:700;letter-spacing:1px">042-716-7439</p>
+<p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
+"""
+
 SETS = {"39": [WX1, WX2, WX3, WX4, WX5, WX6], "40": [IV1, IV2, IV3, IV4, IV5, IV6], "41": [PF1, PF2, PF3, PF4, PF5, PF6],
         "42": [QA1, QA2, QA3, QA4, QA5, QA6], "43": [AI1, AI2, AI3, AI4, AI5, AI6],
         "44": [SC1, SC2, SC3, SC4, SC5, SC6], "45": [LV1, LV2, LV3, LV4, LV5, LV6],
-        "46": [UN1, UN2, UN3, UN4, UN5, UN6], "47": [UR1, UR2, UR3, UR4, UR5, UR6], "48": [CA1, CA2, CA3, CA4, CA5, CA6]}
+        "46": [UN1, UN2, UN3, UN4, UN5, UN6], "47": [UR1, UR2, UR3, UR4, UR5, UR6], "48": [CA1, CA2, CA3, CA4, CA5, CA6],
+        "49": [MD1, MD2, MD3, MD4, MD5, MD6]}
 
 if __name__ == "__main__":
     n = 0
