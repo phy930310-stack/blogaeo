@@ -1,0 +1,28 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="../../../../.claude/skills/aeo-blog/assets/card.css">
+<style>
+.canvas{background:#1E2A78;color:#fff}
+.canvas>*{position:relative}
+.eyebrow{font-size:34px;font-weight:600;color:#C9D0EE;letter-spacing:-.6px;margin-top:8px}
+.page{position:absolute!important;left:150px;top:176px;width:780px;height:470px;background:#fff;border-radius:8px;transform:rotate(-3deg);padding:44px 39px;box-shadow:0 18px 0 #16205F}
+.grid{display:grid;grid-template-columns:repeat(5,78px);grid-auto-rows:78px;row-gap:22px;border-left:2px solid #C5CCE6}
+.grid span{border:2px solid #C5CCE6;border-left:none;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:700;color:#141A33}
+.pen{position:absolute;left:0;top:0}
+.memo{position:absolute;color:#FF5A36;font-weight:800;font-size:40px;letter-spacing:-1.6px}
+.big{position:absolute!important;left:72px;top:712px;font-size:92px;font-weight:800;line-height:1.16;letter-spacing:-4.4px}
+.foot{border-top:none;padding-top:0;color:rgba(255,255,255,.78)} .foot b{color:#fff}
+</style></head><body><div class="canvas">
+<div class="eyebrow">웹소설 수강생 인터뷰 세 편</div>
+<div class="page"><div class="grid" id="g"></div>
+<svg class="pen" width="780" height="470" viewBox="0 0 780 470" fill="none" stroke="#FF5A36" stroke-width="7" stroke-linecap="round">
+<path d="M44 132 C 130 140, 250 126, 350 134"/><path d="M44 232 C 100 238, 150 226, 192 233"/><path d="M366 128 C 400 112, 420 100, 452 92"/><path d="M208 230 C 300 226, 400 206, 452 190"/>
+<path d="M44 402 C 250 414, 480 396, 738 406"/></svg>
+<div class="memo" style="left:474px;top:58px">중구난방</div><div class="memo" style="left:474px;top:158px">재미도 없고</div>
+<div class="memo" style="left:44px;top:346px">무엇을 전하고 싶은지 알 수 없다</div>
+</div>
+<div class="big">첫 원고는<br>보여 주자마자 깨졌대요</div>
+<div class="foot"><span><b>SBS아카데미게임학원 대전점</b> 입시&amp;취업상담팀</span><span>2024년 공개 영상 기준</span></div>
+</div>
+<script>
+const rows=["처음 쓴 ","원고   ","     "];
+document.getElementById('g').innerHTML=rows.map(r=>[...r.padEnd(5)].slice(0,5).map(c=>`<span>${c===' '?'':c}</span>`).join('')).join('');
+</script></body></html>

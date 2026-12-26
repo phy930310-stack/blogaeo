@@ -57,7 +57,7 @@
 | r46 | r46_언리얼-포트폴리오-혼자-3달.mp4 | https://www.youtube.com/watch?v=qzYWEuSY30M | 37.5초 | 1080×1920(가로 원본 640×360을 창 안에) | 편집본(`instagram/build_reel_v3.py 46`, v3 틀, 아래 20% 잘라 자막 띠 제거, 이름 든 소개 6~18초 미사용, 2024-06-28 원본·앞뒤 하루 본사 릴스 없음), 2026-12-22 https://www.instagram.com/reel/DhOzJMgBcCD/ |
 | r47 | r47_국비-수강생이-만든-드래곤.mp4 | https://www.youtube.com/watch?v=azpvxeTg-Ms | 37.5초 | 1080×1920(가로 원본 1280×720을 창 안에) | 편집본(`instagram/build_reel_v3.py 47`, v3 틀, 아래 20% 잘라 자막 띠 제거, 이름 든 인사 0~3초 미사용, 2025-08-27 원본·앞뒤 하루 본사 릴스 없음), 2026-12-23 https://www.instagram.com/reel/DhRWfV2Bq_Z/ |
 | r48 | r48_게임-하나에-여섯-명.mp4 | https://www.youtube.com/watch?v=apNdCE3XZRk | 35.5초 | 1080×1920(가로 원본을 창 안에) | 편집본(`instagram/build_reel_v3.py 48`, v3 틀, 팀원 이름이 든 첫 장 미사용, 2025-04-07 원본·본사 릴스가 없던 기간), 2026-12-24 https://www.instagram.com/reel/DhUYlNWSmGk/ |
-| r49 | r49_고등학생이-한-달-만에-만든-게임.mp4 | https://www.youtube.com/watch?v=-j-BRDPuPlQ | 35.0초 | 1080×1920(가로 원본을 창 안에) | 편집본(`instagram/build_reel_v3.py 49`, v3 틀, 팀 이름 자리는 잘라 냄, 2026-03-04 원본, 본사 릴스 2026-02-25~05-19 설명 83건과 겹침 없음) |
+| r49 | r49_고등학생이-한-달-만에-만든-게임.mp4 | https://www.youtube.com/watch?v=-j-BRDPuPlQ | 35.0초 | 1080×1920(가로 원본을 창 안에) | 편집본(`instagram/build_reel_v3.py 49`, v3 틀, 팀 이름 자리는 잘라 냄, 2026-03-04 원본, 본사 릴스 2026-02-25~05-19 설명 83건과 겹침 없음), 2026-12-26 https://www.instagram.com/reel/DhZRnnhzy63/ |
 
 2026-11-03 두 번째 묶음(r06~r09)을 `yt-dlp --flat-playlist -J --extractor-args "youtube:lang=ko" <채널>/shorts`(224개)에서 입시 관련 제목으로 골라 자동 자막과 함께 받음. '청강대 같이 가볼까?'(hMXQ1oowixI)는 음악만 있어 제외. 영상 코덱은 AV1이어도 r01~r05처럼 API 게시가 됐다. 다음 묶음 후보(미확보): 24학년도 청강대 간담회 [게임 기획편](35mThaUTMKI)·[게임 프로그래밍편](RMYkvGk2vEc), 게임 기획 합격생 인터뷰(Qk7I9u6eJ7g), 청강대 합격생 '안 늦었어요'(YJiVm0_X6MA).
 
