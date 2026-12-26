@@ -795,11 +795,70 @@ MD6 = f"""
 <p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
 """
 
+# --- 50 게임 시스템 기획 신입 공고 8건 (12-24 티스토리 글 표본, 작은 표본·저희 의견) ---
+#   플레이 경험·장르 이해 7(자격 5·우대 2), 문서 작성 6, 데이터 작업 6, 포트폴리오 6(필수 3), 엑셀·구글 시트 5, 엔진 4(모두 우대)
+#   '역기획서' 0, 면접 두 번 7, 과제 가능 2, 사전 질문 2. 회사 이름은 쓰지 않는다.
+SY1 = f"""
+{kick("게임 시스템 기획 신입")}
+<h1 style="font-size:132px;letter-spacing:-6.5px;line-height:1.08;margin-left:-5px">기획자도<br>유니티부터<br>배울까요?</h1>
+<div class="win"><p class="lab mono">신입·경력 무관 시스템 기획 공고 8건 중</p>
+<div class="o" style="margin-top:12px;font-size:170px;line-height:1.02;font-weight:800;letter-spacing:-8px;white-space:nowrap">0건</div>
+<p style="margin-top:14px">엔진 경험을 자격에 적은 공고예요.</p></div>
+<p class="body" style="margin-top:34px;color:{SUB}">툴부터 고르고 있었다면요.</p>
+"""
+
+SY2 = f"""
+{kick("엔진은 어디에 적혀 있었나")}
+<h1 style="font-size:88px">4건 모두<br><span class="o">우대 사항</span>이에요.</h1>
+<div style="margin-top:22px">
+{row("2건", "유니티", "써 본 경험이 있으면 우대", "o")}
+{row("2건", "언리얼", "써 본 경험이 있으면 우대")}
+</div>
+<p class="body" style="margin-top:32px">있으면 좋지만<br><b>먼저 갖출 조건</b>은 아니었어요.</p>
+"""
+
+SY3 = f"""
+{kick("그 대신 많이 적은 것")}
+<h1 style="font-size:88px"><span class="g">문서</span>와 <span class="g">표</span>로<br>정리하는 사람.</h1>
+<div style="margin-top:22px">
+{row("7건", "게임을 해 본 경험", "장르 이해까지 · 2건은 우대", "g")}
+{row("6건", "문서 작성", "모두 자격이나 필요 소양")}
+{row("6건", "데이터 작업", "테이블 설계, 데이터 입력")}
+{row("5건", "엑셀·구글 시트", "1건은 우대")}
+</div>
+"""
+
+SY4 = f"""
+{kick("포트폴리오와 면접")}
+<h1 style="font-size:88px">면접을 <span class="b">두 번</span><br>보는 곳이 7건.</h1>
+<div style="margin-top:22px">
+{row("6건", "포트폴리오", "3건은 필수로 표시했어요", "b")}
+{row("2건", "과제가 더해질 수 있음", "면접 앞뒤로 필요할 때")}
+</div>
+<p class="body" style="margin-top:32px">'역기획서'라는 말을 쓴 공고는<br><b>한 건도 없었어요.</b></p>
+"""
+
+SY5 = f"""
+{kick("저희라면 이렇게 시작해요")}
+<h1 style="font-size:88px">시스템 <span class="g">하나</span>만<br>끝까지 써요.</h1>
+{rows3([("01", "좋아하는 게임의 강화·상점 고르기"), ("02", "규칙을 글로 풀어 쓰기"), ("03", "단계별 값을 표에 넣기"), ("04", "빠진 규칙 찾아 고치기")])}
+<p class="small" style="margin-top:26px">작은 표본이고 순서는 저희 의견이에요.</p>
+"""
+
+SY6 = f"""
+<div class="kick mono">$ ./design --rule --table</div>
+<h1 style="font-size:120px;letter-spacing:-5.5px;line-height:1.1;margin-top:30px">저장해 두고<br>기획서 쓸 때<br><span class="g">꺼내 보세요.</span></h1>
+<p class="body" style="margin-top:44px;color:{SUB}">공략 글이나 메모도 가져오세요.<br>기획서로 바꾸는 법을 같이 봐요.</p>
+<div class="cta">프로필 링크에서 상담 신청</div>
+<p class="mono g" style="margin-top:34px;font-size:60px;font-weight:700;letter-spacing:1px">042-716-7439</p>
+<p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
+"""
+
 SETS = {"39": [WX1, WX2, WX3, WX4, WX5, WX6], "40": [IV1, IV2, IV3, IV4, IV5, IV6], "41": [PF1, PF2, PF3, PF4, PF5, PF6],
         "42": [QA1, QA2, QA3, QA4, QA5, QA6], "43": [AI1, AI2, AI3, AI4, AI5, AI6],
         "44": [SC1, SC2, SC3, SC4, SC5, SC6], "45": [LV1, LV2, LV3, LV4, LV5, LV6],
         "46": [UN1, UN2, UN3, UN4, UN5, UN6], "47": [UR1, UR2, UR3, UR4, UR5, UR6], "48": [CA1, CA2, CA3, CA4, CA5, CA6],
-        "49": [MD1, MD2, MD3, MD4, MD5, MD6]}
+        "49": [MD1, MD2, MD3, MD4, MD5, MD6], "50": [SY1, SY2, SY3, SY4, SY5, SY6]}
 
 if __name__ == "__main__":
     n = 0
