@@ -854,11 +854,72 @@ SY6 = f"""
 <p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
 """
 
+# 51 — 2026-12-26 고졸-게임회사-취업(티스토리)의 집계. 목록 201건의 학력 칸은 메인이 원본에서 다시 셈.
+#   학력무관 198 / 초대졸 이상 2(기획) / 4년제 대졸 이상 1(원화·일러스트). 본문을 읽은 것은 16건.
+HS1 = f"""
+{kick("고졸 게임회사 취업")}
+<h1 style="font-size:132px;letter-spacing:-6.5px;line-height:1.08;margin-left:-5px">고졸이면<br>지원도<br>못 할까요?</h1>
+<div class="win"><p class="lab mono">신입·경력 무관 게임 개발 공고 201건 중</p>
+<div class="g" style="margin-top:12px;font-size:170px;line-height:1.02;font-weight:800;letter-spacing:-8px;white-space:nowrap">198건</div>
+<p style="margin-top:14px">학력 칸이 '학력무관'이었어요.</p></div>
+<p class="body" style="margin-top:34px;color:{SUB}">그런데 이 칸만 믿으면 안 돼요.</p>
+"""
+
+HS2 = f"""
+{kick("나머지 3건은 어디였나")}
+<h1 style="font-size:88px">학력 조건은<br><span class="g">3건</span>뿐이에요.</h1>
+<div style="margin-top:22px">
+{row("2건", "기획", "초대졸 이상", "g")}
+{row("1건", "원화·일러스트", "4년제 대졸 이상")}
+{row("0건", "3D 모델링 · 프로그래밍", "두 직무 합쳐 66건 중")}
+</div>
+<p class="body" style="margin-top:32px">그래도 <b>낼 수 있다</b>는 뜻이지<br>뽑힌다는 뜻은 아니에요.</p>
+"""
+
+HS3 = f"""
+{kick("칸과 본문이 다를 때")}
+<h1 style="font-size:88px">'무관'인데<br><span class="o">석사 이상</span>도 있어요.</h1>
+<div style="margin-top:22px">
+{row("1건", "석사 이상을 자격에 적음", "전문연구요원을 뽑는 자리", "o")}
+{row("3건", "급여 기준에 학력이 나옴", "같은 회사 공고예요")}
+{row("1건", "면접 때 학교 서류", "고교 생활기록부를 받아요")}
+</div>
+<p class="body" style="margin-top:32px">학력무관 공고 <b>13건</b>의 본문을<br>읽어 본 결과예요.</p>
+"""
+
+HS4 = f"""
+{kick("학력 대신 적혀 있던 것")}
+<h1 style="font-size:88px">16건 중 14건이<br><span class="b">포트폴리오</span>예요.</h1>
+<div style="margin-top:22px">
+{row("14건", "포트폴리오", "6건은 필수로 표시했어요", "b")}
+{row("9건", "툴·언어 이름", "자격에 적힌 것만 셌어요")}
+{row("6건", "과제나 테스트", "4건은 필요할 때만")}
+{row("5건", "병역을 마쳤거나 면제", "남자 지원자 조건")}
+</div>
+"""
+
+HS5 = f"""
+{kick("저희라면 이렇게 시작해요")}
+<h1 style="font-size:88px">공고 <span class="g">다섯 건</span>부터<br>읽어 봐요.</h1>
+{rows3([("01", "학력 칸과 본문 자격 따로 적기"), ("02", "병역 문장 확인하기"), ("03", "해 보고 싶은 직무 하나 고르기"), ("04", "작업물 하나 끝까지 만들기")])}
+<p class="small" style="margin-top:26px">12월 26일 채용 사이트 한 곳 기준이고 순서는 저희 의견이에요.</p>
+"""
+
+HS6 = f"""
+<div class="kick mono">$ ./apply --check</div>
+<h1 style="font-size:120px;letter-spacing:-5.5px;line-height:1.1;margin-top:30px">저장해 두고<br>공고 볼 때<br><span class="g">꺼내 보세요.</span></h1>
+<p class="body" style="margin-top:44px;color:{SUB}">진학할지 바로 준비할지 고민된다면<br>부모님과 함께 오셔도 좋아요.</p>
+<div class="cta">프로필 링크에서 상담 신청</div>
+<p class="mono g" style="margin-top:34px;font-size:60px;font-weight:700;letter-spacing:1px">042-716-7439</p>
+<p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
+"""
+
 SETS = {"39": [WX1, WX2, WX3, WX4, WX5, WX6], "40": [IV1, IV2, IV3, IV4, IV5, IV6], "41": [PF1, PF2, PF3, PF4, PF5, PF6],
         "42": [QA1, QA2, QA3, QA4, QA5, QA6], "43": [AI1, AI2, AI3, AI4, AI5, AI6],
         "44": [SC1, SC2, SC3, SC4, SC5, SC6], "45": [LV1, LV2, LV3, LV4, LV5, LV6],
         "46": [UN1, UN2, UN3, UN4, UN5, UN6], "47": [UR1, UR2, UR3, UR4, UR5, UR6], "48": [CA1, CA2, CA3, CA4, CA5, CA6],
-        "49": [MD1, MD2, MD3, MD4, MD5, MD6], "50": [SY1, SY2, SY3, SY4, SY5, SY6]}
+        "49": [MD1, MD2, MD3, MD4, MD5, MD6], "50": [SY1, SY2, SY3, SY4, SY5, SY6],
+        "51": [HS1, HS2, HS3, HS4, HS5, HS6]}
 
 if __name__ == "__main__":
     n = 0
