@@ -32,6 +32,12 @@ SITES = [("게임학원 홈페이지", "https://dj-001.sbsgameacademy.com/"),
 IMG = re.compile(r"^\[이미지:\s*([^/\]]+?)\s*/\s*사진 설명:\s*(.*?)\]\s*$")
 
 
+# 취재 메모 같은 말(2026-12-28 사용자 지시: 절대 넣지 않는다). 하나라도 있으면 중단한다.
+BANNED = re.compile(r"영상[^.\n]{0,40}(나오지 않|없어요|알 수 없)|나오지는 않|자막(으로|을) (확인|기준)|"
+                    r"작품(은|이) 아니|(확인된|확인한) (분|말|내용)(은|만)|지점 표시|어느 지점|"
+                    r"(영상|인터뷰|두 편|세 편)[^.\n]{0,15}다시 보|편을 보고|이름은 적지 않")
+
+
 def main():
     post, session, blog_id = Path(sys.argv[1]).resolve(), Path(sys.argv[2]), sys.argv[3]
     repo = Path(__file__).resolve().parents[2]
@@ -54,6 +60,9 @@ def main():
         lines.append(ln)
     if "[글 끝 링크]" not in lines:
         sys.exit("본문에 [글 끝 링크] 줄이 없습니다.")
+    bad = [ln for ln in lines if BANNED.search(ln)]
+    if bad:
+        sys.exit("본문에 취재 메모 같은 말이 있습니다. 빼고 다시 실행하십시오:\n- " + "\n- ".join(bad))
     if "[지도]" in lines:
         sys.exit("본문에 [지도] 줄이 있습니다. 지도는 넣지 않습니다(2026-12-21 공지) — 줄을 지우고 다시 실행하십시오.")
 
