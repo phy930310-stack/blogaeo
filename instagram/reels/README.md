@@ -59,7 +59,7 @@
 | r48 | r48_게임-하나에-여섯-명.mp4 | https://www.youtube.com/watch?v=apNdCE3XZRk | 35.5초 | 1080×1920(가로 원본을 창 안에) | 편집본(`instagram/build_reel_v3.py 48`, v3 틀, 팀원 이름이 든 첫 장 미사용, 2025-04-07 원본·본사 릴스가 없던 기간), 2026-12-24 https://www.instagram.com/reel/DhUYlNWSmGk/ |
 | r49 | r49_고등학생이-한-달-만에-만든-게임.mp4 | https://www.youtube.com/watch?v=-j-BRDPuPlQ | 35.0초 | 1080×1920(가로 원본을 창 안에) | 편집본(`instagram/build_reel_v3.py 49`, v3 틀, 팀 이름 자리는 잘라 냄, 2026-03-04 원본, 본사 릴스 2026-02-25~05-19 설명 83건과 겹침 없음), 2026-12-26 https://www.instagram.com/reel/DhZRnnhzy63/ |
 | r50 | r50_맞으면-처음부터인-게임.mp4 | https://www.youtube.com/watch?v=bjGSde0Qki0 | 35.0초 | 1080×1920(가로 원본을 창 안에) | 편집본(`instagram/build_reel_v3.py 50`, v3 틀, 이름이 나오는 인터뷰와 게임 제목 화면 미사용, 2024-07-02 원본, 본사 릴스 2024-06-19~11월 설명 30건과 겹침 없음), 2026-12-28 https://www.instagram.com/reel/DheVYgwokPE/ |
-| r51 | r51_네-명이-만든-괴물-게임.mp4 | https://www.youtube.com/watch?v=P5Wk7P3jRsk | 35.0초 | 1080×1920(가로 원본 1920×1080을 창 안에) | 편집본(`instagram/build_reel_v3.py 51`, v3 틀, 자막 띠와 아이콘 잘라 냄, 죄수 설정·게임 오버·게임 제목 화면 미사용, 규칙은 게임 안 설명서에서 읽음), 2026-12-29 |
+| r51 | r51_네-명이-만든-괴물-게임.mp4 | https://www.youtube.com/watch?v=P5Wk7P3jRsk | 35.0초 | 1080×1920(가로 원본 1920×1080을 창 안에) | 편집본(`instagram/build_reel_v3.py 51`, v3 틀, 자막 띠와 아이콘 잘라 냄, 죄수 설정·게임 오버·게임 제목 화면 미사용, 규칙은 게임 안 설명서에서 읽음), 2026-12-29 https://www.instagram.com/reel/DhhFd7GIeoy/ |
 
 2026-11-03 두 번째 묶음(r06~r09)을 `yt-dlp --flat-playlist -J --extractor-args "youtube:lang=ko" <채널>/shorts`(224개)에서 입시 관련 제목으로 골라 자동 자막과 함께 받음. '청강대 같이 가볼까?'(hMXQ1oowixI)는 음악만 있어 제외. 영상 코덱은 AV1이어도 r01~r05처럼 API 게시가 됐다. 다음 묶음 후보(미확보): 24학년도 청강대 간담회 [게임 기획편](35mThaUTMKI)·[게임 프로그래밍편](RMYkvGk2vEc), 게임 기획 합격생 인터뷰(Qk7I9u6eJ7g), 청강대 합격생 '안 늦었어요'(YJiVm0_X6MA).
 
