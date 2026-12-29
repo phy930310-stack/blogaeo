@@ -914,12 +914,75 @@ HS6 = f"""
 <p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
 """
 
+# 52 — 2026-12-28 게임회사-취업-나이(티스토리)의 집계. 메인이 저장된 공고 원본에서 나이 표기를 다시 검색함.
+#   나이 상한·하한 0/197, '연령 제한없음' 3건(한 회사) / 신입 34건·정규직 포함 10건·포트폴리오 31건
+#   한국콘텐츠진흥원 「2026 게임종사자 노동환경 조사」 31쪽 연령대 / 고령자고용법 제4조의4
+AG1 = f"""
+{kick("게임회사 취업 나이")}
+<h1 style="font-size:132px;letter-spacing:-6.5px;line-height:1.08;margin-left:-5px">서른이면<br>너무<br>늦었을까요?</h1>
+<div class="win"><p class="lab mono">나이 제한을 적은 신입·경력 무관 공고</p>
+<div class="g" style="margin-top:12px;font-size:170px;line-height:1.02;font-weight:800;letter-spacing:-8px;white-space:nowrap">0건</div>
+<p style="margin-top:14px">게임 개발 공고 197건을 살펴봤어요.</p></div>
+<p class="body" style="margin-top:34px;color:{SUB}">먼저 걸리는 건 따로 있었어요.</p>
+"""
+
+AG2 = f"""
+{kick("나이 조건을 찾아보니")}
+<h1 style="font-size:88px">나이로 가르면<br><span class="g">안 되는 법</span>이 있어요.</h1>
+<div style="margin-top:22px">
+{row("0건", "나이 상한이나 하한", "197건 중", "g")}
+{row("3건", "'연령 제한없음'이라고 적음", "모두 같은 회사예요")}
+{row("법", "모집·채용의 나이 차별 금지", "합리적인 이유가 있으면 예외")}
+</div>
+<p class="body" style="margin-top:32px">그래도 <b>낼 수 있다</b>는 뜻이지<br>나이를 전혀 안 본다는 약속은 아니에요.</p>
+"""
+
+AG3 = f"""
+{kick("지금 일하는 사람들의 나이")}
+<h1 style="font-size:88px">절반 가까이가<br><span class="b">30대</span>예요.</h1>
+<div style="margin-top:22px">
+{row("49.4%", "30대", "3,000명 중 1,483명", "b")}
+{row("30.3%", "40대", "909명")}
+{row("10.8%", "20대", "325명")}
+{row("9.4%", "50대 이상", "283명")}
+</div>
+<p class="small" style="margin-top:26px">한국콘텐츠진흥원 2026 게임종사자 노동환경 조사.<br>처음 들어간 나이가 아니라 지금 나이예요.</p>
+"""
+
+AG4 = f"""
+{kick("나이보다 먼저 걸리는 것")}
+<h1 style="font-size:88px">'신입' 공고는<br><span class="o">34건</span>뿐이에요.</h1>
+<div style="margin-top:22px">
+{row("427건", "경력 연차를 요구", "전체 공고 715건 중", "o")}
+{row("34건", "경력 칸이 '신입'", "기획·원화·3D·프로그래밍")}
+{row("10건", "그중 정규직 포함", "나머지는 계약직·인턴이 많아요")}
+{row("31건", "그중 포트폴리오를 적음", "34건 중")}
+</div>
+"""
+
+AG5 = f"""
+{kick("저희라면 이렇게 시작해요")}
+<h1 style="font-size:88px">직장은 <span class="g">그대로</span> 두고<br>하나만 끝내 봐요.</h1>
+{rows3([("01", "한 주에 쓸 요일 먼저 정하기"), ("02", "직무 하나 골라 맛보기"), ("03", "석 달 안에 작은 작업물 하나 끝내기"), ("04", "계속하고 싶은지 보고 다음 정하기")])}
+<p class="small" style="margin-top:26px">12월 28일 채용 사이트 한 곳 기준이고 순서는 저희 의견이에요.</p>
+"""
+
+AG6 = f"""
+<div class="kick mono">$ ./start --age any</div>
+<h1 style="font-size:120px;letter-spacing:-5.5px;line-height:1.1;margin-top:30px">고민하는<br>친구에게<br><span class="g">보내 주세요.</span></h1>
+<p class="body" style="margin-top:44px;color:{SUB}">지금 하는 일과 쓸 수 있는 시간만<br>알려 주셔도 상담할 수 있어요.</p>
+<div class="cta">프로필 링크에서 상담 신청</div>
+<p class="mono g" style="margin-top:34px;font-size:60px;font-weight:700;letter-spacing:1px">042-716-7439</p>
+<p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
+"""
+
 SETS = {"39": [WX1, WX2, WX3, WX4, WX5, WX6], "40": [IV1, IV2, IV3, IV4, IV5, IV6], "41": [PF1, PF2, PF3, PF4, PF5, PF6],
         "42": [QA1, QA2, QA3, QA4, QA5, QA6], "43": [AI1, AI2, AI3, AI4, AI5, AI6],
         "44": [SC1, SC2, SC3, SC4, SC5, SC6], "45": [LV1, LV2, LV3, LV4, LV5, LV6],
         "46": [UN1, UN2, UN3, UN4, UN5, UN6], "47": [UR1, UR2, UR3, UR4, UR5, UR6], "48": [CA1, CA2, CA3, CA4, CA5, CA6],
         "49": [MD1, MD2, MD3, MD4, MD5, MD6], "50": [SY1, SY2, SY3, SY4, SY5, SY6],
-        "51": [HS1, HS2, HS3, HS4, HS5, HS6]}
+        "51": [HS1, HS2, HS3, HS4, HS5, HS6],
+        "52": [AG1, AG2, AG3, AG4, AG5, AG6]}
 
 if __name__ == "__main__":
     n = 0
