@@ -976,13 +976,72 @@ AG6 = f"""
 <p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
 """
 
+# 53: 게임과 합격생이 면접에서 받은 질문. 본사 유튜브 합격 인터뷰 5편의 화면 자막(posts 12-15·12-20·12-21·12-28 작업보고서의 발언 확인 표).
+IQ1 = f"""
+{kick("게임과 합격생이 면접에서 들은 말")}
+<h1 style="font-size:150px;letter-spacing:-7px;line-height:1.06;margin-left:-6px">"저를<br><span class="o">설득해</span><br>보세요"</h1>
+<div class="win" style="margin-top:44px"><p class="lab mono">시스템 기획서를 낸 합격생에게</p>
+<p style="margin-top:16px;font-size:52px;line-height:1.35;font-weight:700;color:#fff">이 시스템을 왜 만들어야 하는지<br>저를 설득해 보세요.</p></div>
+<p class="body" style="margin-top:34px;color:{SUB}">합격생 다섯 명이 받은 질문을 모았어요.</p>
+"""
+
+IQ2 = f"""
+{kick("기획으로 지원했다면")}
+<h1 style="font-size:88px">질문은 내가 낸<br><span class="g">기획서</span>에서 나왔어요.</h1>
+<div style="margin-top:22px">
+{row("시스템", "이 시스템을 왜 만들어야 하나", "시스템 기획서를 낸 분", "g")}
+{row("콘텐츠", "이 콘텐츠를 왜 만들어야 하나", "콘텐츠 기획서도 같은 질문")}
+{row("참고작", "기획서의 바탕이 된 게임", "좋아하던 게임으로 기획서를 쓴 분")}
+</div>
+<p class="body" style="margin-top:32px">재미있어서 넣었다는 말만으로는<br><b>설득이 되기 어려워요.</b></p>
+"""
+
+IQ3 = f"""
+{kick("QA로 지원했다면")}
+<h1 style="font-size:88px"><span class="b">좋은 게임</span>이<br>뭐냐고 물었어요.</h1>
+<div style="margin-top:22px">
+{row("질문 1", "좋은 게임은 무엇인가", "", "b")}
+{row("답", "새 유저가 계속 들어오고", "기존 유저도 꾸준히 남는 게임")}
+{row("질문 2", "왜 이 게임을 분석했나", "", "b")}
+{row("답", "잘 아는 게임이어야", "섬세하게 분석하고 개선점을 낼 수 있어서")}
+</div>
+"""
+
+IQ4 = f"""
+{kick("프로그래밍으로 지원했다면")}
+<h1 style="font-size:88px">전공 질문만<br><span class="o">3개</span> 받은 분도 있어요.</h1>
+<div style="margin-top:22px">
+{row("처음", "자기소개와 지원 동기")}
+{row("전공", "개인적인 전공 질문 3개", "", "o")}
+{row("예시", "리스트와 배열의 차이점과 장점", "다른 합격생이 받은 전공 질문")}
+{row("끝", "마지막으로 하고 싶은 말")}
+</div>
+"""
+
+IQ5 = f"""
+{kick("저희라면 이렇게 연습해요")}
+<h1 style="font-size:88px">내 작품에<br><span class="g">왜</span>를 세 번 물어요.</h1>
+{rows3([("01", "왜 이걸 만들었나"), ("02", "왜 이 방법을 골랐나"), ("03", "왜 다른 방법은 안 썼나"), ("04", "답을 소리 내어 1분 말해 보기")])}
+<p class="small" style="margin-top:26px">본사 유튜브의 합격생 인터뷰 다섯 편에서 옮겼어요.<br>질문은 학교마다, 해마다 달라지고 연습 순서는 저희 의견이에요.</p>
+"""
+
+IQ6 = f"""
+<div class="kick mono">$ ./interview --why</div>
+<h1 style="font-size:120px;letter-spacing:-5.5px;line-height:1.1;margin-top:30px">저장해 두고<br>친구와 서로<br><span class="g">물어보세요.</span></h1>
+<p class="body" style="margin-top:44px;color:{SUB}">만들던 작품이나 기획서를 가져오세요.<br>말로 설명이 안 되는 곳부터 같이 찾아요.</p>
+<div class="cta">프로필 링크에서 상담 신청</div>
+<p class="mono g" style="margin-top:34px;font-size:60px;font-weight:700;letter-spacing:1px">042-716-7439</p>
+<p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
+"""
+
 SETS = {"39": [WX1, WX2, WX3, WX4, WX5, WX6], "40": [IV1, IV2, IV3, IV4, IV5, IV6], "41": [PF1, PF2, PF3, PF4, PF5, PF6],
         "42": [QA1, QA2, QA3, QA4, QA5, QA6], "43": [AI1, AI2, AI3, AI4, AI5, AI6],
         "44": [SC1, SC2, SC3, SC4, SC5, SC6], "45": [LV1, LV2, LV3, LV4, LV5, LV6],
         "46": [UN1, UN2, UN3, UN4, UN5, UN6], "47": [UR1, UR2, UR3, UR4, UR5, UR6], "48": [CA1, CA2, CA3, CA4, CA5, CA6],
         "49": [MD1, MD2, MD3, MD4, MD5, MD6], "50": [SY1, SY2, SY3, SY4, SY5, SY6],
         "51": [HS1, HS2, HS3, HS4, HS5, HS6],
-        "52": [AG1, AG2, AG3, AG4, AG5, AG6]}
+        "52": [AG1, AG2, AG3, AG4, AG5, AG6],
+        "53": [IQ1, IQ2, IQ3, IQ4, IQ5, IQ6]}
 
 if __name__ == "__main__":
     n = 0
