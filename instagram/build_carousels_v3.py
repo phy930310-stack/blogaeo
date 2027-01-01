@@ -1034,6 +1034,71 @@ IQ6 = f"""
 <p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
 """
 
+NY1 = f"""
+{kick("새해 목표에 이렇게 적었다면")}
+<h1 style="font-size:150px;letter-spacing:-7px;line-height:1.06;margin-left:-6px">'게임회사<br>취업하기'<br><span class="o">다시 써요</span></h1>
+<div class="win" style="margin-top:44px"><p class="lab mono">이 목표에 빠진 것</p>
+<p style="margin-top:16px;font-size:52px;line-height:1.35;font-weight:700;color:#fff">오늘 뭘 만들지가<br>안 적혀 있어요.</p></div>
+<p class="body" style="margin-top:34px;color:{SUB}">신입 공고가 달라는 것에 맞춰 고쳐 봤어요.</p>
+"""
+
+NY2 = f"""
+{kick("원화를 준비한다면")}
+<h1 style="font-size:88px">그림 수 말고<br><span class="g">캐릭터 한 명</span>.</h1>
+<div class="win" style="margin-top:30px"><p class="lab mono">작년 목표</p><p style="margin-top:8px;font-size:42px;color:#8A93AD;text-decoration:line-through;text-decoration-thickness:4px">포트폴리오 만들기</p>
+<p class="lab mono g" style="margin-top:24px">올해 목표</p><p style="margin-top:8px;font-size:48px;line-height:1.35;font-weight:700;color:#fff">캐릭터 한 명을<br>앞·옆·뒤 시트까지 그리기</p></div>
+<div style="margin-top:18px">
+{row("10건", "모두 포트폴리오를 언급", "원화 공고 10건 중", "g")}
+{row("0건", "장수를 정해 준 곳")}
+</div>
+<p class="small" style="margin-top:24px">채용 사이트 한 곳에서 12월에 모은 신입·경력 무관 공고예요.<br>작은 표본이고 목표는 저희 의견이에요.</p>
+"""
+
+NY3 = f"""
+{kick("3D를 준비한다면")}
+<h1 style="font-size:88px">소품 하나를<br><span class="g">게임 화면</span>까지.</h1>
+<div class="win" style="margin-top:30px"><p class="lab mono">작년 목표</p><p style="margin-top:8px;font-size:42px;color:#8A93AD;text-decoration:line-through;text-decoration-thickness:4px">3ds Max 배우기</p>
+<p class="lab mono g" style="margin-top:24px">올해 목표</p><p style="margin-top:8px;font-size:48px;line-height:1.35;font-weight:700;color:#fff">소품 하나에 텍스처 입혀<br>엔진에 세워 두기</p></div>
+<div style="margin-top:18px">
+{row("10건", "텍스처", "3D 모델러 공고 14건 중", "g")}
+{row("9건", "게임 엔진")}
+</div>
+<p class="small" style="margin-top:24px">채용 사이트 한 곳에서 12월에 모은 신입·경력 무관 공고예요.<br>작은 표본이고 목표는 저희 의견이에요.</p>
+"""
+
+NY4 = f"""
+{kick("프로그래밍을 준비한다면")}
+<h1 style="font-size:88px">강의 완강 말고<br><span class="g">게임 완성</span>.</h1>
+<div class="win" style="margin-top:30px"><p class="lab mono">작년 목표</p><p style="margin-top:8px;font-size:42px;color:#8A93AD;text-decoration:line-through;text-decoration-thickness:4px">유니티 강의 다 듣기</p>
+<p class="lab mono g" style="margin-top:24px">올해 목표</p><p style="margin-top:8px;font-size:48px;line-height:1.35;font-weight:700;color:#fff">작은 게임을 끝 화면까지 만들어<br>GitHub에 올리기</p></div>
+<div style="margin-top:18px">
+{row("6건", "코드·GitHub", "유니티 개발 공고 8건 중", "g")}
+{row("4건", "직접 짠 부분 밝히기")}
+</div>
+<p class="small" style="margin-top:24px">채용 사이트 한 곳에서 12월에 모은 신입·경력 무관 공고예요.<br>작은 표본이고 목표는 저희 의견이에요.</p>
+"""
+
+NY5 = f"""
+{kick("기획을 준비한다면")}
+<h1 style="font-size:88px">아이디어 말고<br><span class="g">규칙과 표</span>.</h1>
+<div class="win" style="margin-top:30px"><p class="lab mono">작년 목표</p><p style="margin-top:8px;font-size:42px;color:#8A93AD;text-decoration:line-through;text-decoration-thickness:4px">재밌는 아이디어 모으기</p>
+<p class="lab mono g" style="margin-top:24px">올해 목표</p><p style="margin-top:8px;font-size:48px;line-height:1.35;font-weight:700;color:#fff">좋아하는 게임의 강화 하나를<br>규칙과 표로 써 보기</p></div>
+<div style="margin-top:18px">
+{row("6건", "문서 작성", "시스템 기획 공고 8건 중", "g")}
+{row("5건", "엑셀·구글 시트")}
+</div>
+<p class="small" style="margin-top:24px">채용 사이트 한 곳에서 12월에 모은 신입·경력 무관 공고예요.<br>작은 표본이고 목표는 저희 의견이에요.</p>
+"""
+
+NY6 = f"""
+<div class="kick mono">$ ./newyear --goal</div>
+<h1 style="font-size:120px;letter-spacing:-5.5px;line-height:1.1;margin-top:30px">올해 목표,<br>한 줄만<br><span class="g">고쳐 봐요.</span></h1>
+<p class="body" style="margin-top:44px;color:{SUB}">저장해 두고 분야에 맞는 장을 꺼내 보세요.<br>분야를 못 정했다면 상담에서 같이 정해요.</p>
+<div class="cta">프로필 링크에서 상담 신청</div>
+<p class="mono g" style="margin-top:34px;font-size:60px;font-weight:700;letter-spacing:1px">042-716-7439</p>
+<p class="small" style="margin-top:10px;font-size:30px">SBS아카데미게임학원 대전점 · 둔산동</p>
+"""
+
 SETS = {"39": [WX1, WX2, WX3, WX4, WX5, WX6], "40": [IV1, IV2, IV3, IV4, IV5, IV6], "41": [PF1, PF2, PF3, PF4, PF5, PF6],
         "42": [QA1, QA2, QA3, QA4, QA5, QA6], "43": [AI1, AI2, AI3, AI4, AI5, AI6],
         "44": [SC1, SC2, SC3, SC4, SC5, SC6], "45": [LV1, LV2, LV3, LV4, LV5, LV6],
@@ -1041,7 +1106,8 @@ SETS = {"39": [WX1, WX2, WX3, WX4, WX5, WX6], "40": [IV1, IV2, IV3, IV4, IV5, IV
         "49": [MD1, MD2, MD3, MD4, MD5, MD6], "50": [SY1, SY2, SY3, SY4, SY5, SY6],
         "51": [HS1, HS2, HS3, HS4, HS5, HS6],
         "52": [AG1, AG2, AG3, AG4, AG5, AG6],
-        "53": [IQ1, IQ2, IQ3, IQ4, IQ5, IQ6]}
+        "53": [IQ1, IQ2, IQ3, IQ4, IQ5, IQ6],
+        "54": [NY1, NY2, NY3, NY4, NY5, NY6]}
 
 if __name__ == "__main__":
     n = 0
